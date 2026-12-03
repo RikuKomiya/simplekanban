@@ -1,5 +1,5 @@
-import { create } from 'zustand';
 import type { PriorityValue } from '@simplekanban/shared';
+import { create } from 'zustand';
 
 /** Prefill values for the new-issue modal. */
 export interface NewIssuePrefill {
@@ -52,8 +52,7 @@ export const useUiStore = create<UiStore>((set, get) => ({
 
   newIssueOpen: false,
   newIssuePrefill: {},
-  openNewIssue: (prefill = {}) =>
-    set({ newIssueOpen: true, newIssuePrefill: prefill }),
+  openNewIssue: (prefill = {}) => set({ newIssueOpen: true, newIssuePrefill: prefill }),
   closeNewIssue: () => set({ newIssueOpen: false, newIssuePrefill: {} }),
 
   shortcutsOpen: false,

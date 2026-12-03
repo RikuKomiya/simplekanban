@@ -1,8 +1,8 @@
-import { useNavigate, useParams } from '@tanstack/react-router';
-import { useQueries } from '@tanstack/react-query';
-import type { Notification, NotificationType } from '@simplekanban/shared';
-import { formatIdentifier } from '@simplekanban/shared';
-import { CheckCheck, Inbox as InboxIcon } from 'lucide-react';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { SkeletonRows } from '@/components/ui/Skeleton';
 import {
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
@@ -10,13 +10,13 @@ import {
 } from '@/hooks/useNotifications';
 import { useWorkspace } from '@/hooks/useWorkspace';
 import { api } from '@/lib/api';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Button } from '@/components/ui/Button';
-import { Avatar } from '@/components/ui/Avatar';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { SkeletonRows } from '@/components/ui/Skeleton';
-import { formatRelative } from '@/lib/format';
 import { cn } from '@/lib/cn';
+import { formatRelative } from '@/lib/format';
+import type { Notification, NotificationType } from '@simplekanban/shared';
+import { formatIdentifier } from '@simplekanban/shared';
+import { useQueries } from '@tanstack/react-query';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { CheckCheck, Inbox as InboxIcon } from 'lucide-react';
 
 const TYPE_LABEL: Record<NotificationType, string> = {
   assigned: 'assigned you',
@@ -46,8 +46,7 @@ export function InboxPage() {
     })),
   });
 
-  const teamById = (teamId: string) =>
-    workspace?.teams.find((t) => t.id === teamId);
+  const teamById = (teamId: string) => workspace?.teams.find((t) => t.id === teamId);
 
   const identifierFor = (issueId: string | null): string | null => {
     if (!issueId) return null;
@@ -78,11 +77,7 @@ export function InboxPage() {
         icon={<InboxIcon size={15} />}
         actions={
           unreadCount > 0 ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => markAll.mutate()}
-            >
+            <Button variant="ghost" size="sm" onClick={() => markAll.mutate()}>
               <CheckCheck size={14} /> Mark all read
             </Button>
           ) : null
@@ -127,12 +122,8 @@ export function InboxPage() {
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm">
-                    <span className="font-medium">
-                      {actor?.name || actor?.email || 'Someone'}
-                    </span>{' '}
-                    <span className="text-[var(--text-secondary)]">
-                      {TYPE_LABEL[n.type]}
-                    </span>{' '}
+                    <span className="font-medium">{actor?.name || actor?.email || 'Someone'}</span>{' '}
+                    <span className="text-[var(--text-secondary)]">{TYPE_LABEL[n.type]}</span>{' '}
                     {identifier ? (
                       <span className="font-mono text-2xs text-[var(--text-tertiary)]">
                         {identifier}

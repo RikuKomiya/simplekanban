@@ -1,23 +1,14 @@
-import { useState } from 'react';
-import type { CommentWithAuthor } from '@simplekanban/shared';
-import { MoreHorizontal } from 'lucide-react';
+import { Markdown } from '@/components/issue/Markdown';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Input';
-import {
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuTrigger,
-} from '@/components/ui/Menu';
-import {
-  useAddComment,
-  useDeleteComment,
-  useUpdateComment,
-} from '@/hooks/useComments';
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/Menu';
+import { useAddComment, useDeleteComment, useUpdateComment } from '@/hooks/useComments';
 import { useSession } from '@/lib/auth';
 import { formatRelative } from '@/lib/format';
-import { Markdown } from '@/components/issue/Markdown';
+import type { CommentWithAuthor } from '@simplekanban/shared';
+import { MoreHorizontal } from 'lucide-react';
+import { useState } from 'react';
 
 export function IssueComments({
   issueId,
@@ -63,9 +54,7 @@ export function IssueComments({
               />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium">
-                    {c.author.name || c.author.email}
-                  </span>
+                  <span className="text-sm font-medium">{c.author.name || c.author.email}</span>
                   <span className="text-2xs text-[var(--text-tertiary)]">
                     {formatRelative(c.createdAt)}
                     {c.updatedAt !== c.createdAt ? ' (edited)' : ''}
@@ -86,10 +75,7 @@ export function IssueComments({
                         >
                           Edit
                         </MenuItem>
-                        <MenuItem
-                          destructive
-                          onSelect={() => del.mutate(c.id)}
-                        >
+                        <MenuItem destructive onSelect={() => del.mutate(c.id)}>
                           Delete
                         </MenuItem>
                       </MenuContent>
@@ -115,11 +101,7 @@ export function IssueComments({
                       >
                         Save
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setEditingId(null)}
-                      >
+                      <Button variant="ghost" size="sm" onClick={() => setEditingId(null)}>
                         Cancel
                       </Button>
                     </div>

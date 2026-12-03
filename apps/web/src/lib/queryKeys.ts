@@ -20,13 +20,13 @@ export const qk = {
 
   issue: (id: string) => ['issue', id] as const,
   issueByKey: (identifier: string) => ['issueByKey', identifier] as const,
+  issueByKeyAll: () => ['issueByKey'] as const,
 
   labels: (ws: string) => ['labels', ws] as const,
   projects: (ws: string) => ['projects', ws] as const,
   project: (id: string) => ['project', id] as const,
 
-  notifications: (unread?: boolean) =>
-    ['notifications', unread ?? false] as const,
+  notifications: (unread?: boolean) => ['notifications', unread ?? false] as const,
 
   apiKeys: (ws: string) => ['apiKeys', ws] as const,
 

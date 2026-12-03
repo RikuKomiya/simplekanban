@@ -1,16 +1,5 @@
-import { useParams } from '@tanstack/react-router';
-import type { IssueDetail, PriorityValue } from '@simplekanban/shared';
-import { PRIORITY_LABELS } from '@simplekanban/shared';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import { useStates, useCycles } from '@/hooks/useTeamData';
-import { useProjects } from '@/hooks/useProjects';
-import { useUpdateIssue } from '@/hooks/useIssue';
-import { useToggleIssueLabel } from '@/hooks/useIssueLabels';
-import { SelectMenu } from '@/components/ui/SelectMenu';
-import { StateIcon } from '@/components/icons/StateIcon';
 import { PriorityIcon } from '@/components/icons/PriorityIcon';
-import { Avatar } from '@/components/ui/Avatar';
-import { Chip, ColorDot } from '@/components/ui/Chip';
+import { StateIcon } from '@/components/icons/StateIcon';
 import {
   assigneeOptions,
   labelOptions,
@@ -18,7 +7,18 @@ import {
   priorityOptions,
   stateOptions,
 } from '@/components/pickers/options';
+import { Avatar } from '@/components/ui/Avatar';
+import { Chip, ColorDot } from '@/components/ui/Chip';
+import { SelectMenu } from '@/components/ui/SelectMenu';
+import { useUpdateIssue } from '@/hooks/useIssue';
+import { useToggleIssueLabel } from '@/hooks/useIssueLabels';
+import { useProjects } from '@/hooks/useProjects';
+import { useStates, useCycles } from '@/hooks/useTeamData';
+import { useWorkspace } from '@/hooks/useWorkspace';
 import { formatDate, formatDateInput, dateInputToIso } from '@/lib/format';
+import type { IssueDetail, PriorityValue } from '@simplekanban/shared';
+import { PRIORITY_LABELS } from '@simplekanban/shared';
+import { useParams } from '@tanstack/react-router';
 
 const ROW = 'flex items-center gap-2 py-1.5';
 const LABEL = 'w-[88px] shrink-0 text-2xs text-[var(--text-tertiary)]';
@@ -86,9 +86,7 @@ export function IssueProperties({ issue }: { issue: IssueDetail }) {
         <SelectMenu
           options={assigneeOptions(members.map((m) => m.user))}
           value={issue.assigneeId ?? '__none__'}
-          onSelect={(v) =>
-            patch({ assigneeId: v === '__none__' ? null : v })
-          }
+          onSelect={(v) => patch({ assigneeId: v === '__none__' ? null : v })}
           searchPlaceholder="Assign to…"
           trigger={
             <button className={PILL}>
@@ -159,9 +157,7 @@ export function IssueProperties({ issue }: { issue: IssueDetail }) {
             })),
           ]}
           value={issue.estimate != null ? String(issue.estimate) : '__none__'}
-          onSelect={(v) =>
-            patch({ estimate: v === '__none__' ? null : Number(v) })
-          }
+          onSelect={(v) => patch({ estimate: v === '__none__' ? null : Number(v) })}
           searchPlaceholder="Set estimate…"
           trigger={
             <button className={PILL}>
@@ -190,9 +186,7 @@ export function IssueProperties({ issue }: { issue: IssueDetail }) {
             })),
           ]}
           value={issue.projectId ?? '__none__'}
-          onSelect={(v) =>
-            patch({ projectId: v === '__none__' ? null : v })
-          }
+          onSelect={(v) => patch({ projectId: v === '__none__' ? null : v })}
           searchPlaceholder="Set project…"
           trigger={
             <button className={PILL}>

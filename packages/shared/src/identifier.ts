@@ -22,9 +22,7 @@ export function parseIdentifier(identifier: string): ParsedIdentifier {
 }
 
 /** Safe variant: returns `null` instead of throwing on malformed input. */
-export function tryParseIdentifier(
-  identifier: string,
-): ParsedIdentifier | null {
+export function tryParseIdentifier(identifier: string): ParsedIdentifier | null {
   try {
     return parseIdentifier(identifier);
   } catch {

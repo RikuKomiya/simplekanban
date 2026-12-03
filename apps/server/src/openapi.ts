@@ -282,7 +282,13 @@ export const openApiDocument = {
     },
     '/issues/by-key/{identifier}': {
       parameters: [
-        { name: 'identifier', in: 'path', required: true, schema: { type: 'string' }, example: 'ENG-42' },
+        {
+          name: 'identifier',
+          in: 'path',
+          required: true,
+          schema: { type: 'string' },
+          example: 'ENG-42',
+        },
       ],
       get: {
         operationId: 'getIssueByKey',
@@ -477,9 +483,7 @@ export const openApiDocument = {
       get: {
         operationId: 'search',
         summary: 'Search issues by identifier or title/description',
-        parameters: [
-          { name: 'q', in: 'query', required: true, schema: { type: 'string' } },
-        ],
+        parameters: [{ name: 'q', in: 'query', required: true, schema: { type: 'string' } }],
         responses: {
           '200': listResponse('#/components/schemas/IssueWithRelations'),
           ...commonErrors,
@@ -717,8 +721,18 @@ export const openApiDocument = {
       Project: {
         type: 'object',
         required: [
-          'id', 'workspaceId', 'name', 'description', 'icon', 'color',
-          'status', 'leadId', 'startDate', 'targetDate', 'sortOrder', 'createdAt',
+          'id',
+          'workspaceId',
+          'name',
+          'description',
+          'icon',
+          'color',
+          'status',
+          'leadId',
+          'startDate',
+          'targetDate',
+          'sortOrder',
+          'createdAt',
         ],
         properties: {
           id: { type: 'string' },
@@ -754,10 +768,25 @@ export const openApiDocument = {
       Issue: {
         type: 'object',
         required: [
-          'id', 'teamId', 'number', 'title', 'description', 'stateId',
-          'priority', 'assigneeId', 'creatorId', 'parentId', 'projectId',
-          'cycleId', 'estimate', 'sortOrder', 'dueDate', 'createdAt',
-          'updatedAt', 'completedAt', 'canceledAt',
+          'id',
+          'teamId',
+          'number',
+          'title',
+          'description',
+          'stateId',
+          'priority',
+          'assigneeId',
+          'creatorId',
+          'parentId',
+          'projectId',
+          'cycleId',
+          'estimate',
+          'sortOrder',
+          'dueDate',
+          'createdAt',
+          'updatedAt',
+          'completedAt',
+          'canceledAt',
         ],
         properties: {
           id: { type: 'string' },
@@ -790,10 +819,7 @@ export const openApiDocument = {
             properties: {
               labels: { type: 'array', items: { $ref: '#/components/schemas/Label' } },
               assignee: {
-                oneOf: [
-                  { $ref: '#/components/schemas/UserSummary' },
-                  { type: 'null' },
-                ],
+                oneOf: [{ $ref: '#/components/schemas/UserSummary' }, { type: 'null' }],
               },
               blockedBy: {
                 type: 'array',
@@ -866,8 +892,14 @@ export const openApiDocument = {
           {
             type: 'object',
             required: [
-              'labels', 'assignee', 'blockedBy', 'creator', 'state',
-              'comments', 'activities', 'subIssues',
+              'labels',
+              'assignee',
+              'blockedBy',
+              'creator',
+              'state',
+              'comments',
+              'activities',
+              'subIssues',
             ],
             properties: {
               labels: { type: 'array', items: { $ref: '#/components/schemas/Label' } },
@@ -880,8 +912,14 @@ export const openApiDocument = {
               },
               creator: { $ref: '#/components/schemas/UserSummary' },
               state: { $ref: '#/components/schemas/WorkflowState' },
-              comments: { type: 'array', items: { $ref: '#/components/schemas/CommentWithAuthor' } },
-              activities: { type: 'array', items: { $ref: '#/components/schemas/IssueActivityWithActor' } },
+              comments: {
+                type: 'array',
+                items: { $ref: '#/components/schemas/CommentWithAuthor' },
+              },
+              activities: {
+                type: 'array',
+                items: { $ref: '#/components/schemas/IssueActivityWithActor' },
+              },
               subIssues: { type: 'array', items: { $ref: '#/components/schemas/Issue' } },
             },
           },
@@ -889,7 +927,16 @@ export const openApiDocument = {
       },
       Notification: {
         type: 'object',
-        required: ['id', 'userId', 'workspaceId', 'issueId', 'actorId', 'type', 'readAt', 'createdAt'],
+        required: [
+          'id',
+          'userId',
+          'workspaceId',
+          'issueId',
+          'actorId',
+          'type',
+          'readAt',
+          'createdAt',
+        ],
         properties: {
           id: { type: 'string' },
           userId: { type: 'string' },
@@ -903,7 +950,16 @@ export const openApiDocument = {
       },
       ApiKey: {
         type: 'object',
-        required: ['id', 'userId', 'workspaceId', 'name', 'prefix', 'scopes', 'lastUsedAt', 'createdAt'],
+        required: [
+          'id',
+          'userId',
+          'workspaceId',
+          'name',
+          'prefix',
+          'scopes',
+          'lastUsedAt',
+          'createdAt',
+        ],
         properties: {
           id: { type: 'string' },
           userId: { type: 'string' },
@@ -986,7 +1042,10 @@ export const openApiDocument = {
         required: ['name', 'type', 'color'],
         properties: {
           name: { type: 'string' },
-          type: { type: 'string', enum: ['backlog', 'unstarted', 'started', 'completed', 'canceled'] },
+          type: {
+            type: 'string',
+            enum: ['backlog', 'unstarted', 'started', 'completed', 'canceled'],
+          },
           color: { type: 'string' },
           position: { type: 'number' },
         },
@@ -995,7 +1054,10 @@ export const openApiDocument = {
         type: 'object',
         properties: {
           name: { type: 'string' },
-          type: { type: 'string', enum: ['backlog', 'unstarted', 'started', 'completed', 'canceled'] },
+          type: {
+            type: 'string',
+            enum: ['backlog', 'unstarted', 'started', 'completed', 'canceled'],
+          },
           color: { type: 'string' },
           position: { type: 'number' },
         },

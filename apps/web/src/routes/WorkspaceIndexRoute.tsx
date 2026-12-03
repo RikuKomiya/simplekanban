@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
-import { useNavigate, useParams } from '@tanstack/react-router';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import { Spinner } from '@/components/ui/Spinner';
-import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Spinner } from '@/components/ui/Spinner';
+import { useWorkspace } from '@/hooks/useWorkspace';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { useEffect } from 'react';
 
 /** `/:ws` → redirect to the first team's board. */
 export function WorkspaceIndexRoute() {
@@ -39,9 +39,7 @@ export function WorkspaceIndexRoute() {
         action={
           <Button
             variant="primary"
-            onClick={() =>
-              navigate({ to: '/$ws/settings/teams', params: { ws } })
-            }
+            onClick={() => navigate({ to: '/$ws/settings/teams', params: { ws } })}
           >
             Create a team
           </Button>

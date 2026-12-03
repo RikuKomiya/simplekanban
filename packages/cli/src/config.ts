@@ -1,12 +1,6 @@
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import {
-  chmodSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  writeFileSync,
-} from 'node:fs';
 
 /**
  * Persisted configuration shape (`~/.config/kan/config.json`).
@@ -81,9 +75,7 @@ export function loadFileConfig(env: EnvSnapshot = process.env): FileConfig {
   try {
     raw = readFileSync(path, 'utf8');
   } catch (err) {
-    throw new Error(
-      `Failed to read config at ${path}: ${(err as Error).message}`,
-    );
+    throw new Error(`Failed to read config at ${path}: ${(err as Error).message}`);
   }
   if (raw.trim().length === 0) return {};
   let parsed: unknown;
@@ -99,10 +91,7 @@ export function loadFileConfig(env: EnvSnapshot = process.env): FileConfig {
 }
 
 /** Write the config file (creating the directory) with mode 600. */
-export function saveFileConfig(
-  config: FileConfig,
-  env: EnvSnapshot = process.env,
-): string {
+export function saveFileConfig(config: FileConfig, env: EnvSnapshot = process.env): string {
   const dir = configDir(env);
   mkdirSync(dir, { recursive: true });
   const path = configPath(env);
@@ -127,12 +116,8 @@ export function resolveConfig(
   env: EnvSnapshot = process.env,
   overrides: ConfigOverrides = {},
 ): ResolvedConfig {
-  const envUrl = env.KAN_API_URL && env.KAN_API_URL.length > 0
-    ? env.KAN_API_URL
-    : undefined;
-  const envKey = env.KAN_API_KEY && env.KAN_API_KEY.length > 0
-    ? env.KAN_API_KEY
-    : undefined;
+  const envUrl = env.KAN_API_URL && env.KAN_API_URL.length > 0 ? env.KAN_API_URL : undefined;
+  const envKey = env.KAN_API_KEY && env.KAN_API_KEY.length > 0 ? env.KAN_API_KEY : undefined;
 
   return {
     apiUrl: envUrl ?? file.apiUrl,

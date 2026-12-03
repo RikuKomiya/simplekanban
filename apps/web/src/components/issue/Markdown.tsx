@@ -152,8 +152,7 @@ function renderInline(text: string): ReactNode {
   const tokens: ReactNode[] = [];
   let remaining = text;
   let key = 0;
-  const pattern =
-    /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)|(\[[^\]]+\]\([^)]+\))/;
+  const pattern = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)|(\[[^\]]+\]\([^)]+\))/;
 
   while (remaining.length) {
     const match = pattern.exec(remaining);

@@ -1,9 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import {
-  formatIdentifier,
-  parseIdentifier,
-  tryParseIdentifier,
-} from './identifier.js';
+import { formatIdentifier, parseIdentifier, tryParseIdentifier } from './identifier.js';
 
 describe('parseIdentifier', () => {
   test('parses a standard identifier', () => {

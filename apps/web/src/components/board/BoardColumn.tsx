@@ -1,17 +1,11 @@
-import { useDroppable } from '@dnd-kit/core';
-import {
-  SortableContext,
-  verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
-import type {
-  IssueWithRelations,
-  WorkflowState,
-} from '@simplekanban/shared';
-import { Plus } from 'lucide-react';
 import { StateIcon } from '@/components/icons/StateIcon';
-import { IssueCard } from './IssueCard';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { cn } from '@/lib/cn';
+import { useDroppable } from '@dnd-kit/core';
+import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import type { IssueWithRelations, WorkflowState } from '@simplekanban/shared';
+import { Plus } from 'lucide-react';
+import { IssueCard } from './IssueCard';
 
 interface Props {
   state: WorkflowState;
@@ -43,9 +37,7 @@ export function BoardColumn({
       <div className="mb-2 flex items-center gap-2 px-1">
         <StateIcon type={state.type} color={state.color} size={15} />
         <span className="text-sm font-medium">{state.name}</span>
-        <span className="text-xs text-[var(--text-tertiary)]">
-          {issues.length}
-        </span>
+        <span className="text-xs text-[var(--text-tertiary)]">{issues.length}</span>
         <Tooltip content="Add issue">
           <button
             onClick={() => onAddIssue(state.id)}
@@ -65,10 +57,7 @@ export function BoardColumn({
           isOver && issues.length === 0 && 'bg-[var(--hover)]/50',
         )}
       >
-        <SortableContext
-          items={issues.map((i) => i.id)}
-          strategy={verticalListSortingStrategy}
-        >
+        <SortableContext items={issues.map((i) => i.id)} strategy={verticalListSortingStrategy}>
           {issues.map((issue) => (
             <IssueCard
               key={issue.id}

@@ -1,6 +1,6 @@
-import type { IssueActivityWithActor } from '@simplekanban/shared';
 import { Avatar } from '@/components/ui/Avatar';
 import { formatRelative } from '@/lib/format';
+import type { IssueActivityWithActor } from '@simplekanban/shared';
 
 interface ActivityData {
   from?: unknown;
@@ -37,9 +37,7 @@ function describe(activity: IssueActivityWithActor): string {
     case 'state_changed':
       return `changed status${detail(fromTo(d.fromName ?? d.from, d.toName ?? d.to))}`;
     case 'assignee_changed':
-      return d.toName || d.to
-        ? `assigned to ${d.toName ?? d.to}`
-        : 'unassigned the issue';
+      return d.toName || d.to ? `assigned to ${d.toName ?? d.to}` : 'unassigned the issue';
     case 'priority_changed':
       return `changed priority${detail(fromTo(d.fromName ?? d.from, d.toName ?? d.to))}`;
     case 'title_changed':
@@ -65,11 +63,7 @@ function describe(activity: IssueActivityWithActor): string {
   }
 }
 
-export function IssueActivityTimeline({
-  activities,
-}: {
-  activities: IssueActivityWithActor[];
-}) {
+export function IssueActivityTimeline({ activities }: { activities: IssueActivityWithActor[] }) {
   if (activities.length === 0) return null;
   return (
     <div className="flex flex-col gap-3">
@@ -92,9 +86,7 @@ export function IssueActivityTimeline({
               </span>{' '}
               {describe(a)}
             </span>
-            <span className="text-[var(--text-tertiary)]">
-              · {formatRelative(a.createdAt)}
-            </span>
+            <span className="text-[var(--text-tertiary)]">· {formatRelative(a.createdAt)}</span>
           </div>
         ))}
       </div>

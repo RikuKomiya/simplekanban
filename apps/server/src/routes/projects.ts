@@ -1,12 +1,12 @@
-import { Hono } from 'hono';
-import { asc, eq } from 'drizzle-orm';
 import { genId, project } from '@simplekanban/db';
 import { CreateProjectInput, UpdateProjectInput } from '@simplekanban/shared';
+import type { RealtimeEvent } from '@simplekanban/shared';
+import { asc, eq } from 'drizzle-orm';
+import { Hono } from 'hono';
 import { getProjectWithAccess, requireWorkspaceAccess } from '../access.ts';
 import { serializeProject } from '../serialize.ts';
-import { parseBody } from '../validate.ts';
 import type { AppEnv } from '../types.ts';
-import type { RealtimeEvent } from '@simplekanban/shared';
+import { parseBody } from '../validate.ts';
 
 export const projectsRouter = new Hono<AppEnv>();
 

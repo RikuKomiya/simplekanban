@@ -1,8 +1,8 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { api } from '@/lib/api';
 import type { CreateIssueInput, IssueDetail } from '@simplekanban/shared';
 import { formatIdentifier } from '@simplekanban/shared';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { api } from '@/lib/api';
 
 interface CreateArgs {
   teamId: string;
@@ -21,8 +21,7 @@ export function useCreateIssue() {
   const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ teamId, input }: CreateArgs) =>
-      api.issues.create(teamId, input),
+    mutationFn: ({ teamId, input }: CreateArgs) => api.issues.create(teamId, input),
     onSuccess: (issue: IssueDetail, vars) => {
       qc.invalidateQueries({ queryKey: ['issues'] });
       qc.setQueryData(['issue', issue.id], issue);

@@ -1,6 +1,6 @@
+import { cn } from '@/lib/cn';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { forwardRef, type ReactNode } from 'react';
-import { cn } from '@/lib/cn';
 
 export const Menu = DropdownMenu.Root;
 export const MenuTrigger = DropdownMenu.Trigger;

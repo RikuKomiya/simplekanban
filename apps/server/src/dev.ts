@@ -1,7 +1,6 @@
-import { createClient } from '@libsql/client';
 import { resolve } from 'node:path';
+import { createClient } from '@libsql/client';
 import { createDb } from '@simplekanban/db';
-import type { RealtimeEvent } from '@simplekanban/shared';
 import { createApp } from './app.ts';
 import { authMethodsOf, createAuth } from './auth.ts';
 import { resolveAuth, type ResolvedAuth } from './middleware.ts';
@@ -13,7 +12,7 @@ const PORT = Number(process.env.PORT ?? 8787);
 
 // Resolve repo-root paths. dev.ts lives at apps/server/src/dev.ts → up 3 levels.
 const repoRoot = resolve(import.meta.dir, '../../..');
-const dbPath = resolve(repoRoot, 'local.db');
+const dbPath = resolve(repoRoot, process.env.LOCAL_DB_PATH ?? 'local.db');
 const dbUrl = `file:${dbPath}`;
 const migrationsDir = resolve(repoRoot, 'packages/db/migrations');
 
@@ -26,11 +25,8 @@ const AUTH_ALLOWED_EMAIL_DOMAINS =
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
 const GOOGLE_HOSTED_DOMAIN = process.env.GOOGLE_HOSTED_DOMAIN;
-const trustedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:8787',
-  BETTER_AUTH_URL,
-];
+const WEB_ORIGIN = process.env.WEB_ORIGIN ?? 'http://localhost:5173';
+const trustedOrigins = [WEB_ORIGIN, 'http://localhost:8787', BETTER_AUTH_URL];
 const allowedEmailDomains = AUTH_ALLOWED_EMAIL_DOMAINS.split(',')
   .map((domain) => domain.trim().toLowerCase())
   .filter(Boolean);
@@ -83,14 +79,11 @@ interface SocketData {
 
 const app = createApp({
   services: () => services,
-  corsOrigins: ['http://localhost:5173', 'http://localhost:8787'],
+  corsOrigins: [WEB_ORIGIN, 'http://localhost:8787'],
   // The actual upgrade is performed by Bun.serve (see fetch below); this hook
   // is only reached if a /ws request slips through without an Upgrade header.
   onWsUpgrade: (c) =>
-    c.json(
-      { error: { code: 'upgrade_required', message: 'WebSocket upgrade required' } },
-      426,
-    ),
+    c.json({ error: { code: 'upgrade_required', message: 'WebSocket upgrade required' } }, 426),
 });
 
 const server = Bun.serve<SocketData>({
@@ -160,21 +153,13 @@ const server = Bun.serve<SocketData>({
 });
 
 /** Membership check used by the dev WS gate (mirrors access.requireWorkspaceAccess). */
-async function isWorkspaceMember(
-  workspaceId: string,
-  userId: string,
-): Promise<boolean> {
+async function isWorkspaceMember(workspaceId: string, userId: string): Promise<boolean> {
   const { workspaceMember } = await import('@simplekanban/db');
   const { and, eq } = await import('drizzle-orm');
   const rows = await db
     .select({ id: workspaceMember.id })
     .from(workspaceMember)
-    .where(
-      and(
-        eq(workspaceMember.workspaceId, workspaceId),
-        eq(workspaceMember.userId, userId),
-      ),
-    )
+    .where(and(eq(workspaceMember.workspaceId, workspaceId), eq(workspaceMember.userId, userId)))
     .limit(1);
   return rows.length > 0;
 }

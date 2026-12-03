@@ -1,8 +1,8 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { IssueDetail, IssueWithRelations, Label } from '@simplekanban/shared';
-import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { qk } from '@/lib/queryKeys';
+import type { IssueDetail, IssueWithRelations, Label } from '@simplekanban/shared';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
 /**
  * Toggle a label on an issue. Optimistically patches both the detail and all
@@ -12,13 +12,7 @@ export function useToggleIssueLabel(issueId: string) {
   const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({
-      label,
-      attached,
-    }: {
-      label: Label;
-      attached: boolean;
-    }) => {
+    mutationFn: async ({ label, attached }: { label: Label; attached: boolean }) => {
       if (attached) {
         await api.issues.removeLabel(issueId, label.id);
       } else {
@@ -30,9 +24,7 @@ export function useToggleIssueLabel(issueId: string) {
       const prevDetail = qc.getQueryData<IssueDetail>(qk.issue(issueId));
 
       const apply = (labels: Label[]): Label[] =>
-        attached
-          ? labels.filter((l) => l.id !== label.id)
-          : [...labels, label];
+        attached ? labels.filter((l) => l.id !== label.id) : [...labels, label];
 
       if (prevDetail) {
         qc.setQueryData<IssueDetail>(qk.issue(issueId), {
@@ -42,19 +34,15 @@ export function useToggleIssueLabel(issueId: string) {
       }
 
       const snapshots: [readonly unknown[], IssueWithRelations[]][] = [];
-      qc.getQueriesData<IssueWithRelations[]>({ queryKey: ['issues'] }).forEach(
-        ([key, list]) => {
-          if (!Array.isArray(list)) return;
-          if (!list.some((i) => i.id === issueId)) return;
-          snapshots.push([key, list]);
-          qc.setQueryData<IssueWithRelations[]>(
-            key,
-            list.map((i) =>
-              i.id === issueId ? { ...i, labels: apply(i.labels) } : i,
-            ),
-          );
-        },
-      );
+      qc.getQueriesData<IssueWithRelations[]>({ queryKey: ['issues'] }).forEach(([key, list]) => {
+        if (!Array.isArray(list)) return;
+        if (!list.some((i) => i.id === issueId)) return;
+        snapshots.push([key, list]);
+        qc.setQueryData<IssueWithRelations[]>(
+          key,
+          list.map((i) => (i.id === issueId ? { ...i, labels: apply(i.labels) } : i)),
+        );
+      });
 
       return { prevDetail, snapshots };
     },

@@ -1,16 +1,16 @@
-import { useMemo } from 'react';
-import { useParams } from '@tanstack/react-router';
-import { useQueries } from '@tanstack/react-query';
-import type { IssueWithRelations } from '@simplekanban/shared';
-import { CircleUser } from 'lucide-react';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import { useSession } from '@/lib/auth';
-import { api } from '@/lib/api';
-import { useUiStore } from '@/stores/ui';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { IssueRow } from '@/components/list/IssueRow';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SkeletonRows } from '@/components/ui/Skeleton';
+import { useWorkspace } from '@/hooks/useWorkspace';
+import { api } from '@/lib/api';
+import { useSession } from '@/lib/auth';
+import { useUiStore } from '@/stores/ui';
+import type { IssueWithRelations } from '@simplekanban/shared';
+import { useQueries } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
+import { CircleUser } from 'lucide-react';
+import { useMemo } from 'react';
 
 export function MyIssuesPage() {
   const { ws } = useParams({ strict: false }) as { ws: string };
@@ -41,9 +41,7 @@ export function MyIssuesPage() {
     });
     // Sort by updatedAt desc.
     out.sort(
-      (a, b) =>
-        new Date(b.issue.updatedAt).getTime() -
-        new Date(a.issue.updatedAt).getTime(),
+      (a, b) => new Date(b.issue.updatedAt).getTime() - new Date(a.issue.updatedAt).getTime(),
     );
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -63,12 +61,7 @@ export function MyIssuesPage() {
       ) : (
         <div className="flex-1 overflow-y-auto divide-y divide-[var(--border)]/60">
           {rows.map(({ issue, teamKey }) => (
-            <IssueRow
-              key={issue.id}
-              issue={issue}
-              teamKey={teamKey}
-              onOpen={openPeek}
-            />
+            <IssueRow key={issue.id} issue={issue} teamKey={teamKey} onOpen={openPeek} />
           ))}
         </div>
       )}

@@ -1,7 +1,15 @@
-import { useEffect, useState } from 'react';
-import { Command } from 'cmdk';
-import { useNavigate, useParams } from '@tanstack/react-router';
+import { PriorityIcon } from '@/components/icons/PriorityIcon';
+import { Dialog, DialogContent } from '@/components/ui/Dialog';
+import { useDebounced } from '@/hooks/useDebounced';
+import { useWorkspace } from '@/hooks/useWorkspace';
+import { api } from '@/lib/api';
+import { qk } from '@/lib/queryKeys';
+import { useThemeStore } from '@/stores/theme';
+import { useUiStore } from '@/stores/ui';
+import { formatIdentifier, type PriorityValue } from '@simplekanban/shared';
 import { useQuery } from '@tanstack/react-query';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { Command } from 'cmdk';
 import {
   CircleUser,
   Folders,
@@ -13,15 +21,7 @@ import {
   Search,
   Sun,
 } from 'lucide-react';
-import { formatIdentifier, type PriorityValue } from '@simplekanban/shared';
-import { Dialog, DialogContent } from '@/components/ui/Dialog';
-import { useUiStore } from '@/stores/ui';
-import { useThemeStore } from '@/stores/theme';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import { useDebounced } from '@/hooks/useDebounced';
-import { api } from '@/lib/api';
-import { qk } from '@/lib/queryKeys';
-import { PriorityIcon } from '@/components/icons/PriorityIcon';
+import { useEffect, useState } from 'react';
 
 export function CommandPalette() {
   const open = useUiStore((s) => s.paletteOpen);
@@ -58,15 +58,8 @@ export function CommandPalette() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent
-        className="top-[12%] max-w-xl overflow-hidden p-0"
-        ariaLabel="Command palette"
-      >
-        <Command
-          shouldFilter={debounced.length === 0}
-          className="flex flex-col"
-          loop
-        >
+      <DialogContent className="top-[12%] max-w-xl overflow-hidden p-0" ariaLabel="Command palette">
+        <Command shouldFilter={debounced.length === 0} className="flex flex-col" loop>
           <div className="flex items-center gap-2 border-b border-[var(--border)] px-3">
             <Search size={15} className="text-[var(--text-tertiary)]" />
             <Command.Input
@@ -108,10 +101,7 @@ export function CommandPalette() {
                       }
                       className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-2 text-sm data-[selected=true]:bg-[var(--hover)] cursor-pointer"
                     >
-                      <PriorityIcon
-                        priority={issue.priority as PriorityValue}
-                        size={14}
-                      />
+                      <PriorityIcon priority={issue.priority as PriorityValue} size={14} />
                       <span className="font-mono text-2xs text-[var(--text-tertiary)] w-14 shrink-0">
                         {identifier}
                       </span>
@@ -171,23 +161,17 @@ export function CommandPalette() {
                   <PItem
                     icon={<Inbox size={15} />}
                     label="Go to inbox"
-                    onSelect={() =>
-                      go(() => navigate({ to: '/$ws/inbox', params: { ws } }))
-                    }
+                    onSelect={() => go(() => navigate({ to: '/$ws/inbox', params: { ws } }))}
                   />
                   <PItem
                     icon={<CircleUser size={15} />}
                     label="Go to my issues"
-                    onSelect={() =>
-                      go(() => navigate({ to: '/$ws/my-issues', params: { ws } }))
-                    }
+                    onSelect={() => go(() => navigate({ to: '/$ws/my-issues', params: { ws } }))}
                   />
                   <PItem
                     icon={<Folders size={15} />}
                     label="Go to projects"
-                    onSelect={() =>
-                      go(() => navigate({ to: '/$ws/projects', params: { ws } }))
-                    }
+                    onSelect={() => go(() => navigate({ to: '/$ws/projects', params: { ws } }))}
                   />
                 </Command.Group>
 

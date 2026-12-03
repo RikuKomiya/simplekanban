@@ -1,21 +1,11 @@
-import {
-  useMutation,
-  useQueryClient,
-  type QueryClient,
-} from '@tanstack/react-query';
-import type {
-  CreateStateInput,
-  UpdateStateInput,
-} from '@simplekanban/shared';
-import { ApiError } from '@simplekanban/shared';
-import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { qk } from '@/lib/queryKeys';
+import type { CreateStateInput, UpdateStateInput } from '@simplekanban/shared';
+import { ApiError } from '@simplekanban/shared';
+import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
-function invalidateStateConsumers(
-  qc: QueryClient,
-  teamId: string | undefined,
-) {
+function invalidateStateConsumers(qc: QueryClient, teamId: string | undefined) {
   if (teamId) {
     qc.invalidateQueries({ queryKey: qk.teamStates(teamId) });
     qc.invalidateQueries({ queryKey: qk.issuesAll(teamId) });

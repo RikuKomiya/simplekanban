@@ -18,13 +18,7 @@ export function PriorityIcon({ priority, size = 16, className }: Props) {
   if (priority === 1) {
     // Urgent — filled warning badge.
     return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 16 16"
-        className={className}
-        aria-hidden="true"
-      >
+      <svg width={size} height={size} viewBox="0 0 16 16" className={className} aria-hidden="true">
         <rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#f2994a" />
         <rect x="7" y="3.75" width="2" height="5.5" rx="1" fill="#fff" />
         <rect x="7" y="10.75" width="2" height="2" rx="1" fill="#fff" />
@@ -44,13 +38,7 @@ export function PriorityIcon({ priority, size = 16, className }: Props) {
   ];
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 16 16"
-      className={className}
-      aria-hidden="true"
-    >
+    <svg width={size} height={size} viewBox="0 0 16 16" className={className} aria-hidden="true">
       {bars.map((b, i) => {
         const isLit = i < lit;
         if (priority === 0) {

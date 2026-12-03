@@ -1,15 +1,11 @@
-import { useState } from 'react';
+import { Button } from '@/components/ui/Button';
+import { ColorDot } from '@/components/ui/Chip';
+import { Input } from '@/components/ui/Input';
+import { useCreateLabel, useDeleteLabel, useUpdateLabel } from '@/hooks/useLabels';
+import { useWorkspace } from '@/hooks/useWorkspace';
 import { useParams } from '@tanstack/react-router';
 import { Trash2 } from 'lucide-react';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import {
-  useCreateLabel,
-  useDeleteLabel,
-  useUpdateLabel,
-} from '@/hooks/useLabels';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { ColorDot } from '@/components/ui/Chip';
+import { useState } from 'react';
 
 const PRESET_COLORS = [
   '#5e6ad2',
@@ -57,7 +53,10 @@ export function LabelsSettings() {
                 onClick={() => setColor(c)}
                 className="h-4 w-4 rounded-full ring-offset-1 ring-offset-[var(--bg)] data-[active=true]:ring-2"
                 data-active={c === color}
-                style={{ backgroundColor: c, boxShadow: c === color ? `0 0 0 2px var(--bg), 0 0 0 3px ${c}` : undefined }}
+                style={{
+                  backgroundColor: c,
+                  boxShadow: c === color ? `0 0 0 2px var(--bg), 0 0 0 3px ${c}` : undefined,
+                }}
               />
             ))}
           </div>
@@ -68,20 +67,14 @@ export function LabelsSettings() {
           onKeyDown={(e) => e.key === 'Enter' && submit()}
           placeholder="Label name"
         />
-        <Button
-          variant="primary"
-          disabled={!name.trim() || createLabel.isPending}
-          onClick={submit}
-        >
+        <Button variant="primary" disabled={!name.trim() || createLabel.isPending} onClick={submit}>
           Add
         </Button>
       </div>
 
       <div className="flex flex-col rounded-md border border-[var(--border)]">
         {(workspace?.labels ?? []).length === 0 ? (
-          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">
-            No labels yet.
-          </p>
+          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">No labels yet.</p>
         ) : (
           workspace!.labels.map((l) => (
             <div
@@ -93,8 +86,7 @@ export function LabelsSettings() {
                 defaultValue={l.name}
                 onBlur={(e) => {
                   const v = e.target.value.trim();
-                  if (v && v !== l.name)
-                    updateLabel.mutate({ id: l.id, input: { name: v } });
+                  if (v && v !== l.name) updateLabel.mutate({ id: l.id, input: { name: v } });
                 }}
                 className="flex-1 bg-transparent text-sm outline-none"
               />

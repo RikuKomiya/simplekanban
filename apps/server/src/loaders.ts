@@ -1,4 +1,3 @@
-import { and, asc, eq, inArray } from 'drizzle-orm';
 import {
   comment,
   issue,
@@ -14,11 +13,8 @@ import {
   type Label as DbLabel,
   type User as DbUser,
 } from '@simplekanban/db';
-import type {
-  IssueBlockerRef,
-  IssueDetail,
-  IssueWithRelations,
-} from '@simplekanban/shared';
+import type { IssueBlockerRef, IssueDetail, IssueWithRelations } from '@simplekanban/shared';
+import { and, asc, eq, inArray } from 'drizzle-orm';
 import {
   serializeActivityWithActor,
   serializeCommentWithAuthor,
@@ -30,10 +26,7 @@ import {
 } from './serialize.ts';
 
 /** Load the labels attached to a single issue. */
-export async function loadIssueLabels(
-  db: Database,
-  issueId: string,
-): Promise<DbLabel[]> {
+export async function loadIssueLabels(db: Database, issueId: string): Promise<DbLabel[]> {
   const rows = await db
     .select({ label })
     .from(issueLabel)
@@ -69,9 +62,7 @@ export async function toIssuesWithRelations(
   // Assignees.
   const assigneeIds = [
     ...new Set(
-      issues
-        .map((i) => i.assigneeId)
-        .filter((v): v is string => v !== null && v !== undefined),
+      issues.map((i) => i.assigneeId).filter((v): v is string => v !== null && v !== undefined),
     ),
   ];
   const usersById = await loadUsersById(db, assigneeIds);
@@ -92,25 +83,16 @@ export async function toIssuesWithRelations(
 }
 
 /** Single-issue convenience wrapper around {@link toIssuesWithRelations}. */
-export async function toIssueWithRelations(
-  db: Database,
-  i: DbIssue,
-): Promise<IssueWithRelations> {
+export async function toIssueWithRelations(db: Database, i: DbIssue): Promise<IssueWithRelations> {
   const [result] = await toIssuesWithRelations(db, [i]);
   return result!;
 }
 
 /** Load a map of user id → user row for the given ids. */
-export async function loadUsersById(
-  db: Database,
-  ids: string[],
-): Promise<Map<string, DbUser>> {
+export async function loadUsersById(db: Database, ids: string[]): Promise<Map<string, DbUser>> {
   const map = new Map<string, DbUser>();
   if (ids.length === 0) return map;
-  const rows = await db
-    .select()
-    .from(userTable)
-    .where(inArray(userTable.id, ids));
+  const rows = await db.select().from(userTable).where(inArray(userTable.id, ids));
   for (const u of rows) map.set(u.id, u);
   return map;
 }
@@ -119,10 +101,7 @@ export async function loadUsersById(
  * Build the full `IssueDetail` payload: labels, assignee, creator, state,
  * comments (with authors), activities (with actors), and sub-issues.
  */
-export async function loadIssueDetail(
-  db: Database,
-  i: DbIssue,
-): Promise<IssueDetail> {
+export async function loadIssueDetail(db: Database, i: DbIssue): Promise<IssueDetail> {
   const labels = await loadIssueLabels(db, i.id);
 
   const stateRows = await db
@@ -173,9 +152,7 @@ export async function loadIssueDetail(
     blockedBy: blockedBy.get(i.id) ?? [],
     creator: serializeUserSummary(creator),
     state: serializeWorkflowState(state),
-    comments: commentRows.map((cm) =>
-      serializeCommentWithAuthor(cm, usersById.get(cm.authorId)!),
-    ),
+    comments: commentRows.map((cm) => serializeCommentWithAuthor(cm, usersById.get(cm.authorId)!)),
     activities: activityRows.map((act) =>
       serializeActivityWithActor(act, usersById.get(act.actorId)!),
     ),
@@ -214,10 +191,7 @@ export async function loadBlockedByRefs(
 }
 
 /** Resolve the default initial workflow state for a team (lowest position). */
-export async function getDefaultStateId(
-  db: Database,
-  teamId: string,
-): Promise<string | null> {
+export async function getDefaultStateId(db: Database, teamId: string): Promise<string | null> {
   const rows = await db
     .select()
     .from(workflowState)
@@ -236,9 +210,7 @@ export async function stateBelongsToTeam(
   const rows = await db
     .select({ id: workflowState.id })
     .from(workflowState)
-    .where(
-      and(eq(workflowState.id, stateId), eq(workflowState.teamId, teamId)),
-    )
+    .where(and(eq(workflowState.id, stateId), eq(workflowState.teamId, teamId)))
     .limit(1);
   return rows.length > 0;
 }

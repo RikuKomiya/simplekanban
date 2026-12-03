@@ -39,7 +39,7 @@ describe('sortOrderBetween', () => {
   });
 
   test('repeated inserts keep ordering monotonic', () => {
-    let lo = 0;
+    const lo = 0;
     let hi = 1024;
     let prev = -Infinity;
     for (let i = 0; i < 30; i++) {

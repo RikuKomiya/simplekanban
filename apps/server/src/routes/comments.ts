@@ -1,23 +1,20 @@
-import { Hono } from 'hono';
-import { eq } from 'drizzle-orm';
 import { comment } from '@simplekanban/db';
 import { UpdateCommentInput } from '@simplekanban/shared';
+import type { RealtimeEvent } from '@simplekanban/shared';
+import { eq } from 'drizzle-orm';
+import { Hono } from 'hono';
 import { getCommentWithAccess } from '../access.ts';
 import { forbidden } from '../errors.ts';
 import { serializeComment } from '../serialize.ts';
-import { parseBody } from '../validate.ts';
 import type { AppEnv } from '../types.ts';
-import type { RealtimeEvent } from '@simplekanban/shared';
+import { parseBody } from '../validate.ts';
 
 export const commentsRouter = new Hono<AppEnv>();
 
 /** PATCH /comments/:id — author only. */
 commentsRouter.patch('/comments/:id', async (c) => {
   const { db, publisher } = c.var.services;
-  const { comment: existing, team: t } = await getCommentWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { comment: existing, team: t } = await getCommentWithAccess(c, c.req.param('id'));
   if (existing.authorId !== c.var.user.id) {
     throw forbidden('Only the author can edit this comment');
   }
@@ -42,10 +39,7 @@ commentsRouter.patch('/comments/:id', async (c) => {
 /** DELETE /comments/:id — author only. */
 commentsRouter.delete('/comments/:id', async (c) => {
   const { db, publisher } = c.var.services;
-  const { comment: existing, team: t } = await getCommentWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { comment: existing, team: t } = await getCommentWithAccess(c, c.req.param('id'));
   if (existing.authorId !== c.var.user.id) {
     throw forbidden('Only the author can delete this comment');
   }

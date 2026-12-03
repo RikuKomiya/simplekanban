@@ -1,14 +1,11 @@
-import type {
-  IssueWithRelations,
-  PriorityValue,
-} from '@simplekanban/shared';
-import { formatIdentifier } from '@simplekanban/shared';
-import { CalendarClock } from 'lucide-react';
 import { PriorityIcon } from '@/components/icons/PriorityIcon';
 import { Avatar } from '@/components/ui/Avatar';
 import { ColorDot } from '@/components/ui/Chip';
-import { formatDate, isOverdue } from '@/lib/format';
 import { cn } from '@/lib/cn';
+import { formatDate, isOverdue } from '@/lib/format';
+import type { IssueWithRelations, PriorityValue } from '@simplekanban/shared';
+import { formatIdentifier } from '@simplekanban/shared';
+import { CalendarClock } from 'lucide-react';
 
 interface Props {
   issue: IssueWithRelations;
@@ -25,9 +22,7 @@ export function IssueRow({ issue, teamKey, onOpen, focused }: Props) {
       className={cn(
         'group flex w-full items-center gap-3 px-4 py-1.5 text-left',
         'border-l-2 transition-colors duration-100 hover:bg-[var(--hover)]',
-        focused
-          ? 'border-l-[var(--accent)] bg-[var(--hover)]'
-          : 'border-l-transparent',
+        focused ? 'border-l-[var(--accent)] bg-[var(--hover)]' : 'border-l-transparent',
       )}
     >
       <PriorityIcon priority={issue.priority as PriorityValue} size={15} />

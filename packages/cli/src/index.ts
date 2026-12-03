@@ -1,24 +1,16 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
-import {
-  toErrorParts,
-  type GlobalOptions,
-} from './context.js';
+import { toErrorParts, type GlobalOptions } from './context.js';
 export type { GlobalOptions };
-import {
-  dim,
-  err,
-  printJsonError,
-  setColor,
-} from './output.js';
+import { registerApiCommand } from './commands/api.js';
 import { registerAuthCommands } from './commands/auth.js';
-import { registerWorkspaceCommands } from './commands/workspace.js';
-import { registerTeamCommands } from './commands/team.js';
+import { registerCycleCommands } from './commands/cycle.js';
 import { registerIssueCommands } from './commands/issue.js';
 import { registerProjectCommands } from './commands/project.js';
-import { registerCycleCommands } from './commands/cycle.js';
 import { registerSearchCommand } from './commands/search.js';
-import { registerApiCommand } from './commands/api.js';
+import { registerTeamCommands } from './commands/team.js';
+import { registerWorkspaceCommands } from './commands/workspace.js';
+import { dim, err, printJsonError, setColor } from './output.js';
 
 interface RootOptions {
   json?: boolean;
@@ -111,9 +103,6 @@ Output:
   return program;
 }
 
-/** Names of the global flags we expose on leaf commands. */
-const GLOBAL_FLAG_NAMES = new Set(['json', 'color', 'workspace', 'team']);
-
 /** True if `cmd` already declares an option with the given long name. */
 function hasOption(cmd: Command, name: string): boolean {
   return cmd.options.some((o) => o.attributeName() === name);
@@ -137,10 +126,7 @@ function attachGlobalOptions(cmd: Command): void {
     cmd.option('--no-color', 'disable colored output');
   }
   if (!hasOption(cmd, 'workspace')) {
-    cmd.option(
-      '--workspace <ws>',
-      'workspace id, slug, or name (overrides default)',
-    );
+    cmd.option('--workspace <ws>', 'workspace id, slug, or name (overrides default)');
   }
   if (!hasOption(cmd, 'team')) {
     cmd.option('--team <team>', 'team key or name (overrides default)');

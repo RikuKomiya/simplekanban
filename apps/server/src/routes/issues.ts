@@ -1,5 +1,3 @@
-import { Hono } from 'hono';
-import { and, asc, desc, eq, gt, inArray, like, or, sql } from 'drizzle-orm';
 import {
   comment,
   genId,
@@ -30,6 +28,9 @@ import {
   type PriorityValue,
   type RealtimeEvent,
 } from '@simplekanban/shared';
+import { and, asc, desc, eq, gt, inArray, like, or, sql } from 'drizzle-orm';
+import { Hono } from 'hono';
+import type { Context } from 'hono';
 import {
   getIssueWithAccess,
   getMembership,
@@ -52,14 +53,9 @@ import {
   serializeCommentWithAuthor,
   serializeIssueUsage,
 } from '../serialize.ts';
-import {
-  createNotification,
-  getIssueParticipants,
-  recordActivity,
-} from '../sideeffects.ts';
-import { parseBody, parseInput } from '../validate.ts';
+import { createNotification, getIssueParticipants, recordActivity } from '../sideeffects.ts';
 import type { AppEnv } from '../types.ts';
-import type { Context } from 'hono';
+import { parseBody, parseInput } from '../validate.ts';
 
 export const issuesRouter = new Hono<AppEnv>();
 
@@ -115,10 +111,7 @@ issuesRouter.get('/teams/:teamId/issues', async (c) => {
   if (filters.project) conditions.push(eq(issue.projectId, filters.project));
   if (filters.q) {
     const term = `%${filters.q}%`;
-    const titleOrDesc = or(
-      like(issue.title, term),
-      like(issue.description, term),
-    );
+    const titleOrDesc = or(like(issue.title, term), like(issue.description, term));
     if (titleOrDesc) conditions.push(titleOrDesc);
   }
   if (filters.updatedSince) {
@@ -235,20 +228,14 @@ issuesRouter.post('/teams/:teamId/issues', async (c) => {
       ${now.getTime()}, ${now.getTime()}, NULL, NULL
   `);
 
-  const createdRows = await db
-    .select()
-    .from(issue)
-    .where(eq(issue.id, issueId))
-    .limit(1);
+  const createdRows = await db.select().from(issue).where(eq(issue.id, issueId)).limit(1);
   const created = createdRows[0];
   if (!created) throw new Error('Issue insert failed');
 
   // Attach labels.
   const labelIds = input.labelIds ?? [];
   if (labelIds.length > 0) {
-    await db
-      .insert(issueLabel)
-      .values(labelIds.map((labelId: string) => ({ issueId, labelId })));
+    await db.insert(issueLabel).values(labelIds.map((labelId: string) => ({ issueId, labelId })));
   }
 
   // Activity: created.
@@ -286,18 +273,12 @@ issuesRouter.post('/issues/batch', async (c) => {
   return c.json({ data });
 });
 
-async function visibleIssuesByIds(
-  c: Context<AppEnv>,
-  ids: string[],
-): Promise<DbIssue[]> {
+async function visibleIssuesByIds(c: Context<AppEnv>, ids: string[]): Promise<DbIssue[]> {
   const uniqueIds = [...new Set(ids)];
   if (uniqueIds.length === 0) return [];
 
   const { db } = c.var.services;
-  const rows = await db
-    .select()
-    .from(issue)
-    .where(inArray(issue.id, uniqueIds));
+  const rows = await db.select().from(issue).where(inArray(issue.id, uniqueIds));
   if (rows.length === 0) return [];
 
   const teamIds = [...new Set(rows.map((i) => i.teamId))];
@@ -349,10 +330,7 @@ issuesRouter.get('/issues/by-key/:identifier', async (c) => {
     throw badRequest('Invalid issue identifier', 'invalid_identifier');
   }
 
-  const teamRows = await db
-    .select()
-    .from(team)
-    .where(eq(team.key, parsed.teamKey));
+  const teamRows = await db.select().from(team).where(eq(team.key, parsed.teamKey));
   // Filter to teams the user can access; pick the first match by number.
   for (const t of teamRows) {
     const membership = await getMembership(db, t.workspaceId, c.var.user.id);
@@ -381,10 +359,7 @@ issuesRouter.get('/issues/by-key/:identifier', async (c) => {
 issuesRouter.patch('/issues/:id', async (c) => {
   requireApiScope(c, 'issues:write');
   const { db } = c.var.services;
-  const { issue: existing, team: t } = await getIssueWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { issue: existing, team: t } = await getIssueWithAccess(c, c.req.param('id'));
   const input = await parseBody(c, UpdateIssueInput);
 
   const patch: Partial<typeof issue.$inferInsert> = {};
@@ -444,10 +419,7 @@ issuesRouter.patch('/issues/:id', async (c) => {
       },
     });
   }
-  if (
-    input.assigneeId !== undefined &&
-    input.assigneeId !== existing.assigneeId
-  ) {
+  if (input.assigneeId !== undefined && input.assigneeId !== existing.assigneeId) {
     patch.assigneeId = input.assigneeId;
     assigneeChangedTo = input.assigneeId;
     const assigneeIds = [existing.assigneeId, input.assigneeId].filter(
@@ -476,9 +448,7 @@ issuesRouter.patch('/issues/:id', async (c) => {
   }
   if (input.projectId !== undefined && input.projectId !== existing.projectId) {
     patch.projectId = input.projectId;
-    const projectIds = [existing.projectId, input.projectId].filter(
-      (v): v is string => v != null,
-    );
+    const projectIds = [existing.projectId, input.projectId].filter((v): v is string => v != null);
     const projectRows = projectIds.length
       ? await db
           .select({ id: projectTable.id, name: projectTable.name })
@@ -530,11 +500,7 @@ issuesRouter.patch('/issues/:id', async (c) => {
   }
 
   patch.updatedAt = new Date();
-  const [updated] = await db
-    .update(issue)
-    .set(patch)
-    .where(eq(issue.id, existing.id))
-    .returning();
+  const [updated] = await db.update(issue).set(patch).where(eq(issue.id, existing.id)).returning();
 
   // Record activities.
   for (const act of activities) {
@@ -558,11 +524,7 @@ issuesRouter.patch('/issues/:id', async (c) => {
   }
   // Notifications: state change → participants.
   if (stateChanged) {
-    const participants = await getIssueParticipants(
-      db,
-      updated!,
-      c.var.user.id,
-    );
+    const participants = await getIssueParticipants(db, updated!, c.var.user.id);
     for (const userId of participants) {
       await createNotification(db, {
         userId,
@@ -586,15 +548,9 @@ issuesRouter.patch('/issues/:id', async (c) => {
 issuesRouter.delete('/issues/:id', async (c) => {
   requireApiScope(c, 'issues:write');
   const { db } = c.var.services;
-  const { issue: existing, team: t } = await getIssueWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { issue: existing, team: t } = await getIssueWithAccess(c, c.req.param('id'));
 
-  await db
-    .update(issue)
-    .set({ parentId: null })
-    .where(eq(issue.parentId, existing.id));
+  await db.update(issue).set({ parentId: null }).where(eq(issue.parentId, existing.id));
   await db.delete(issue).where(eq(issue.id, existing.id));
 
   await publish(c, t.workspaceId, 'issue.deleted', { id: existing.id });
@@ -615,12 +571,13 @@ issuesRouter.get('/issues/:id/comments', async (c) => {
     .from(comment)
     .where(eq(comment.issueId, existing.id))
     .orderBy(asc(comment.createdAt));
-  const usersById = await loadUsersById(db, rows.map((cm) => cm.authorId));
+  const usersById = await loadUsersById(
+    db,
+    rows.map((cm) => cm.authorId),
+  );
 
   return c.json({
-    data: rows.map((cm) =>
-      serializeCommentWithAuthor(cm, usersById.get(cm.authorId)!),
-    ),
+    data: rows.map((cm) => serializeCommentWithAuthor(cm, usersById.get(cm.authorId)!)),
   });
 });
 
@@ -638,12 +595,13 @@ issuesRouter.get('/issues/:id/activity', async (c) => {
     .from(issueActivity)
     .where(eq(issueActivity.issueId, existing.id))
     .orderBy(asc(issueActivity.createdAt));
-  const usersById = await loadUsersById(db, rows.map((act) => act.actorId));
+  const usersById = await loadUsersById(
+    db,
+    rows.map((act) => act.actorId),
+  );
 
   return c.json({
-    data: rows.map((act) =>
-      serializeActivityWithActor(act, usersById.get(act.actorId)!),
-    ),
+    data: rows.map((act) => serializeActivityWithActor(act, usersById.get(act.actorId)!)),
   });
 });
 
@@ -654,10 +612,7 @@ issuesRouter.get('/issues/:id/activity', async (c) => {
 issuesRouter.post('/issues/:id/comments', async (c) => {
   requireApiScope(c, 'comments:write');
   const { db } = c.var.services;
-  const { issue: existing, team: t } = await getIssueWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { issue: existing, team: t } = await getIssueWithAccess(c, c.req.param('id'));
   const input = await parseBody(c, CreateCommentInput);
 
   const commentId = genId();
@@ -713,10 +668,7 @@ issuesRouter.get('/issues/:id/blockers', async (c) => {
 issuesRouter.post('/issues/:id/blockers', async (c) => {
   requireApiScope(c, 'relations:write');
   const { db } = c.var.services;
-  const { issue: existing, team: t } = await getIssueWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { issue: existing, team: t } = await getIssueWithAccess(c, c.req.param('id'));
   const input = await parseBody(c, AddIssueBlockerInput);
   if (input.blockerIssueId === existing.id) {
     throw badRequest('An issue cannot block itself', 'invalid_blocker');
@@ -764,10 +716,7 @@ issuesRouter.post('/issues/:id/blockers', async (c) => {
 issuesRouter.delete('/issues/:id/blockers/:blockerIssueId', async (c) => {
   requireApiScope(c, 'relations:write');
   const { db } = c.var.services;
-  const { issue: existing, team: t } = await getIssueWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { issue: existing, team: t } = await getIssueWithAccess(c, c.req.param('id'));
   const blockerIssueId = c.req.param('blockerIssueId');
 
   await db
@@ -828,7 +777,9 @@ issuesRouter.post('/issues/:id/usage', async (c) => {
     data: { tokens: input.tokens, total },
   });
 
-  return c.json({ data: serializeIssueUsage({ issueId: existing.id, tokens: total, updatedAt: now }) });
+  return c.json({
+    data: serializeIssueUsage({ issueId: existing.id, tokens: total, updatedAt: now }),
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -838,18 +789,11 @@ issuesRouter.post('/issues/:id/usage', async (c) => {
 issuesRouter.post('/issues/:id/labels', async (c) => {
   requireApiScope(c, 'issues:write');
   const { db } = c.var.services;
-  const { issue: existing, team: t } = await getIssueWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { issue: existing, team: t } = await getIssueWithAccess(c, c.req.param('id'));
   const input = await parseBody(c, AddIssueLabelInput);
 
   // Label must belong to the issue's workspace.
-  const labelRows = await db
-    .select()
-    .from(label)
-    .where(eq(label.id, input.labelId))
-    .limit(1);
+  const labelRows = await db.select().from(label).where(eq(label.id, input.labelId)).limit(1);
   const l = labelRows[0];
   if (!l || l.workspaceId !== t.workspaceId) {
     throw badRequest('Label does not belong to this workspace', 'invalid_label');
@@ -858,29 +802,17 @@ issuesRouter.post('/issues/:id/labels', async (c) => {
   const existsRows = await db
     .select({ issueId: issueLabel.issueId })
     .from(issueLabel)
-    .where(
-      and(
-        eq(issueLabel.issueId, existing.id),
-        eq(issueLabel.labelId, input.labelId),
-      ),
-    )
+    .where(and(eq(issueLabel.issueId, existing.id), eq(issueLabel.labelId, input.labelId)))
     .limit(1);
   if (existsRows.length === 0) {
-    await db
-      .insert(issueLabel)
-      .values({ issueId: existing.id, labelId: input.labelId });
+    await db.insert(issueLabel).values({ issueId: existing.id, labelId: input.labelId });
     await recordActivity(db, {
       issueId: existing.id,
       actorId: c.var.user.id,
       type: 'label_added',
       data: { labelId: input.labelId },
     });
-    await publish(
-      c,
-      t.workspaceId,
-      'issue.updated',
-      await loadIssueDetail(db, existing),
-    );
+    await publish(c, t.workspaceId, 'issue.updated', await loadIssueDetail(db, existing));
   }
   return c.body(null, 204);
 });
@@ -888,20 +820,12 @@ issuesRouter.post('/issues/:id/labels', async (c) => {
 issuesRouter.delete('/issues/:id/labels/:labelId', async (c) => {
   requireApiScope(c, 'issues:write');
   const { db } = c.var.services;
-  const { issue: existing, team: t } = await getIssueWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { issue: existing, team: t } = await getIssueWithAccess(c, c.req.param('id'));
   const labelId = c.req.param('labelId');
 
   await db
     .delete(issueLabel)
-    .where(
-      and(
-        eq(issueLabel.issueId, existing.id),
-        eq(issueLabel.labelId, labelId),
-      ),
-    );
+    .where(and(eq(issueLabel.issueId, existing.id), eq(issueLabel.labelId, labelId)));
   await recordActivity(db, {
     issueId: existing.id,
     actorId: c.var.user.id,
@@ -929,10 +853,7 @@ issuesRouter.get('/workspaces/:ws/search', async (c) => {
   const query = q.trim();
 
   // Teams in this workspace.
-  const teams = await db
-    .select()
-    .from(team)
-    .where(eq(team.workspaceId, workspaceId));
+  const teams = await db.select().from(team).where(eq(team.workspaceId, workspaceId));
   const teamIds = teams.map((t) => t.id);
   if (teamIds.length === 0) {
     return c.json({ data: [] });
@@ -955,9 +876,7 @@ issuesRouter.get('/workspaces/:ws/search', async (c) => {
       const rows = await db
         .select()
         .from(issue)
-        .where(
-          and(eq(issue.teamId, match.id), eq(issue.number, parsed.number)),
-        )
+        .where(and(eq(issue.teamId, match.id), eq(issue.number, parsed.number)))
         .limit(1);
       for (const r of rows) {
         if (!seen.has(r.id)) {
@@ -974,9 +893,7 @@ issuesRouter.get('/workspaces/:ws/search', async (c) => {
   const likeRows = await db
     .select()
     .from(issue)
-    .where(
-      and(titleOrDesc ?? sql`1=1`, inArray(issue.teamId, teamIds)),
-    )
+    .where(and(titleOrDesc ?? sql`1=1`, inArray(issue.teamId, teamIds)))
     .orderBy(desc(issue.updatedAt))
     .limit(50);
   for (const r of likeRows) {

@@ -1,3 +1,18 @@
+import { PriorityIcon } from '@/components/icons/PriorityIcon';
+import { StateIcon } from '@/components/icons/StateIcon';
+import {
+  assigneeOptions,
+  labelOptions,
+  priorityFromString,
+  priorityOptions,
+  stateOptions,
+} from '@/components/pickers/options';
+import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/Button';
+import { Chip } from '@/components/ui/Chip';
+import { ColorDot } from '@/components/ui/Chip';
+import { SelectMenu } from '@/components/ui/SelectMenu';
+import { useIssueFilters } from '@/hooks/useIssueFilters';
 import type {
   Label,
   PriorityValue,
@@ -6,21 +21,6 @@ import type {
 } from '@simplekanban/shared';
 import { PRIORITY_LABELS } from '@simplekanban/shared';
 import { ListFilter } from 'lucide-react';
-import { Chip } from '@/components/ui/Chip';
-import { SelectMenu } from '@/components/ui/SelectMenu';
-import { Button } from '@/components/ui/Button';
-import { StateIcon } from '@/components/icons/StateIcon';
-import { PriorityIcon } from '@/components/icons/PriorityIcon';
-import { Avatar } from '@/components/ui/Avatar';
-import { ColorDot } from '@/components/ui/Chip';
-import {
-  assigneeOptions,
-  labelOptions,
-  priorityFromString,
-  priorityOptions,
-  stateOptions,
-} from '@/components/pickers/options';
-import { useIssueFilters } from '@/hooks/useIssueFilters';
 
 interface Props {
   states: WorkflowState[];
@@ -34,8 +34,7 @@ export function FilterBar({ states, members, labels }: Props) {
   const state = states.find((s) => s.id === search.state);
   const assignee = members.find((m) => m.userId === search.assignee)?.user;
   const label = labels.find((l) => l.id === search.label);
-  const priority =
-    search.priority != null ? (search.priority as PriorityValue) : undefined;
+  const priority = search.priority != null ? (search.priority as PriorityValue) : undefined;
 
   return (
     <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-2">
@@ -45,10 +44,7 @@ export function FilterBar({ states, members, labels }: Props) {
 
       {/* Inline pickers (always visible quick filters) */}
       <SelectMenu
-        options={[
-          { value: '__none__', label: 'Any status' },
-          ...stateOptions(states),
-        ]}
+        options={[{ value: '__none__', label: 'Any status' }, ...stateOptions(states)]}
         value={search.state ?? '__none__'}
         onSelect={(v) => setFilter('state', v === '__none__' ? undefined : v)}
         trigger={
@@ -65,10 +61,7 @@ export function FilterBar({ states, members, labels }: Props) {
         }
       />
       <SelectMenu
-        options={[
-          { value: '__none__', label: 'Any priority' },
-          ...priorityOptions(),
-        ]}
+        options={[{ value: '__none__', label: 'Any priority' }, ...priorityOptions()]}
         value={search.priority != null ? String(search.priority) : '__none__'}
         onSelect={(v) =>
           setFilter('priority', v === '__none__' ? undefined : priorityFromString(v))
@@ -89,7 +82,10 @@ export function FilterBar({ states, members, labels }: Props) {
       <SelectMenu
         options={[
           { value: '__none__', label: 'Anyone' },
-          ...assigneeOptions(members.map((m) => m.user), false),
+          ...assigneeOptions(
+            members.map((m) => m.user),
+            false,
+          ),
         ]}
         value={search.assignee ?? '__none__'}
         onSelect={(v) => setFilter('assignee', v === '__none__' ? undefined : v)}
@@ -97,7 +93,13 @@ export function FilterBar({ states, members, labels }: Props) {
           <button className="inline-flex h-7 items-center gap-1.5 rounded-[var(--radius)] px-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--hover)] hover:text-[var(--text)]">
             {assignee ? (
               <>
-                <Avatar id={assignee.id} name={assignee.name || assignee.email} email={assignee.email} image={assignee.image} size={14} />
+                <Avatar
+                  id={assignee.id}
+                  name={assignee.name || assignee.email}
+                  email={assignee.email}
+                  image={assignee.image}
+                  size={14}
+                />
                 {assignee.name || assignee.email}
               </>
             ) : (
@@ -126,15 +128,9 @@ export function FilterBar({ states, members, labels }: Props) {
 
       {/* Active filter chips */}
       <div className="flex flex-1 flex-wrap items-center gap-1">
-        {state ? (
-          <Chip onRemove={() => setFilter('state', undefined)}>
-            {state.name}
-          </Chip>
-        ) : null}
+        {state ? <Chip onRemove={() => setFilter('state', undefined)}>{state.name}</Chip> : null}
         {priority != null ? (
-          <Chip onRemove={() => setFilter('priority', undefined)}>
-            {PRIORITY_LABELS[priority]}
-          </Chip>
+          <Chip onRemove={() => setFilter('priority', undefined)}>{PRIORITY_LABELS[priority]}</Chip>
         ) : null}
         {assignee ? (
           <Chip onRemove={() => setFilter('assignee', undefined)}>

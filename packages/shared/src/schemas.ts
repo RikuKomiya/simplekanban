@@ -65,9 +65,7 @@ export type WorkspaceMember = z.infer<typeof WorkspaceMemberSchema>;
 export const WorkspaceMemberWithUserSchema = WorkspaceMemberSchema.extend({
   user: UserSummarySchema,
 });
-export type WorkspaceMemberWithUser = z.infer<
-  typeof WorkspaceMemberWithUserSchema
->;
+export type WorkspaceMemberWithUser = z.infer<typeof WorkspaceMemberWithUserSchema>;
 
 // ---------------------------------------------------------------------------
 // Team / workflow states
@@ -218,9 +216,7 @@ export type IssueActivity = z.infer<typeof IssueActivitySchema>;
 export const IssueActivityWithActorSchema = IssueActivitySchema.extend({
   actor: UserSummarySchema,
 });
-export type IssueActivityWithActor = z.infer<
-  typeof IssueActivityWithActorSchema
->;
+export type IssueActivityWithActor = z.infer<typeof IssueActivityWithActorSchema>;
 
 // ---------------------------------------------------------------------------
 // Notification / favorite / api-key

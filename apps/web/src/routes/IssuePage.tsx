@@ -1,8 +1,8 @@
-import { useParams } from '@tanstack/react-router';
-import { useIssueByKey } from '@/hooks/useIssue';
 import { IssueDetailView } from '@/components/issue/IssueDetailView';
-import { Spinner } from '@/components/ui/Spinner';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Spinner } from '@/components/ui/Spinner';
+import { useIssueByKey } from '@/hooks/useIssue';
+import { useParams } from '@tanstack/react-router';
 
 export function IssuePage() {
   const { identifier } = useParams({ strict: false }) as { identifier: string };
@@ -17,12 +17,7 @@ export function IssuePage() {
   }
 
   if (isError || !issue) {
-    return (
-      <EmptyState
-        title="Issue not found"
-        description={`We couldn't find ${identifier}.`}
-      />
-    );
+    return <EmptyState title="Issue not found" description={`We couldn't find ${identifier}.`} />;
   }
 
   return (

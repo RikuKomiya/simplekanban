@@ -1,3 +1,22 @@
+import { StateIcon } from '@/components/icons/StateIcon';
+import { Avatar } from '@/components/ui/Avatar';
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuLabel,
+  MenuSeparator,
+  MenuTrigger,
+} from '@/components/ui/Menu';
+import { Tooltip } from '@/components/ui/Tooltip';
+import { useUnreadCount } from '@/hooks/useNotifications';
+import { useMe, useWorkspace } from '@/hooks/useWorkspace';
+import { signOut } from '@/lib/auth';
+import { useSession } from '@/lib/auth';
+import { cn } from '@/lib/cn';
+import { useFavoritesStore } from '@/stores/favorites';
+import { useThemeStore } from '@/stores/theme';
+import { useUiStore } from '@/stores/ui';
 import { Link, useParams, useNavigate } from '@tanstack/react-router';
 import {
   ChevronDown,
@@ -11,25 +30,6 @@ import {
   Star,
   Folders,
 } from 'lucide-react';
-import { useMe, useWorkspace } from '@/hooks/useWorkspace';
-import { useUnreadCount } from '@/hooks/useNotifications';
-import { useUiStore } from '@/stores/ui';
-import { useFavoritesStore } from '@/stores/favorites';
-import { useThemeStore } from '@/stores/theme';
-import { signOut } from '@/lib/auth';
-import { useSession } from '@/lib/auth';
-import { Avatar } from '@/components/ui/Avatar';
-import { Tooltip } from '@/components/ui/Tooltip';
-import { cn } from '@/lib/cn';
-import {
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuLabel,
-  MenuSeparator,
-  MenuTrigger,
-} from '@/components/ui/Menu';
-import { StateIcon } from '@/components/icons/StateIcon';
 
 function NavItem({
   to,
@@ -59,9 +59,7 @@ function NavItem({
         className: 'bg-[var(--hover)] text-[var(--text)] font-medium',
       }}
     >
-      <span className="flex h-4 w-4 items-center justify-center shrink-0">
-        {icon}
-      </span>
+      <span className="flex h-4 w-4 items-center justify-center shrink-0">{icon}</span>
       <span className="flex-1 truncate">{label}</span>
       {badge && badge > 0 ? (
         <span className="rounded-full bg-[var(--accent)] px-1.5 text-[10px] font-medium text-white">
@@ -148,21 +146,14 @@ export function Sidebar() {
               <div className="flex h-5 w-5 items-center justify-center rounded bg-[var(--accent)] text-2xs font-bold text-white">
                 {(workspace?.name ?? ws)[0]?.toUpperCase()}
               </div>
-              <span className="flex-1 truncate text-sm font-medium">
-                {workspace?.name ?? ws}
-              </span>
+              <span className="flex-1 truncate text-sm font-medium">{workspace?.name ?? ws}</span>
               <ChevronDown size={14} className="text-[var(--text-secondary)]" />
             </button>
           </MenuTrigger>
           <MenuContent align="start" className="min-w-[220px]">
             <MenuLabel>Workspaces</MenuLabel>
             {me?.workspaces.map((w) => (
-              <MenuItem
-                key={w.id}
-                onSelect={() =>
-                  navigate({ to: '/$ws', params: { ws: w.id } })
-                }
-              >
+              <MenuItem key={w.id} onSelect={() => navigate({ to: '/$ws', params: { ws: w.id } })}>
                 <div className="flex h-4 w-4 items-center justify-center rounded bg-[var(--accent)] text-[9px] font-bold text-white">
                   {w.name[0]?.toUpperCase()}
                 </div>
@@ -229,10 +220,7 @@ export function Sidebar() {
                   to={f.href}
                   className="group flex h-7 items-center gap-2 rounded-[var(--radius)] px-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--hover)] hover:text-[var(--text)]"
                 >
-                  <Star
-                    size={13}
-                    className="fill-[var(--warning)] text-[var(--warning)]"
-                  />
+                  <Star size={13} className="fill-[var(--warning)] text-[var(--warning)]" />
                   <span className="flex-1 truncate">{f.label}</span>
                 </Link>
               ))}
@@ -251,17 +239,13 @@ export function Sidebar() {
                 >
                   {team.key.slice(0, 2)}
                 </span>
-                <span className="flex-1 truncate text-[var(--text)]">
-                  {team.name}
-                </span>
+                <span className="flex-1 truncate text-[var(--text)]">{team.name}</span>
               </div>
               <div className="ml-3.5 flex flex-col gap-0.5 border-l border-[var(--border)] pl-2.5">
                 <NavItem
                   to="/$ws/team/$teamKey/board"
                   params={{ ws, teamKey: team.key }}
-                  icon={
-                    <StateIcon type="started" color="var(--text-secondary)" size={13} />
-                  }
+                  icon={<StateIcon type="started" color="var(--text-secondary)" size={13} />}
                   label="Board"
                 />
                 <NavItem
@@ -273,9 +257,7 @@ export function Sidebar() {
                 <NavItem
                   to="/$ws/team/$teamKey/cycles"
                   params={{ ws, teamKey: team.key }}
-                  icon={
-                    <StateIcon type="backlog" color="var(--text-secondary)" size={13} />
-                  }
+                  icon={<StateIcon type="backlog" color="var(--text-secondary)" size={13} />}
                   label="Cycles"
                 />
               </div>

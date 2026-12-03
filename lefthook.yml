@@ -1,0 +1,21 @@
+pre-commit:
+  parallel: true
+  commands:
+    oxlint:
+      glob: "*.{js,ts,jsx,tsx,cjs,mjs,d.cts,d.mts}"
+      run: bun scripts/lint-ratchet.ts {staged_files}
+    baseline-guard:
+      glob: "lint/baseline.json"
+      run: bun scripts/lint-ratchet.ts --guard
+    format:
+      glob: "*.{js,ts,jsx,tsx,cjs,mjs,d.cts,d.mts,json,jsonc}"
+      run: node_modules/.bin/oxfmt --no-error-on-unmatched-pattern {staged_files} && git add {staged_files}
+    typecheck:
+      run: bun run typecheck
+    check-migration-direct-edit:
+      run: |
+        modified=$(git diff --cached --diff-filter=M --name-only -- 'packages/db/migrations/*.sql')
+        if [ -n "$modified" ]; then
+          echo "ERROR: 既存の migration ファイルを直接編集しています。新しい migration を追加してください。"
+          exit 1
+        fi

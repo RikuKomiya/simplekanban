@@ -1,16 +1,12 @@
-import { useState } from 'react';
-import { useParams } from '@tanstack/react-router';
-import type { ApiKeyWithSecret } from '@simplekanban/shared';
-import { Check, Copy, Trash2 } from 'lucide-react';
-import { toast } from 'sonner';
-import {
-  useApiKeys,
-  useCreateApiKey,
-  useDeleteApiKey,
-} from '@/hooks/useApiKeys';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { useApiKeys, useCreateApiKey, useDeleteApiKey } from '@/hooks/useApiKeys';
 import { formatRelative } from '@/lib/format';
+import type { ApiKeyWithSecret } from '@simplekanban/shared';
+import { useParams } from '@tanstack/react-router';
+import { Check, Copy, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 export function ApiKeysSettings() {
   const { ws } = useParams({ strict: false }) as { ws: string };
@@ -42,8 +38,8 @@ export function ApiKeysSettings() {
       <div>
         <h2 className="mb-1 text-md font-semibold">API keys</h2>
         <p className="text-xs text-[var(--text-secondary)]">
-          Use API keys with the <code className="font-mono">kan</code> CLI or
-          coding agents. The plaintext key is shown only once at creation.
+          Use API keys with the <code className="font-mono">kan</code> CLI or coding agents. The
+          plaintext key is shown only once at creation.
         </p>
       </div>
 
@@ -54,11 +50,7 @@ export function ApiKeysSettings() {
           onKeyDown={(e) => e.key === 'Enter' && submit()}
           placeholder="Key name (e.g. CLI on laptop)"
         />
-        <Button
-          variant="primary"
-          disabled={!name.trim() || createKey.isPending}
-          onClick={submit}
-        >
+        <Button variant="primary" disabled={!name.trim() || createKey.isPending} onClick={submit}>
           Create key
         </Button>
       </div>
@@ -81,9 +73,7 @@ export function ApiKeysSettings() {
 
       <div className="flex flex-col rounded-md border border-[var(--border)]">
         {(keys ?? []).length === 0 ? (
-          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">
-            No API keys yet.
-          </p>
+          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">No API keys yet.</p>
         ) : (
           keys!.map((k) => (
             <div
@@ -94,9 +84,7 @@ export function ApiKeysSettings() {
                 <p className="truncate text-sm font-medium">{k.name}</p>
                 <p className="truncate font-mono text-2xs text-[var(--text-tertiary)]">
                   {k.prefix}…
-                  {k.lastUsedAt
-                    ? ` · last used ${formatRelative(k.lastUsedAt)}`
-                    : ' · never used'}
+                  {k.lastUsedAt ? ` · last used ${formatRelative(k.lastUsedAt)}` : ' · never used'}
                 </p>
               </div>
               <button

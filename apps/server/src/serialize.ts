@@ -75,9 +75,7 @@ export function serializeWorkspace(w: DbWorkspace): Workspace {
   };
 }
 
-export function serializeWorkspaceMember(
-  m: DbWorkspaceMember,
-): WorkspaceMember {
+export function serializeWorkspaceMember(m: DbWorkspaceMember): WorkspaceMember {
   return {
     id: m.id,
     workspaceId: m.workspaceId,
@@ -221,10 +219,7 @@ export function serializeComment(c: DbComment): Comment {
   };
 }
 
-export function serializeCommentWithAuthor(
-  c: DbComment,
-  author: DbUser,
-): CommentWithAuthor {
+export function serializeCommentWithAuthor(c: DbComment, author: DbUser): CommentWithAuthor {
   return {
     ...serializeComment(c),
     author: serializeUserSummary(author),
@@ -277,8 +272,9 @@ export function parseApiKeyScopes(value: string | null | undefined): ApiKeyScope
   try {
     const parsed = JSON.parse(value);
     if (Array.isArray(parsed)) {
-      const scopes = parsed.filter((scope): scope is ApiKeyScope =>
-        typeof scope === 'string' && (API_KEY_SCOPES as readonly string[]).includes(scope),
+      const scopes = parsed.filter(
+        (scope): scope is ApiKeyScope =>
+          typeof scope === 'string' && (API_KEY_SCOPES as readonly string[]).includes(scope),
       );
       return scopes.length === 0 ? ['*'] : scopes;
     }
@@ -288,8 +284,6 @@ export function parseApiKeyScopes(value: string | null | undefined): ApiKeyScope
   const scopes = value
     .split(',')
     .map((scope) => scope.trim())
-    .filter((scope): scope is ApiKeyScope =>
-      (API_KEY_SCOPES as readonly string[]).includes(scope),
-    );
+    .filter((scope): scope is ApiKeyScope => (API_KEY_SCOPES as readonly string[]).includes(scope));
   return scopes.length === 0 ? ['*'] : scopes;
 }

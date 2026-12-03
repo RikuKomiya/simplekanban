@@ -1,6 +1,6 @@
+import { cn } from '@/lib/cn';
 import * as RadixPopover from '@radix-ui/react-popover';
 import { forwardRef, type ReactNode } from 'react';
-import { cn } from '@/lib/cn';
 
 export const Popover = RadixPopover.Root;
 export const PopoverTrigger = RadixPopover.Trigger;

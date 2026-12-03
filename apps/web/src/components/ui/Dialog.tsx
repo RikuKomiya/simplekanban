@@ -1,7 +1,7 @@
+import { cn } from '@/lib/cn';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { forwardRef, type ReactNode } from 'react';
-import { cn } from '@/lib/cn';
 
 export const Dialog = RadixDialog.Root;
 export const DialogTrigger = RadixDialog.Trigger;

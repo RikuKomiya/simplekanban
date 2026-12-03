@@ -1,12 +1,12 @@
-import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from '@tanstack/react-router';
-import { toast } from 'sonner';
-import { signUp } from '@/lib/auth';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { AuthLayout } from '@/components/layout/AuthLayout';
-import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import { useAuthMethods } from '@/hooks/useAuthMethods';
+import { signUp } from '@/lib/auth';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { useState, type FormEvent } from 'react';
+import { toast } from 'sonner';
 
 export function SignupPage() {
   const navigate = useNavigate();
@@ -36,10 +36,7 @@ export function SignupPage() {
   };
 
   return (
-    <AuthLayout
-      title="Create your account"
-      subtitle="Start tracking work in seconds."
-    >
+    <AuthLayout title="Create your account" subtitle="Start tracking work in seconds.">
       <div className="flex flex-col gap-3">
         {googleEnabled ? <GoogleSignInButton errorPath="/signup" /> : null}
         {googleEnabled && emailPasswordEnabled ? (
@@ -73,9 +70,7 @@ export function SignupPage() {
               />
             </label>
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[var(--text-secondary)]">
-                Password
-              </span>
+              <span className="text-xs text-[var(--text-secondary)]">Password</span>
               <Input
                 type="password"
                 required
@@ -86,12 +81,7 @@ export function SignupPage() {
                 autoComplete="new-password"
               />
             </label>
-            <Button
-              type="submit"
-              variant="primary"
-              className="mt-1 w-full"
-              disabled={loading}
-            >
+            <Button type="submit" variant="primary" className="mt-1 w-full" disabled={loading}>
               {loading ? 'Creating account…' : 'Create account'}
             </Button>
           </form>

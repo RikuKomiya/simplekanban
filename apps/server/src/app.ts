@@ -1,20 +1,20 @@
 import { Hono } from 'hono';
+import type { Context } from 'hono';
 import { cors } from 'hono/cors';
 import { HTTPException } from 'hono/http-exception';
-import { authMiddleware } from './middleware.ts';
 import { requireWorkspaceAccess } from './access.ts';
 import { HttpError, errorBody } from './errors.ts';
+import { authMiddleware } from './middleware.ts';
 import { openApiDocument } from './openapi.ts';
-import { workspacesRouter } from './routes/workspaces.ts';
-import { teamsRouter } from './routes/teams.ts';
-import { issuesRouter } from './routes/issues.ts';
-import { commentsRouter } from './routes/comments.ts';
-import { labelsRouter } from './routes/labels.ts';
-import { projectsRouter } from './routes/projects.ts';
-import { cyclesRouter } from './routes/cycles.ts';
-import { notificationsRouter } from './routes/notifications.ts';
 import { apiKeysRouter } from './routes/apikeys.ts';
-import type { Context } from 'hono';
+import { commentsRouter } from './routes/comments.ts';
+import { cyclesRouter } from './routes/cycles.ts';
+import { issuesRouter } from './routes/issues.ts';
+import { labelsRouter } from './routes/labels.ts';
+import { notificationsRouter } from './routes/notifications.ts';
+import { projectsRouter } from './routes/projects.ts';
+import { teamsRouter } from './routes/teams.ts';
+import { workspacesRouter } from './routes/workspaces.ts';
 import type { AppServices } from './types.ts';
 import type { AppEnv } from './types.ts';
 
@@ -60,9 +60,7 @@ export function createApp(options: CreateAppOptions) {
   });
 
   // ---- better-auth handler (no app auth middleware) ----
-  app.on(['GET', 'POST'], '/api/auth/*', (c) =>
-    c.var.services.auth.handler(c.req.raw),
-  );
+  app.on(['GET', 'POST'], '/api/auth/*', (c) => c.var.services.auth.handler(c.req.raw));
 
   // ---- OpenAPI (public) ----
   app.get('/api/v1/openapi.json', (c) => c.json(openApiDocument));
@@ -80,10 +78,7 @@ export function createApp(options: CreateAppOptions) {
     }
     await requireWorkspaceAccess(c, workspaceId);
     if (!options.onWsUpgrade) {
-      return c.json(
-        errorBody('not_implemented', 'WebSocket not supported in this runtime'),
-        501,
-      );
+      return c.json(errorBody('not_implemented', 'WebSocket not supported in this runtime'), 501);
     }
     return options.onWsUpgrade(c as Context<AppEnv>, workspaceId);
   });
@@ -108,10 +103,7 @@ export function createApp(options: CreateAppOptions) {
       return c.json(errorBody('http_error', err.message), err.status);
     }
     console.error('Unhandled error:', err);
-    return c.json(
-      errorBody('internal_error', 'An unexpected error occurred'),
-      500,
-    );
+    return c.json(errorBody('internal_error', 'An unexpected error occurred'), 500);
   });
 
   app.notFound((c) => c.json(errorBody('not_found', 'Route not found'), 404));

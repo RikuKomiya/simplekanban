@@ -62,19 +62,16 @@ export const workspaceRelations = relations(workspace, ({ many }) => ({
   apiKeys: many(apiKey),
 }));
 
-export const workspaceMemberRelations = relations(
-  workspaceMember,
-  ({ one }) => ({
-    workspace: one(workspace, {
-      fields: [workspaceMember.workspaceId],
-      references: [workspace.id],
-    }),
-    user: one(user, {
-      fields: [workspaceMember.userId],
-      references: [user.id],
-    }),
+export const workspaceMemberRelations = relations(workspaceMember, ({ one }) => ({
+  workspace: one(workspace, {
+    fields: [workspaceMember.workspaceId],
+    references: [workspace.id],
   }),
-);
+  user: one(user, {
+    fields: [workspaceMember.userId],
+    references: [user.id],
+  }),
+}));
 
 export const teamRelations = relations(team, ({ one, many }) => ({
   workspace: one(workspace, {
@@ -86,16 +83,13 @@ export const teamRelations = relations(team, ({ one, many }) => ({
   cycles: many(cycle),
 }));
 
-export const workflowStateRelations = relations(
-  workflowState,
-  ({ one, many }) => ({
-    team: one(team, {
-      fields: [workflowState.teamId],
-      references: [team.id],
-    }),
-    issues: many(issue),
+export const workflowStateRelations = relations(workflowState, ({ one, many }) => ({
+  team: one(team, {
+    fields: [workflowState.teamId],
+    references: [team.id],
   }),
-);
+  issues: many(issue),
+}));
 
 export const projectRelations = relations(project, ({ one, many }) => ({
   workspace: one(workspace, {

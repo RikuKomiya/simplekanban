@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { Notification } from '@simplekanban/shared';
 import { api } from '@/lib/api';
 import { qk } from '@/lib/queryKeys';
+import type { Notification } from '@simplekanban/shared';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 export function useNotifications(unread?: boolean) {
   return useQuery({
@@ -28,9 +28,7 @@ export function useMarkNotificationRead() {
         if (!Array.isArray(list)) return;
         qc.setQueryData<Notification[]>(
           key,
-          list.map((n) =>
-            n.id === id ? { ...n, readAt: new Date().toISOString() } : n,
-          ),
+          list.map((n) => (n.id === id ? { ...n, readAt: new Date().toISOString() } : n)),
         );
       });
       return { snapshots };

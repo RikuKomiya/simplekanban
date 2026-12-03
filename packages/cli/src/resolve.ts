@@ -69,10 +69,7 @@ export function resolveByName<T>(
     );
   }
 
-  throw new ResolveError(
-    `No ${kind} matches "${needle}".`,
-    items.map(nameOf),
-  );
+  throw new ResolveError(`No ${kind} matches "${needle}".`, items.map(nameOf));
 }
 
 /** Resolve a team by key (preferred) or name. */
@@ -93,19 +90,13 @@ export function resolveTeam(teams: readonly Team[], needle: string): Team {
 
   const all = [...keyPrefix, ...namePrefix];
   if (all.length > 1) {
-    throw new ResolveError(
-      `Ambiguous team "${needle}". Candidates:`,
-      candidates,
-    );
+    throw new ResolveError(`Ambiguous team "${needle}". Candidates:`, candidates);
   }
   throw new ResolveError(`No team matches "${needle}".`, candidates);
 }
 
 /** Resolve a workflow state by name. */
-export function resolveState(
-  states: readonly WorkflowState[],
-  needle: string,
-): WorkflowState {
+export function resolveState(states: readonly WorkflowState[], needle: string): WorkflowState {
   return resolveByName(states, needle, (s) => s.name, 'state');
 }
 
@@ -137,23 +128,19 @@ export function resolveAssignee(
   const nameExact = members.filter((m) => norm(m.name) === n);
   if (nameExact.length === 1) return nameExact[0]!.id;
 
-  const prefix = members.filter(
-    (m) => norm(m.name).startsWith(n) || norm(m.email).startsWith(n),
-  );
+  const prefix = members.filter((m) => norm(m.name).startsWith(n) || norm(m.email).startsWith(n));
   if (prefix.length === 1) return prefix[0]!.id;
   if (prefix.length > 1) {
-    throw new ResolveError(
-      `Ambiguous assignee "${needle}". Candidates:`,
-      candidates,
-    );
+    throw new ResolveError(`Ambiguous assignee "${needle}". Candidates:`, candidates);
   }
   throw new ResolveError(`No member matches "${needle}".`, candidates);
 }
 
 const PRIORITY_NAME_TO_VALUE: ReadonlyMap<string, PriorityValue> = new Map(
-  (Object.entries(PRIORITY_KEYS) as [string, string][]).map(
-    ([value, key]) => [key, Number(value) as PriorityValue],
-  ),
+  (Object.entries(PRIORITY_KEYS) as [string, string][]).map(([value, key]) => [
+    key,
+    Number(value) as PriorityValue,
+  ]),
 );
 
 /**
@@ -181,10 +168,7 @@ export function resolvePriority(needle: string): PriorityValue {
     return PRIORITY_NAME_TO_VALUE.get(prefixMatches[0]!)!;
   }
   if (prefixMatches.length > 1) {
-    throw new ResolveError(
-      `Ambiguous priority "${needle}".`,
-      prefixMatches,
-    );
+    throw new ResolveError(`Ambiguous priority "${needle}".`, prefixMatches);
   }
   throw new ResolveError(
     `No priority matches "${needle}". Use one of: urgent, high, medium, low, none (or 0-4).`,

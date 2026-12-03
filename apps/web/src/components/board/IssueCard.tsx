@@ -1,14 +1,11 @@
-import { useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import type {
-  IssueWithRelations,
-  PriorityValue,
-} from '@simplekanban/shared';
-import { formatIdentifier } from '@simplekanban/shared';
 import { PriorityIcon } from '@/components/icons/PriorityIcon';
 import { Avatar } from '@/components/ui/Avatar';
 import { ColorDot } from '@/components/ui/Chip';
 import { cn } from '@/lib/cn';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import type { IssueWithRelations, PriorityValue } from '@simplekanban/shared';
+import { formatIdentifier } from '@simplekanban/shared';
 
 interface Props {
   issue: IssueWithRelations;
@@ -18,13 +15,7 @@ interface Props {
 }
 
 /** Shared card body so the drag overlay matches the in-column card exactly. */
-function IssueCardContent({
-  issue,
-  teamKey,
-}: {
-  issue: IssueWithRelations;
-  teamKey: string;
-}) {
+function IssueCardContent({ issue, teamKey }: { issue: IssueWithRelations; teamKey: string }) {
   return (
     <>
       <div className="flex items-center gap-2">
@@ -36,9 +27,7 @@ function IssueCardContent({
         </div>
       </div>
 
-      <p className="line-clamp-3 text-sm leading-snug text-[var(--text)]">
-        {issue.title}
-      </p>
+      <p className="line-clamp-3 text-sm leading-snug text-[var(--text)]">{issue.title}</p>
 
       {issue.labels.length > 0 ? (
         <div className="flex flex-wrap gap-1">
@@ -80,12 +69,11 @@ function IssueCardContent({
 
 /** A draggable board card. Pointer-press starts a drag; click opens the peek. */
 export function IssueCard({ issue, teamKey, onOpen, focused }: Props) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
-    useSortable({
-      id: issue.id,
-      data: { type: 'issue', issue },
-      transition: { duration: 180, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' },
-    });
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id: issue.id,
+    data: { type: 'issue', issue },
+    transition: { duration: 180, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' },
+  });
 
   const style = {
     transform: CSS.Translate.toString(transform),
@@ -110,11 +98,10 @@ export function IssueCard({ issue, teamKey, onOpen, focused }: Props) {
       className={cn(
         'group flex cursor-grab flex-col gap-2 rounded-md border bg-[var(--surface)] p-2.5 text-left shadow-sm',
         'transition-colors duration-100 hover:border-[var(--border-strong)] active:cursor-grabbing',
-        focused
-          ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
-          : 'border-[var(--border)]',
+        focused ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]' : 'border-[var(--border)]',
         // The in-list card becomes the drop slot while the overlay is dragged.
-        isDragging && 'border-dashed border-[var(--border-strong)] opacity-40 shadow-none *:invisible',
+        isDragging &&
+          'border-dashed border-[var(--border-strong)] opacity-40 shadow-none *:invisible',
       )}
     >
       <IssueCardContent issue={issue} teamKey={teamKey} />

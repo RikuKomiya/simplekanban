@@ -1,13 +1,13 @@
-import { Hono } from 'hono';
-import { and, asc, eq } from 'drizzle-orm';
 import { apiKey, genId } from '@simplekanban/db';
 import { CreateApiKeyInput } from '@simplekanban/shared';
+import { and, asc, eq } from 'drizzle-orm';
+import { Hono } from 'hono';
 import { requireApiScope, requireWorkspaceAccess } from '../access.ts';
-import { notFound } from '../errors.ts';
 import { generateApiKey } from '../crypto.ts';
+import { notFound } from '../errors.ts';
 import { serializeApiKey } from '../serialize.ts';
-import { parseBody } from '../validate.ts';
 import type { AppEnv } from '../types.ts';
+import { parseBody } from '../validate.ts';
 
 export const apiKeysRouter = new Hono<AppEnv>();
 
@@ -20,12 +20,7 @@ apiKeysRouter.get('/workspaces/:ws/api-keys', async (c) => {
   const rows = await db
     .select()
     .from(apiKey)
-    .where(
-      and(
-        eq(apiKey.workspaceId, workspaceId),
-        eq(apiKey.userId, c.var.user.id),
-      ),
-    )
+    .where(and(eq(apiKey.workspaceId, workspaceId), eq(apiKey.userId, c.var.user.id)))
     .orderBy(asc(apiKey.createdAt));
   return c.json({ data: rows.map(serializeApiKey) });
 });
@@ -70,11 +65,7 @@ apiKeysRouter.delete('/api-keys/:id', async (c) => {
   requireApiScope(c, 'api_keys:write');
   const { db } = c.var.services;
   const id = c.req.param('id');
-  const rows = await db
-    .select()
-    .from(apiKey)
-    .where(eq(apiKey.id, id))
-    .limit(1);
+  const rows = await db.select().from(apiKey).where(eq(apiKey.id, id)).limit(1);
   const existing = rows[0];
   if (!existing || existing.userId !== c.var.user.id) {
     throw notFound('API key not found');

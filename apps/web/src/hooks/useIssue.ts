@@ -1,16 +1,8 @@
-import {
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query';
-import type {
-  IssueDetail,
-  IssueWithRelations,
-  UpdateIssueInput,
-} from '@simplekanban/shared';
-import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { qk } from '@/lib/queryKeys';
+import type { IssueDetail, IssueWithRelations, UpdateIssueInput } from '@simplekanban/shared';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
 /** GET /issues/:id — full detail. */
 export function useIssueDetail(id: string | undefined) {
@@ -55,17 +47,15 @@ export function useUpdateIssue() {
 
       // Patch every issue-list cache that contains this issue.
       const listSnapshots: [readonly unknown[], IssueWithRelations[]][] = [];
-      qc.getQueriesData<IssueWithRelations[]>({ queryKey: ['issues'] }).forEach(
-        ([key, list]) => {
-          if (!Array.isArray(list)) return;
-          if (!list.some((i) => i.id === id)) return;
-          listSnapshots.push([key, list]);
-          qc.setQueryData<IssueWithRelations[]>(
-            key,
-            list.map((i) => (i.id === id ? ({ ...i, ...patch } as IssueWithRelations) : i)),
-          );
-        },
-      );
+      qc.getQueriesData<IssueWithRelations[]>({ queryKey: ['issues'] }).forEach(([key, list]) => {
+        if (!Array.isArray(list)) return;
+        if (!list.some((i) => i.id === id)) return;
+        listSnapshots.push([key, list]);
+        qc.setQueryData<IssueWithRelations[]>(
+          key,
+          list.map((i) => (i.id === id ? ({ ...i, ...patch } as IssueWithRelations) : i)),
+        );
+      });
 
       return { prevDetail, listSnapshots, id };
     },

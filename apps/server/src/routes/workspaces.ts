@@ -1,5 +1,3 @@
-import { Hono } from 'hono';
-import { and, asc, eq } from 'drizzle-orm';
 import {
   genId,
   label,
@@ -9,15 +7,10 @@ import {
   workspaceMember,
   type NewWorkspace,
 } from '@simplekanban/db';
-import {
-  CreateWorkspaceInput,
-  InviteMemberInput,
-} from '@simplekanban/shared';
-import {
-  getWorkspaceOr404,
-  requireApiScope,
-  requireWorkspaceAccess,
-} from '../access.ts';
+import { CreateWorkspaceInput, InviteMemberInput } from '@simplekanban/shared';
+import { and, asc, eq } from 'drizzle-orm';
+import { Hono } from 'hono';
+import { getWorkspaceOr404, requireApiScope, requireWorkspaceAccess } from '../access.ts';
 import { conflict, forbidden, notFound } from '../errors.ts';
 import {
   serializeLabel,
@@ -26,8 +19,8 @@ import {
   serializeWorkspace,
   serializeWorkspaceMemberWithUser,
 } from '../serialize.ts';
-import { parseBody } from '../validate.ts';
 import type { AppEnv } from '../types.ts';
+import { parseBody } from '../validate.ts';
 
 export const workspacesRouter = new Hono<AppEnv>();
 
@@ -126,9 +119,7 @@ workspacesRouter.get('/workspaces/:ws', async (c) => {
     data: {
       ...serializeWorkspace(ws),
       teams: teams.map(serializeTeam),
-      members: memberRows.map((m) =>
-        serializeWorkspaceMemberWithUser(m.member, m.user),
-      ),
+      members: memberRows.map((m) => serializeWorkspaceMemberWithUser(m.member, m.user)),
       labels: labels.map(serializeLabel),
     },
   });
@@ -159,12 +150,7 @@ workspacesRouter.post('/workspaces/:ws/members', async (c) => {
   const existing = await db
     .select({ id: workspaceMember.id })
     .from(workspaceMember)
-    .where(
-      and(
-        eq(workspaceMember.workspaceId, workspaceId),
-        eq(workspaceMember.userId, target.id),
-      ),
-    )
+    .where(and(eq(workspaceMember.workspaceId, workspaceId), eq(workspaceMember.userId, target.id)))
     .limit(1);
   if (existing.length > 0) {
     throw conflict('User is already a member', 'already_member');
@@ -181,8 +167,5 @@ workspacesRouter.post('/workspaces/:ws/members', async (c) => {
     })
     .returning();
 
-  return c.json(
-    { data: serializeWorkspaceMemberWithUser(memberRow!, target) },
-    201,
-  );
+  return c.json({ data: serializeWorkspaceMemberWithUser(memberRow!, target) }, 201);
 });

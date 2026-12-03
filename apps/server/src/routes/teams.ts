@@ -1,5 +1,3 @@
-import { Hono } from 'hono';
-import { and, asc, eq } from 'drizzle-orm';
 import {
   genId,
   issue,
@@ -15,6 +13,8 @@ import {
   UpdateTeamInput,
 } from '@simplekanban/shared';
 import type { RealtimeEvent } from '@simplekanban/shared';
+import { and, asc, eq } from 'drizzle-orm';
+import { Hono } from 'hono';
 import {
   getStateWithAccess,
   getTeamWithAccess,
@@ -22,12 +22,9 @@ import {
   requireWorkspaceAccess,
 } from '../access.ts';
 import { badRequest, conflict, forbidden } from '../errors.ts';
-import {
-  serializeTeam,
-  serializeWorkflowState,
-} from '../serialize.ts';
-import { parseBody } from '../validate.ts';
+import { serializeTeam, serializeWorkflowState } from '../serialize.ts';
 import type { AppEnv } from '../types.ts';
+import { parseBody } from '../validate.ts';
 
 export const teamsRouter = new Hono<AppEnv>();
 
@@ -106,11 +103,7 @@ teamsRouter.patch('/teams/:teamId', async (c) => {
     return c.json({ data: serializeTeam(t) });
   }
 
-  const [updated] = await db
-    .update(team)
-    .set(patch)
-    .where(eq(team.id, t.id))
-    .returning();
+  const [updated] = await db.update(team).set(patch).where(eq(team.id, t.id)).returning();
   return c.json({ data: serializeTeam(updated!) });
 });
 
@@ -166,10 +159,7 @@ teamsRouter.post('/teams/:teamId/states', async (c) => {
     color: input.color,
     position,
   };
-  const [created] = await db
-    .insert(workflowState)
-    .values(row)
-    .returning();
+  const [created] = await db.insert(workflowState).values(row).returning();
   const serialized = serializeWorkflowState(created!);
   await publishState(c, t.workspaceId, 'state.created', serialized);
   return c.json({ data: serialized }, 201);
@@ -179,10 +169,7 @@ teamsRouter.post('/teams/:teamId/states', async (c) => {
 teamsRouter.patch('/states/:id', async (c) => {
   requireApiScope(c, 'states:write');
   const { db } = c.var.services;
-  const { state, team: stateTeam } = await getStateWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { state, team: stateTeam } = await getStateWithAccess(c, c.req.param('id'));
   const input = await parseBody(c, UpdateStateInput);
 
   const patch: Partial<typeof workflowState.$inferInsert> = {};
@@ -209,10 +196,7 @@ teamsRouter.patch('/states/:id', async (c) => {
 teamsRouter.delete('/states/:id', async (c) => {
   requireApiScope(c, 'states:write');
   const { db } = c.var.services;
-  const { state, team: stateTeam } = await getStateWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { state, team: stateTeam } = await getStateWithAccess(c, c.req.param('id'));
 
   const used = await db
     .select({ id: issue.id })
@@ -220,10 +204,7 @@ teamsRouter.delete('/states/:id', async (c) => {
     .where(eq(issue.stateId, state.id))
     .limit(1);
   if (used.length > 0) {
-    throw badRequest(
-      'Cannot delete a state that still has issues',
-      'state_in_use',
-    );
+    throw badRequest('Cannot delete a state that still has issues', 'state_in_use');
   }
 
   await db.delete(workflowState).where(eq(workflowState.id, state.id));

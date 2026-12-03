@@ -1,6 +1,6 @@
-import { DurableObject } from 'cloudflare:workers';
 import { createDb } from '@simplekanban/db';
 import type { RealtimeEvent } from '@simplekanban/shared';
+import { DurableObject } from 'cloudflare:workers';
 import { createApp } from './app.ts';
 import { authMethodsOf, createAuth } from './auth.ts';
 import type { RealtimePublisher } from './realtime.ts';
@@ -52,9 +52,7 @@ function buildServices(env: WorkerEnv): AppServices {
     authToken: env.TURSO_AUTH_TOKEN,
   });
   const trustedOrigins = [env.BETTER_AUTH_URL];
-  const allowedEmailDomains = (
-    env.AUTH_ALLOWED_EMAIL_DOMAINS ?? env.ALLOWED_EMAIL_DOMAINS ?? ''
-  )
+  const allowedEmailDomains = (env.AUTH_ALLOWED_EMAIL_DOMAINS ?? env.ALLOWED_EMAIL_DOMAINS ?? '')
     .split(',')
     .map((domain) => domain.trim().toLowerCase())
     .filter(Boolean);
@@ -141,10 +139,7 @@ export class WorkspaceRoom extends DurableObject<WorkerEnv> {
   }
 
   /** Hibernation: respond to client pings; we don't expect inbound messages. */
-  override async webSocketMessage(
-    ws: WebSocket,
-    message: string | ArrayBuffer,
-  ): Promise<void> {
+  override async webSocketMessage(ws: WebSocket, message: string | ArrayBuffer): Promise<void> {
     if (typeof message === 'string' && message === 'ping') {
       ws.send('pong');
     }

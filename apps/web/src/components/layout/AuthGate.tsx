@@ -1,7 +1,7 @@
-import { useEffect, type ReactNode } from 'react';
-import { useNavigate, useRouterState } from '@tanstack/react-router';
-import { useSession } from '@/lib/auth';
 import { Spinner } from '@/components/ui/Spinner';
+import { useSession } from '@/lib/auth';
+import { useNavigate, useRouterState } from '@tanstack/react-router';
+import { useEffect, type ReactNode } from 'react';
 
 /**
  * Wraps all authenticated routes. While the session is loading we show a
@@ -31,9 +31,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   }
 
   if (!session) {
-    return (
-      <div className="flex h-dvh items-center justify-center bg-[var(--bg)]" />
-    );
+    return <div className="flex h-dvh items-center justify-center bg-[var(--bg)]" />;
   }
 
   return <>{children}</>;

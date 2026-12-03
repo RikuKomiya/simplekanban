@@ -1,12 +1,12 @@
-import { Hono } from 'hono';
-import { asc, eq, sql } from 'drizzle-orm';
 import { cycle, genId } from '@simplekanban/db';
 import { CreateCycleInput, UpdateCycleInput } from '@simplekanban/shared';
+import type { RealtimeEvent } from '@simplekanban/shared';
+import { asc, eq, sql } from 'drizzle-orm';
+import { Hono } from 'hono';
 import { getCycleWithAccess, getTeamWithAccess } from '../access.ts';
 import { serializeCycle } from '../serialize.ts';
-import { parseBody } from '../validate.ts';
 import type { AppEnv } from '../types.ts';
-import type { RealtimeEvent } from '@simplekanban/shared';
+import { parseBody } from '../validate.ts';
 
 export const cyclesRouter = new Hono<AppEnv>();
 
@@ -41,11 +41,7 @@ cyclesRouter.post('/teams/:teamId/cycles', async (c) => {
       ${now}
   `);
 
-  const rows = await db
-    .select()
-    .from(cycle)
-    .where(eq(cycle.id, cycleId))
-    .limit(1);
+  const rows = await db.select().from(cycle).where(eq(cycle.id, cycleId)).limit(1);
   const created = rows[0]!;
   const serialized = serializeCycle(created);
   await publishCycle(c, t.workspaceId, 'cycle.created', serialized);
@@ -61,10 +57,7 @@ cyclesRouter.get('/cycles/:id', async (c) => {
 /** PATCH /cycles/:id */
 cyclesRouter.patch('/cycles/:id', async (c) => {
   const { db } = c.var.services;
-  const { cycle: existing, team: t } = await getCycleWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { cycle: existing, team: t } = await getCycleWithAccess(c, c.req.param('id'));
   const input = await parseBody(c, UpdateCycleInput);
 
   const patch: Partial<typeof cycle.$inferInsert> = {};
@@ -76,11 +69,7 @@ cyclesRouter.patch('/cycles/:id', async (c) => {
     return c.json({ data: serializeCycle(existing) });
   }
 
-  const [updated] = await db
-    .update(cycle)
-    .set(patch)
-    .where(eq(cycle.id, existing.id))
-    .returning();
+  const [updated] = await db.update(cycle).set(patch).where(eq(cycle.id, existing.id)).returning();
   const serialized = serializeCycle(updated!);
   await publishCycle(c, t.workspaceId, 'cycle.updated', serialized);
   return c.json({ data: serialized });
@@ -89,10 +78,7 @@ cyclesRouter.patch('/cycles/:id', async (c) => {
 /** DELETE /cycles/:id */
 cyclesRouter.delete('/cycles/:id', async (c) => {
   const { db } = c.var.services;
-  const { cycle: existing, team: t } = await getCycleWithAccess(
-    c,
-    c.req.param('id'),
-  );
+  const { cycle: existing, team: t } = await getCycleWithAccess(c, c.req.param('id'));
   await db.delete(cycle).where(eq(cycle.id, existing.id));
   await publishCycle(c, t.workspaceId, 'cycle.deleted', { id: existing.id });
   return c.body(null, 204);

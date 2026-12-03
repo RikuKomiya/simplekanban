@@ -38,11 +38,7 @@ function comboFromEvent(e: KeyboardEvent): string {
  * `chords` fires a two-key sequence (prefix then next within 800ms).
  * Editable targets are skipped unless the combo includes a modifier.
  */
-export function useKeyboardShortcuts(
-  single: ShortcutMap,
-  chords: ChordMap = {},
-  enabled = true,
-) {
+export function useKeyboardShortcuts(single: ShortcutMap, chords: ChordMap = {}, enabled = true) {
   const chordPrefix = useRef<string | null>(null);
   const chordTimer = useRef<number | null>(null);
 

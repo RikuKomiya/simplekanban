@@ -5,7 +5,7 @@ import chalk, { type ChalkInstance } from 'chalk';
  * stdout is not a TTY, or when `--no-color` was passed. `chalk` does its own
  * detection too, but we gate explicitly so `--json` output is always plain.
  */
-function colorEnabled(): boolean {
+function terminalSupportsColor(): boolean {
   if (process.env.NO_COLOR !== undefined && process.env.NO_COLOR !== '') {
     return false;
   }
@@ -19,8 +19,8 @@ export function setColor(enabled: boolean): void {
   colorOverride = enabled;
 }
 
-function useColor(): boolean {
-  return colorOverride ?? colorEnabled();
+function colorEnabled(): boolean {
+  return colorOverride ?? terminalSupportsColor();
 }
 
 /** A color helper that no-ops when color is disabled. */
@@ -28,7 +28,7 @@ export const c: ChalkInstance = chalk;
 
 /** Apply a chalk style only when color is enabled. */
 export function paint(style: (s: string) => string, text: string): string {
-  return useColor() ? style(text) : text;
+  return colorEnabled() ? style(text) : text;
 }
 
 export const dim = (s: string): string => paint(chalk.dim, s);
@@ -57,9 +57,7 @@ export function printJson(value: unknown): void {
 
 /** Print a structured error to stderr in JSON form. */
 export function printJsonError(code: string, message: string): void {
-  process.stderr.write(
-    `${JSON.stringify({ error: { code, message } }, null, 2)}\n`,
-  );
+  process.stderr.write(`${JSON.stringify({ error: { code, message } }, null, 2)}\n`);
 }
 
 // Strip ANSI codes when measuring width so padding stays aligned with color on.
@@ -97,7 +95,7 @@ export function renderTable(headers: string[], rows: string[][]): string {
   const lines: string[] = [];
   lines.push(
     headers
-      .map((h, i) => padCell(useColor() ? chalk.dim(h) : h, widths[i]!))
+      .map((h, i) => padCell(colorEnabled() ? chalk.dim(h) : h, widths[i]!))
       .join('  ')
       .trimEnd(),
   );
@@ -113,11 +111,7 @@ export function renderTable(headers: string[], rows: string[][]): string {
 }
 
 /** Print a table to stdout, or an empty-state note when there are no rows. */
-export function printTable(
-  headers: string[],
-  rows: string[][],
-  emptyNote = 'No results.',
-): void {
+export function printTable(headers: string[], rows: string[][], emptyNote = 'No results.'): void {
   if (rows.length === 0) {
     out(dim(emptyNote));
     return;

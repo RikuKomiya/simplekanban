@@ -1,17 +1,11 @@
-import { Command } from 'commander';
+import type { Command } from 'commander';
 import { requireContext, type GlobalOptions } from '../context.js';
 import { bold, dim, printJson, printTable } from '../output.js';
 
-export function registerWorkspaceCommands(
-  program: Command,
-  getGlobal: () => GlobalOptions,
-): void {
-  const ws = program
-    .command('workspace')
-    .description('Manage workspaces');
+export function registerWorkspaceCommands(program: Command, getGlobal: () => GlobalOptions): void {
+  const ws = program.command('workspace').description('Manage workspaces');
 
-  ws
-    .command('list')
+  ws.command('list')
     .description('List workspaces you belong to')
     .addHelpText(
       'after',
@@ -37,11 +31,7 @@ Examples:
           (w.id === active ||
             w.slug.toLowerCase() === active.toLowerCase() ||
             w.name.toLowerCase() === active.toLowerCase());
-        return [
-          isActive ? bold(`${w.slug} *`) : w.slug,
-          w.name,
-          dim(w.id),
-        ];
+        return [isActive ? bold(`${w.slug} *`) : w.slug, w.name, dim(w.id)];
       });
       printTable(['SLUG', 'NAME', 'ID'], rows, 'No workspaces.');
     });

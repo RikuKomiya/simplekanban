@@ -1,6 +1,6 @@
+import { cn } from '@/lib/cn';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { cn } from '@/lib/cn';
 
 interface ChipProps {
   children: ReactNode;
@@ -19,10 +19,7 @@ export function Chip({ children, onRemove, className, color }: ChipProps) {
       )}
     >
       {color ? (
-        <span
-          className="h-2 w-2 shrink-0 rounded-full"
-          style={{ backgroundColor: color }}
-        />
+        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
       ) : null}
       <span className="truncate">{children}</span>
       {onRemove ? (

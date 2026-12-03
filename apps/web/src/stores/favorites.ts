@@ -1,5 +1,5 @@
-import { create } from 'zustand';
 import type { FavoriteEntityType } from '@simplekanban/shared';
+import { create } from 'zustand';
 
 /**
  * NOTE: the shared `createApiClient` does not expose favorite CRUD endpoints
@@ -47,20 +47,14 @@ interface FavoritesStore {
 
 export const useFavoritesStore = create<FavoritesStore>((set, get) => ({
   favorites: read(),
-  isFavorite: (type, id) =>
-    get().favorites.some((f) => f.entityType === type && f.entityId === id),
+  isFavorite: (type, id) => get().favorites.some((f) => f.entityType === type && f.entityId === id),
   toggle: (entry) => {
     const current = get().favorites;
     const exists = current.some(
       (f) => f.entityType === entry.entityType && f.entityId === entry.entityId,
     );
     const next = exists
-      ? current.filter(
-          (f) =>
-            !(
-              f.entityType === entry.entityType && f.entityId === entry.entityId
-            ),
-        )
+      ? current.filter((f) => !(f.entityType === entry.entityType && f.entityId === entry.entityId))
       : [...current, entry];
     write(next);
     set({ favorites: next });

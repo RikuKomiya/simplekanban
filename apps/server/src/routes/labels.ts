@@ -1,12 +1,12 @@
-import { Hono } from 'hono';
-import { asc, eq } from 'drizzle-orm';
 import { genId, label } from '@simplekanban/db';
 import { CreateLabelInput, UpdateLabelInput } from '@simplekanban/shared';
+import type { RealtimeEvent } from '@simplekanban/shared';
+import { asc, eq } from 'drizzle-orm';
+import { Hono } from 'hono';
 import { getLabelWithAccess, requireWorkspaceAccess } from '../access.ts';
 import { serializeLabel } from '../serialize.ts';
-import { parseBody } from '../validate.ts';
 import type { AppEnv } from '../types.ts';
-import type { RealtimeEvent } from '@simplekanban/shared';
+import { parseBody } from '../validate.ts';
 
 export const labelsRouter = new Hono<AppEnv>();
 
@@ -58,11 +58,7 @@ labelsRouter.patch('/labels/:id', async (c) => {
     return c.json({ data: serializeLabel(existing) });
   }
 
-  const [updated] = await db
-    .update(label)
-    .set(patch)
-    .where(eq(label.id, existing.id))
-    .returning();
+  const [updated] = await db.update(label).set(patch).where(eq(label.id, existing.id)).returning();
   const serialized = serializeLabel(updated!);
   await publishLabel(c, existing.workspaceId, 'label.updated', serialized);
   return c.json({ data: serialized });
