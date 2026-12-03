@@ -15,7 +15,7 @@ import {
 const idString = z.string().min(1);
 const priorityValue = z.number().int().min(0).max(4);
 // Accept ISO strings for date inputs over the wire.
-const isoDateInput = z.string().datetime({ offset: true });
+const isoDateInput = z.iso.datetime({ offset: true });
 
 // ---------------------------------------------------------------------------
 // Workspace
@@ -32,7 +32,7 @@ export const CreateWorkspaceInput = z.object({
 export type CreateWorkspaceInput = z.infer<typeof CreateWorkspaceInput>;
 
 export const InviteMemberInput = z.object({
-  email: z.string().email(),
+  email: z.email(),
   role: z.enum(WORKSPACE_ROLES).optional(),
 });
 export type InviteMemberInput = z.infer<typeof InviteMemberInput>;

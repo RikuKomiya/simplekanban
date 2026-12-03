@@ -14,7 +14,7 @@ Linear-level UI/UX のカンバンタスク管理。このドキュメントは�
 | DB | Turso (libSQL) + Drizzle ORM (`@libsql/client`) |
 | Auth | better-auth ^1 (email/password) + API Key (Bearer) for agents/CLI |
 | CLI | Bun/Node 互換 (commander), bin name: `kan` |
-| Validation | zod ^3.25 (plain zod 3 API) |
+| Validation | zod ^4 |
 
 すべて TypeScript strict / ESM。パッケージ namespace は `@simplekanban/*`。
 

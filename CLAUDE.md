@@ -34,7 +34,7 @@ cd apps/web && bun run dev       # vite :5173、/api を 8787 に proxy(WS 込�
 
 ## 規約
 
-- TypeScript strict / ESM / any 禁止。zod は v3 API(`zod ^3.25`)
+- TypeScript strict / ESM / any 禁止。zod は v4(`zod ^4`)
 - API レスポンスは `{data}` / `{error:{code,message}}` 封筒。Date は ISO 文字列に serialize
 - issue の並びは fractional ordering(`sortOrderBetween`)。チーム内連番は INSERT 時に原子的採番
 - mutation 時は activity 記録 + notification + realtime publish を忘れない(`apps/server/src/sideeffects.ts`)

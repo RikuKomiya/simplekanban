@@ -12,7 +12,7 @@ import {
  * `Date` columns are emitted as ISO-8601 strings.
  */
 
-const isoDateString = z.string().datetime({ offset: true });
+const isoDateString = z.iso.datetime({ offset: true });
 const idString = z.string().min(1);
 const priorityValue = z.number().int().min(0).max(4);
 
@@ -23,7 +23,7 @@ const priorityValue = z.number().int().min(0).max(4);
 export const UserSchema = z.object({
   id: idString,
   name: z.string(),
-  email: z.string().email(),
+  email: z.email(),
   emailVerified: z.boolean(),
   image: z.string().nullable(),
   createdAt: isoDateString,
@@ -35,7 +35,7 @@ export type User = z.infer<typeof UserSchema>;
 export const UserSummarySchema = z.object({
   id: idString,
   name: z.string(),
-  email: z.string().email(),
+  email: z.email(),
   image: z.string().nullable(),
 });
 export type UserSummary = z.infer<typeof UserSummarySchema>;
@@ -297,6 +297,6 @@ export const ApiErrorBodySchema = z.object({
 });
 export type ApiErrorBody = z.infer<typeof ApiErrorBodySchema>;
 
-export function dataEnvelope<T extends z.ZodTypeAny>(inner: T) {
+export function dataEnvelope<T extends z.ZodType>(inner: T) {
   return z.object({ data: inner });
 }
