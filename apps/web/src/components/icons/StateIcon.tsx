@@ -21,13 +21,7 @@ export function StateIcon({ type, color, size = 16, className }: Props) {
 
   if (type === 'completed') {
     return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 16 16"
-        className={className}
-        aria-hidden="true"
-      >
+      <svg width={size} height={size} viewBox="0 0 16 16" className={className} aria-hidden="true">
         <circle cx="8" cy="8" r="7" fill={c} />
         <path
           d="M4.7 8.1l2 2 4-4.2"
@@ -43,13 +37,7 @@ export function StateIcon({ type, color, size = 16, className }: Props) {
 
   if (type === 'canceled') {
     return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 16 16"
-        className={className}
-        aria-hidden="true"
-      >
+      <svg width={size} height={size} viewBox="0 0 16 16" className={className} aria-hidden="true">
         <circle cx="8" cy="8" r="7" fill={c} />
         <path
           d="M5.5 5.5l5 5M10.5 5.5l-5 5"
@@ -63,13 +51,7 @@ export function StateIcon({ type, color, size = 16, className }: Props) {
 
   if (type === 'backlog') {
     return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 16 16"
-        className={className}
-        aria-hidden="true"
-      >
+      <svg width={size} height={size} viewBox="0 0 16 16" className={className} aria-hidden="true">
         <circle
           cx="8"
           cy="8"
@@ -86,21 +68,8 @@ export function StateIcon({ type, color, size = 16, className }: Props) {
   if (type === 'started') {
     // Ring + ~55% pie fill to convey in-progress.
     return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 16 16"
-        className={className}
-        aria-hidden="true"
-      >
-        <circle
-          cx="8"
-          cy="8"
-          r="6.2"
-          fill="none"
-          stroke={c}
-          strokeWidth="1.5"
-        />
+      <svg width={size} height={size} viewBox="0 0 16 16" className={className} aria-hidden="true">
+        <circle cx="8" cy="8" r="6.2" fill="none" stroke={c} strokeWidth="1.5" />
         <path d="M8 8 L8 3.3 A4.7 4.7 0 0 1 11.8 9.8 Z" fill={c} />
         <circle
           cx="8"
@@ -118,13 +87,7 @@ export function StateIcon({ type, color, size = 16, className }: Props) {
 
   // unstarted — thin empty ring.
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 16 16"
-      className={className}
-      aria-hidden="true"
-    >
+    <svg width={size} height={size} viewBox="0 0 16 16" className={className} aria-hidden="true">
       <circle cx="8" cy="8" r="6.2" fill="none" stroke={c} strokeWidth="1.5" />
     </svg>
   );

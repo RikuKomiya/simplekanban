@@ -1,12 +1,8 @@
+import { cn } from '@/lib/cn';
 import { Command } from 'cmdk';
 import { Check } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from './Popover';
-import { cn } from '@/lib/cn';
+import { Popover, PopoverContent, PopoverTrigger } from './Popover';
 
 export interface SelectOption {
   value: string;
@@ -55,9 +51,7 @@ export function SelectMenu({
   const isOpen = open ?? internalOpen;
   const setOpen = onOpenChange ?? setInternalOpen;
 
-  const selectedSet = new Set(
-    Array.isArray(value) ? value : value ? [value] : [],
-  );
+  const selectedSet = new Set(Array.isArray(value) ? value : value ? [value] : []);
 
   return (
     <Popover open={isOpen} onOpenChange={setOpen}>
@@ -106,13 +100,9 @@ export function SelectMenu({
                   ) : null}
                   <span className="flex-1 truncate">{opt.label}</span>
                   {opt.hint ? (
-                    <span className="text-2xs text-[var(--text-tertiary)]">
-                      {opt.hint}
-                    </span>
+                    <span className="text-2xs text-[var(--text-tertiary)]">{opt.hint}</span>
                   ) : null}
-                  {selected ? (
-                    <Check size={14} className="text-[var(--accent)]" />
-                  ) : null}
+                  {selected ? <Check size={14} className="text-[var(--accent)]" /> : null}
                 </Command.Item>
               );
             })}

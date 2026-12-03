@@ -1,25 +1,21 @@
-import { useMemo, useState } from 'react';
-import { useParams } from '@tanstack/react-router';
-import { useQueries } from '@tanstack/react-query';
-import type { Cycle } from '@simplekanban/shared';
-import { Plus } from 'lucide-react';
-import { useTeamByKey } from '@/hooks/useWorkspace';
-import { useCycles, useStates } from '@/hooks/useTeamData';
-import { useCreateCycle } from '@/hooks/useCyclesMutations';
-import { api } from '@/lib/api';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { ProgressBar } from '@/components/ui/ProgressBar';
-import { Button } from '@/components/ui/Button';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { Skeleton } from '@/components/ui/Skeleton';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from '@/components/ui/Dialog';
-import { Input } from '@/components/ui/Input';
-import { formatDate, dateInputToIso } from '@/lib/format';
 import { StateIcon } from '@/components/icons/StateIcon';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { Button } from '@/components/ui/Button';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/Dialog';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Input } from '@/components/ui/Input';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { useCreateCycle } from '@/hooks/useCyclesMutations';
+import { useCycles, useStates } from '@/hooks/useTeamData';
+import { useTeamByKey } from '@/hooks/useWorkspace';
+import { api } from '@/lib/api';
+import { formatDate, dateInputToIso } from '@/lib/format';
+import type { Cycle } from '@simplekanban/shared';
+import { useQueries } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
+import { Plus } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 type Bucket = 'current' | 'upcoming' | 'past';
 
@@ -107,9 +103,7 @@ export function CyclesPage() {
               >
                 <div className="flex items-center gap-2">
                   <StateIcon type="started" color="var(--accent)" size={15} />
-                  <span className="text-sm font-medium">
-                    {c.name ?? `Cycle ${c.number}`}
-                  </span>
+                  <span className="text-sm font-medium">{c.name ?? `Cycle ${c.number}`}</span>
                   <span className="text-2xs text-[var(--text-tertiary)]">
                     {formatDate(c.startsAt)} – {formatDate(c.endsAt)}
                   </span>
@@ -166,9 +160,7 @@ export function CyclesPage() {
           <DialogTitle className="mb-4">New cycle</DialogTitle>
           <div className="flex flex-col gap-3">
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[var(--text-secondary)]">
-                Name (optional)
-              </span>
+              <span className="text-xs text-[var(--text-secondary)]">Name (optional)</span>
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -178,19 +170,11 @@ export function CyclesPage() {
             <div className="grid grid-cols-2 gap-2">
               <label className="flex flex-col gap-1.5">
                 <span className="text-xs text-[var(--text-secondary)]">Starts</span>
-                <Input
-                  type="date"
-                  value={startsAt}
-                  onChange={(e) => setStartsAt(e.target.value)}
-                />
+                <Input type="date" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} />
               </label>
               <label className="flex flex-col gap-1.5">
                 <span className="text-xs text-[var(--text-secondary)]">Ends</span>
-                <Input
-                  type="date"
-                  value={endsAt}
-                  onChange={(e) => setEndsAt(e.target.value)}
-                />
+                <Input type="date" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} />
               </label>
             </div>
             <Button

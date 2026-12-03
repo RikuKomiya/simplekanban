@@ -1,8 +1,8 @@
 import type { Database } from '@simplekanban/db';
 import type { User as DbUser } from '@simplekanban/db';
 import type { ApiKeyScope } from '@simplekanban/shared';
-import type { RealtimePublisher } from './realtime.ts';
 import type { Auth, AuthMethods } from './auth.ts';
+import type { RealtimePublisher } from './realtime.ts';
 
 /**
  * Per-request runtime services. Constructed once per request (Workers) or once

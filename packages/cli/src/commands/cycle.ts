@@ -1,4 +1,4 @@
-import { Command } from 'commander';
+import type { Command } from 'commander';
 import {
   loadWorkspaceDetail,
   resolveActiveTeam,
@@ -7,10 +7,7 @@ import {
 } from '../context.js';
 import { dim, printJson, printTable } from '../output.js';
 
-export function registerCycleCommands(
-  program: Command,
-  getGlobal: () => GlobalOptions,
-): void {
+export function registerCycleCommands(program: Command, getGlobal: () => GlobalOptions): void {
   const cycle = program.command('cycle').description('Manage cycles');
 
   cycle
@@ -44,10 +41,6 @@ Examples:
         cy.endsAt.slice(0, 10),
         dim(cy.id),
       ]);
-      printTable(
-        ['#', 'NAME', 'START', 'END', 'ID'],
-        rows,
-        'No cycles.',
-      );
+      printTable(['#', 'NAME', 'START', 'END', 'ID'], rows, 'No cycles.');
     });
 }

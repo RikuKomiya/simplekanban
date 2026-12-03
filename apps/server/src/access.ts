@@ -1,4 +1,3 @@
-import { and, eq } from 'drizzle-orm';
 import {
   comment,
   cycle,
@@ -22,10 +21,11 @@ import {
   type Workspace as DbWorkspace,
   type WorkspaceMember as DbWorkspaceMember,
 } from '@simplekanban/db';
+import type { ApiKeyScope } from '@simplekanban/shared';
+import { and, eq } from 'drizzle-orm';
+import type { Context } from 'hono';
 import { forbidden, notFound } from './errors.ts';
 import type { AppEnv } from './types.ts';
-import type { ApiKeyScope } from '@simplekanban/shared';
-import type { Context } from 'hono';
 
 /** Look up the membership row for (workspace, user), or null. */
 export async function getMembership(
@@ -36,12 +36,7 @@ export async function getMembership(
   const rows = await db
     .select()
     .from(workspaceMember)
-    .where(
-      and(
-        eq(workspaceMember.workspaceId, workspaceId),
-        eq(workspaceMember.userId, userId),
-      ),
-    )
+    .where(and(eq(workspaceMember.workspaceId, workspaceId), eq(workspaceMember.userId, userId)))
     .limit(1);
   return rows[0] ?? null;
 }
@@ -69,10 +64,7 @@ export async function requireWorkspaceAccess(
 }
 
 /** Assert that an API-key-authenticated request has one of the requested scopes. */
-export function requireApiScope(
-  c: Context<AppEnv>,
-  scope: ApiKeyScope | ApiKeyScope[],
-): void {
+export function requireApiScope(c: Context<AppEnv>, scope: ApiKeyScope | ApiKeyScope[]): void {
   const scopes = c.var.apiKeyScopes;
   if (scopes === null || scopes.includes('*')) return;
   const allowed = Array.isArray(scope) ? scope : [scope];
@@ -82,31 +74,17 @@ export function requireApiScope(
 }
 
 /** Fetch a workspace by id or 404. */
-export async function getWorkspaceOr404(
-  db: Database,
-  workspaceId: string,
-): Promise<DbWorkspace> {
-  const rows = await db
-    .select()
-    .from(workspace)
-    .where(eq(workspace.id, workspaceId))
-    .limit(1);
+export async function getWorkspaceOr404(db: Database, workspaceId: string): Promise<DbWorkspace> {
+  const rows = await db.select().from(workspace).where(eq(workspace.id, workspaceId)).limit(1);
   const ws = rows[0];
   if (!ws) throw notFound('Workspace not found');
   return ws;
 }
 
 /** Fetch a team by id (and verify workspace access) or 404/403. */
-export async function getTeamWithAccess(
-  c: Context<AppEnv>,
-  teamId: string,
-): Promise<DbTeam> {
+export async function getTeamWithAccess(c: Context<AppEnv>, teamId: string): Promise<DbTeam> {
   const { db } = c.var.services;
-  const rows = await db
-    .select()
-    .from(team)
-    .where(eq(team.id, teamId))
-    .limit(1);
+  const rows = await db.select().from(team).where(eq(team.id, teamId)).limit(1);
   const t = rows[0];
   if (!t) throw notFound('Team not found');
   await requireWorkspaceAccess(c, t.workspaceId);
@@ -119,11 +97,7 @@ export async function getIssueWithAccess(
   issueId: string,
 ): Promise<{ issue: DbIssue; team: DbTeam }> {
   const { db } = c.var.services;
-  const rows = await db
-    .select()
-    .from(issue)
-    .where(eq(issue.id, issueId))
-    .limit(1);
+  const rows = await db.select().from(issue).where(eq(issue.id, issueId)).limit(1);
   const i = rows[0];
   if (!i) throw notFound('Issue not found');
   const t = await getTeamWithAccess(c, i.teamId);
@@ -136,11 +110,7 @@ export async function getStateWithAccess(
   stateId: string,
 ): Promise<{ state: DbWorkflowState; team: DbTeam }> {
   const { db } = c.var.services;
-  const rows = await db
-    .select()
-    .from(workflowState)
-    .where(eq(workflowState.id, stateId))
-    .limit(1);
+  const rows = await db.select().from(workflowState).where(eq(workflowState.id, stateId)).limit(1);
   const s = rows[0];
   if (!s) throw notFound('Workflow state not found');
   const t = await getTeamWithAccess(c, s.teamId);
@@ -148,16 +118,9 @@ export async function getStateWithAccess(
 }
 
 /** Fetch a label (and verify workspace access). */
-export async function getLabelWithAccess(
-  c: Context<AppEnv>,
-  labelId: string,
-): Promise<DbLabel> {
+export async function getLabelWithAccess(c: Context<AppEnv>, labelId: string): Promise<DbLabel> {
   const { db } = c.var.services;
-  const rows = await db
-    .select()
-    .from(label)
-    .where(eq(label.id, labelId))
-    .limit(1);
+  const rows = await db.select().from(label).where(eq(label.id, labelId)).limit(1);
   const l = rows[0];
   if (!l) throw notFound('Label not found');
   await requireWorkspaceAccess(c, l.workspaceId);
@@ -170,11 +133,7 @@ export async function getProjectWithAccess(
   projectId: string,
 ): Promise<DbProject> {
   const { db } = c.var.services;
-  const rows = await db
-    .select()
-    .from(project)
-    .where(eq(project.id, projectId))
-    .limit(1);
+  const rows = await db.select().from(project).where(eq(project.id, projectId)).limit(1);
   const p = rows[0];
   if (!p) throw notFound('Project not found');
   await requireWorkspaceAccess(c, p.workspaceId);
@@ -187,11 +146,7 @@ export async function getCycleWithAccess(
   cycleId: string,
 ): Promise<{ cycle: DbCycle; team: DbTeam }> {
   const { db } = c.var.services;
-  const rows = await db
-    .select()
-    .from(cycle)
-    .where(eq(cycle.id, cycleId))
-    .limit(1);
+  const rows = await db.select().from(cycle).where(eq(cycle.id, cycleId)).limit(1);
   const cy = rows[0];
   if (!cy) throw notFound('Cycle not found');
   const t = await getTeamWithAccess(c, cy.teamId);
@@ -204,11 +159,7 @@ export async function getCommentWithAccess(
   commentId: string,
 ): Promise<{ comment: DbComment; issue: DbIssue; team: DbTeam }> {
   const { db } = c.var.services;
-  const rows = await db
-    .select()
-    .from(comment)
-    .where(eq(comment.id, commentId))
-    .limit(1);
+  const rows = await db.select().from(comment).where(eq(comment.id, commentId)).limit(1);
   const cm = rows[0];
   if (!cm) throw notFound('Comment not found');
   const { issue: i, team: t } = await getIssueWithAccess(c, cm.issueId);
@@ -216,14 +167,7 @@ export async function getCommentWithAccess(
 }
 
 /** Fetch a user by id, or null. */
-export async function getUser(
-  db: Database,
-  userId: string,
-): Promise<DbUser | null> {
-  const rows = await db
-    .select()
-    .from(userTable)
-    .where(eq(userTable.id, userId))
-    .limit(1);
+export async function getUser(db: Database, userId: string): Promise<DbUser | null> {
+  const rows = await db.select().from(userTable).where(eq(userTable.id, userId)).limit(1);
   return rows[0] ?? null;
 }

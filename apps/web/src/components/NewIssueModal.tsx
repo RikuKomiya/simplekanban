@@ -1,15 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from '@tanstack/react-router';
-import type { CreateIssueInput, PriorityValue } from '@simplekanban/shared';
-import { PRIORITY_LABELS } from '@simplekanban/shared';
-import { Dialog, DialogContent } from '@/components/ui/Dialog';
-import { Button } from '@/components/ui/Button';
-import { Textarea, Kbd } from '@/components/ui/Input';
-import { SelectMenu } from '@/components/ui/SelectMenu';
-import { StateIcon } from '@/components/icons/StateIcon';
 import { PriorityIcon } from '@/components/icons/PriorityIcon';
-import { Avatar } from '@/components/ui/Avatar';
-import { ColorDot } from '@/components/ui/Chip';
+import { StateIcon } from '@/components/icons/StateIcon';
 import {
   assigneeOptions,
   labelOptions,
@@ -17,11 +7,21 @@ import {
   priorityOptions,
   stateOptions,
 } from '@/components/pickers/options';
-import { useUiStore } from '@/stores/ui';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import { useStates } from '@/hooks/useTeamData';
+import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/Button';
+import { ColorDot } from '@/components/ui/Chip';
+import { Dialog, DialogContent } from '@/components/ui/Dialog';
+import { Textarea, Kbd } from '@/components/ui/Input';
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import { useCreateIssue } from '@/hooks/useCreateIssue';
+import { useStates } from '@/hooks/useTeamData';
+import { useWorkspace } from '@/hooks/useWorkspace';
 import { cn } from '@/lib/cn';
+import { useUiStore } from '@/stores/ui';
+import type { CreateIssueInput, PriorityValue } from '@simplekanban/shared';
+import { PRIORITY_LABELS } from '@simplekanban/shared';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 const PILL =
   'inline-flex h-7 items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--hover)] hover:text-[var(--text)] transition-colors';
@@ -74,10 +74,7 @@ export function NewIssueModal() {
   const assignee = members.find((m) => m.userId === assigneeId)?.user;
   const selectedLabels = labels.filter((l) => labelIds.includes(l.id));
 
-  const userSummaries = useMemo(
-    () => members.map((m) => m.user),
-    [members],
-  );
+  const userSummaries = useMemo(() => members.map((m) => m.user), [members]);
 
   const reset = () => {
     setTitle('');
@@ -159,9 +156,7 @@ export function NewIssueModal() {
               }
               searchPlaceholder="Switch team…"
             />
-            <span className="text-2xs text-[var(--text-tertiary)]">
-              New issue
-            </span>
+            <span className="text-2xs text-[var(--text-tertiary)]">New issue</span>
           </div>
 
           {/* Title + description */}
@@ -192,11 +187,7 @@ export function NewIssueModal() {
                 <button className={PILL}>
                   {selectedState ? (
                     <>
-                      <StateIcon
-                        type={selectedState.type}
-                        color={selectedState.color}
-                        size={14}
-                      />
+                      <StateIcon type={selectedState.type} color={selectedState.color} size={14} />
                       {selectedState.name}
                     </>
                   ) : (
@@ -283,9 +274,7 @@ export function NewIssueModal() {
 
             <input
               value={estimate}
-              onChange={(e) =>
-                setEstimate(e.target.value.replace(/[^0-9]/g, '').slice(0, 3))
-              }
+              onChange={(e) => setEstimate(e.target.value.replace(/[^0-9]/g, '').slice(0, 3))}
               placeholder="Est"
               className={cn(PILL, 'w-14 outline-none placeholder:text-[var(--text-tertiary)]')}
             />

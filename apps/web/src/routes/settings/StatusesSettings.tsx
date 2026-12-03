@@ -1,22 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useParams } from '@tanstack/react-router';
-import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
-import {
-  STATE_TYPES,
-  type StateType,
-  type WorkflowState,
-} from '@simplekanban/shared';
-import { useWorkspace } from '@/hooks/useWorkspace';
+import { StateIcon } from '@/components/icons/StateIcon';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
 import { useStates } from '@/hooks/useTeamData';
 import {
   useCreateWorkflowState,
   useDeleteWorkflowState,
   useUpdateWorkflowState,
 } from '@/hooks/useWorkflowStates';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { StateIcon } from '@/components/icons/StateIcon';
+import { useWorkspace } from '@/hooks/useWorkspace';
 import { cn } from '@/lib/cn';
+import { STATE_TYPES, type StateType, type WorkflowState } from '@simplekanban/shared';
+import { useParams } from '@tanstack/react-router';
+import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 
 const STATUS_COLORS = [
   '#95a2b3',
@@ -178,17 +174,11 @@ export function StatusesSettings() {
 
       <div className="flex flex-col rounded-md border border-[var(--border)]">
         {!selectedTeam ? (
-          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">
-            No team selected.
-          </p>
+          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">No team selected.</p>
         ) : isLoading ? (
-          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">
-            Loading statuses…
-          </p>
+          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">Loading statuses…</p>
         ) : sortedStates.length === 0 ? (
-          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">
-            No statuses yet.
-          </p>
+          <p className="px-3 py-3 text-xs text-[var(--text-tertiary)]">No statuses yet.</p>
         ) : (
           sortedStates.map((state, index) => (
             <div
@@ -215,9 +205,7 @@ export function StatusesSettings() {
               </div>
               <select
                 value={state.type}
-                onChange={(e) =>
-                  patchState(state, { type: e.target.value as StateType })
-                }
+                onChange={(e) => patchState(state, { type: e.target.value as StateType })}
                 className="h-8 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] px-2.5 text-sm outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
               >
                 {STATE_TYPES.map((stateType) => (
@@ -293,10 +281,7 @@ function ColorSwatches({
           data-active={preset === color}
           style={{
             backgroundColor: preset,
-            boxShadow:
-              preset === color
-                ? `0 0 0 2px var(--bg), 0 0 0 3px ${preset}`
-                : undefined,
+            boxShadow: preset === color ? `0 0 0 2px var(--bg), 0 0 0 3px ${preset}` : undefined,
           }}
         />
       ))}

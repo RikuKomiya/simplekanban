@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
 import { qk } from '@/lib/queryKeys';
+import { useQuery } from '@tanstack/react-query';
 
 export interface AuthMethods {
   emailPassword: boolean;

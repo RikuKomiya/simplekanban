@@ -1,4 +1,3 @@
-import { Command } from 'commander';
 import {
   formatIdentifier,
   parseIdentifier,
@@ -10,6 +9,7 @@ import {
   type UserSummary,
   type WorkspaceDetail,
 } from '@simplekanban/shared';
+import type { Command } from 'commander';
 import {
   CliError,
   loadWorkspaceDetail,
@@ -19,6 +19,7 @@ import {
   type Context,
   type GlobalOptions,
 } from '../context.js';
+import { bold, cyan, dim, out, printJson, printTable } from '../output.js';
 import {
   ResolveError,
   priorityLabel,
@@ -27,14 +28,6 @@ import {
   resolvePriority,
   resolveState,
 } from '../resolve.js';
-import {
-  bold,
-  cyan,
-  dim,
-  out,
-  printJson,
-  printTable,
-} from '../output.js';
 
 /** Collect repeated `--label x --label y` into an array. */
 function collect(value: string, previous: string[]): string[] {
@@ -75,9 +68,7 @@ async function fetchByIdentifier(
       detail.teams.map((t) => t.key),
     );
   }
-  const issue = await ctx.client.issues.getByKey(
-    formatIdentifier(parsed.teamKey, parsed.number),
-  );
+  const issue = await ctx.client.issues.getByKey(formatIdentifier(parsed.teamKey, parsed.number));
   return { issue, team };
 }
 
@@ -121,9 +112,7 @@ async function runList(opts: ListOptions, global: GlobalOptions): Promise<void> 
     filters.priority = wrapResolve(() => resolvePriority(opts.priority!));
   }
   if (opts.label) {
-    filters.label = wrapResolve(() =>
-      resolveLabel(detail.labels, opts.label!),
-    ).id;
+    filters.label = wrapResolve(() => resolveLabel(detail.labels, opts.label!)).id;
   }
   if (opts.project) filters.project = opts.project;
   if (opts.cycle) filters.cycle = opts.cycle;
@@ -151,15 +140,9 @@ function printIssueTable(
     stateName.get(issue.stateId) ?? dim('—'),
     dim(priorityLabel(issue.priority)),
     issue.assignee ? issue.assignee.name : dim('—'),
-    issue.labels.length > 0
-      ? issue.labels.map((l) => l.name).join(',')
-      : dim('—'),
+    issue.labels.length > 0 ? issue.labels.map((l) => l.name).join(',') : dim('—'),
   ]);
-  printTable(
-    ['ID', 'TITLE', 'STATE', 'PRIORITY', 'ASSIGNEE', 'LABELS'],
-    rows,
-    'No issues.',
-  );
+  printTable(['ID', 'TITLE', 'STATE', 'PRIORITY', 'ASSIGNEE', 'LABELS'], rows, 'No issues.');
 }
 
 // ---------------------------------------------------------------------------
@@ -185,9 +168,7 @@ async function runView(
   out();
   out(`${dim('State:')}     ${issue.state.name}`);
   out(`${dim('Priority:')}  ${priorityLabel(issue.priority)}`);
-  out(
-    `${dim('Assignee:')}  ${issue.assignee ? issue.assignee.name : dim('unassigned')}`,
-  );
+  out(`${dim('Assignee:')}  ${issue.assignee ? issue.assignee.name : dim('unassigned')}`);
   out(`${dim('Creator:')}   ${issue.creator.name}`);
   if (issue.labels.length > 0) {
     out(`${dim('Labels:')}    ${issue.labels.map((l) => l.name).join(', ')}`);
@@ -219,9 +200,7 @@ async function runView(
     out();
     out(dim(`── Comments (${issue.comments.length}) ──`));
     for (const comment of issue.comments) {
-      out(
-        `  ${bold(comment.author.name)} ${dim(comment.createdAt)}`,
-      );
+      out(`  ${bold(comment.author.name)} ${dim(comment.createdAt)}`);
       for (const line of comment.body.split('\n')) {
         out(`    ${line}`);
       }
@@ -247,10 +226,7 @@ interface CreateOptions {
   estimate?: string;
 }
 
-async function runCreate(
-  opts: CreateOptions,
-  global: GlobalOptions,
-): Promise<void> {
+async function runCreate(opts: CreateOptions, global: GlobalOptions): Promise<void> {
   if (opts.team) global.team = opts.team;
   const ctx = requireContext(global);
   const me = await ctx.client.me();
@@ -419,10 +395,7 @@ async function runComment(
 // registration
 // ---------------------------------------------------------------------------
 
-export function registerIssueCommands(
-  program: Command,
-  getGlobal: () => GlobalOptions,
-): void {
+export function registerIssueCommands(program: Command, getGlobal: () => GlobalOptions): void {
   const issue = program.command('issue').description('Work with issues');
 
   issue

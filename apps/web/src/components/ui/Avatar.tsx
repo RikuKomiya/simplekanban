@@ -1,6 +1,6 @@
-import * as RadixAvatar from '@radix-ui/react-avatar';
 import { avatarColor, initials } from '@/lib/avatar';
 import { cn } from '@/lib/cn';
+import * as RadixAvatar from '@radix-ui/react-avatar';
 
 interface AvatarProps {
   id: string;
@@ -11,14 +11,7 @@ interface AvatarProps {
   className?: string;
 }
 
-export function Avatar({
-  id,
-  name,
-  email,
-  image,
-  size = 20,
-  className,
-}: AvatarProps) {
+export function Avatar({ id, name, email, image, size = 20, className }: AvatarProps) {
   const bg = avatarColor(id);
   const text = initials(name, email);
   return (
@@ -30,11 +23,7 @@ export function Avatar({
       style={{ width: size, height: size }}
     >
       {image ? (
-        <RadixAvatar.Image
-          src={image}
-          alt={name}
-          className="h-full w-full object-cover"
-        />
+        <RadixAvatar.Image src={image} alt={name} className="h-full w-full object-cover" />
       ) : null}
       <RadixAvatar.Fallback
         className="flex h-full w-full items-center justify-center font-medium text-white"

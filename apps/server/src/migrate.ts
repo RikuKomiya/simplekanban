@@ -7,10 +7,7 @@ import type { Client } from '@libsql/client';
  * tracked in a simple `__migrations(name TEXT PRIMARY KEY, applied_at INTEGER)`
  * table. Each file is split on the drizzle `--> statement-breakpoint` marker.
  */
-export async function runMigrations(
-  client: Client,
-  migrationsDir: string,
-): Promise<string[]> {
+export async function runMigrations(client: Client, migrationsDir: string): Promise<string[]> {
   await client.execute(
     `CREATE TABLE IF NOT EXISTS __migrations (
        name TEXT PRIMARY KEY,

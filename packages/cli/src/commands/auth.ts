@@ -1,13 +1,8 @@
 import { createInterface } from 'node:readline/promises';
-import { Command } from 'commander';
 import { createApiClient } from '@simplekanban/shared';
+import type { Command } from 'commander';
+import { loadFileConfig, resolveConfig, saveFileConfig, type FileConfig } from '../config.js';
 import { CliError, type GlobalOptions } from '../context.js';
-import {
-  loadFileConfig,
-  resolveConfig,
-  saveFileConfig,
-  type FileConfig,
-} from '../config.js';
 import { bold, dim, green, out, printJson } from '../output.js';
 
 interface LoginOptions {
@@ -42,10 +37,7 @@ async function prompt(question: string, mask = false): Promise<string> {
   }
 }
 
-async function runLogin(
-  opts: LoginOptions,
-  global: GlobalOptions,
-): Promise<void> {
+async function runLogin(opts: LoginOptions, global: GlobalOptions): Promise<void> {
   const env = process.env;
   const isTty = Boolean(process.stdin.isTTY);
 
@@ -101,11 +93,7 @@ async function runLogin(
   out(green('✓ Logged in.'));
   out(`  ${bold(me.user.name)} ${dim(`<${me.user.email}>`)}`);
   if (me.workspaces.length > 0) {
-    out(
-      dim(
-        `  workspaces: ${me.workspaces.map((w) => w.slug).join(', ')}`,
-      ),
-    );
+    out(dim(`  workspaces: ${me.workspaces.map((w) => w.slug).join(', ')}`));
   }
   out(dim(`  config: ${path} (mode 600)`));
 }
@@ -160,13 +148,8 @@ async function runStatus(global: GlobalOptions): Promise<void> {
   out(dim(`  key source: ${src}`));
 }
 
-export function registerAuthCommands(
-  program: Command,
-  getGlobal: () => GlobalOptions,
-): void {
-  const auth = program
-    .command('auth')
-    .description('Authenticate and inspect login status');
+export function registerAuthCommands(program: Command, getGlobal: () => GlobalOptions): void {
+  const auth = program.command('auth').description('Authenticate and inspect login status');
 
   auth
     .command('login')

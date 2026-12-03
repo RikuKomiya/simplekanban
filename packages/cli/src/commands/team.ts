@@ -1,15 +1,8 @@
-import { Command } from 'commander';
-import {
-  loadWorkspaceDetail,
-  requireContext,
-  type GlobalOptions,
-} from '../context.js';
+import type { Command } from 'commander';
+import { loadWorkspaceDetail, requireContext, type GlobalOptions } from '../context.js';
 import { bold, dim, printJson, printTable } from '../output.js';
 
-export function registerTeamCommands(
-  program: Command,
-  getGlobal: () => GlobalOptions,
-): void {
+export function registerTeamCommands(program: Command, getGlobal: () => GlobalOptions): void {
   const team = program.command('team').description('Manage teams');
 
   team
@@ -35,13 +28,8 @@ Examples:
       const active = ctx.config.defaultTeam?.toLowerCase();
       const rows = detail.teams.map((t) => {
         const isActive =
-          active &&
-          (t.key.toLowerCase() === active || t.name.toLowerCase() === active);
-        return [
-          isActive ? bold(`${t.key} *`) : t.key,
-          t.name,
-          dim(t.id),
-        ];
+          active && (t.key.toLowerCase() === active || t.name.toLowerCase() === active);
+        return [isActive ? bold(`${t.key} *`) : t.key, t.name, dim(t.id)];
       });
       printTable(['KEY', 'NAME', 'ID'], rows, 'No teams.');
     });

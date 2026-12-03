@@ -1,17 +1,10 @@
-import { Command } from 'commander';
 import { formatIdentifier } from '@simplekanban/shared';
-import {
-  loadWorkspaceDetail,
-  requireContext,
-  type GlobalOptions,
-} from '../context.js';
+import type { Command } from 'commander';
+import { loadWorkspaceDetail, requireContext, type GlobalOptions } from '../context.js';
 import { dim, printJson, printTable } from '../output.js';
 import { priorityLabel } from '../resolve.js';
 
-export function registerSearchCommand(
-  program: Command,
-  getGlobal: () => GlobalOptions,
-): void {
+export function registerSearchCommand(program: Command, getGlobal: () => GlobalOptions): void {
   program
     .command('search')
     .description('Search issues in the active workspace')
@@ -44,10 +37,6 @@ Examples:
           issue.assignee ? issue.assignee.name : dim('—'),
         ];
       });
-      printTable(
-        ['ID', 'TITLE', 'PRIORITY', 'ASSIGNEE'],
-        rows,
-        'No matches.',
-      );
+      printTable(['ID', 'TITLE', 'PRIORITY', 'ASSIGNEE'], rows, 'No matches.');
     });
 }

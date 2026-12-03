@@ -1,20 +1,16 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from '@tanstack/react-router';
-import type { ProjectStatus } from '@simplekanban/shared';
-import { PROJECT_STATUSES } from '@simplekanban/shared';
-import { Folders, Plus } from 'lucide-react';
-import { useProjects, useCreateProject } from '@/hooks/useProjects';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { ColorDot } from '@/components/ui/Chip';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/Dialog';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Input } from '@/components/ui/Input';
 import { SkeletonRows } from '@/components/ui/Skeleton';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from '@/components/ui/Dialog';
+import { useProjects, useCreateProject } from '@/hooks/useProjects';
+import type { ProjectStatus } from '@simplekanban/shared';
+import { PROJECT_STATUSES } from '@simplekanban/shared';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { Folders, Plus } from 'lucide-react';
+import { useState } from 'react';
 
 const STATUS_COLOR: Record<ProjectStatus, string> = {
   backlog: 'var(--text-tertiary)',

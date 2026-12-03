@@ -1,3 +1,24 @@
+import { AppShell } from '@/components/layout/AppShell';
+import { AuthGate } from '@/components/layout/AuthGate';
+import { BoardPage } from '@/routes/BoardPage';
+import { CyclesPage } from '@/routes/CyclesPage';
+import { InboxPage } from '@/routes/InboxPage';
+import { IssuePage } from '@/routes/IssuePage';
+import { ListPage } from '@/routes/ListPage';
+import { LoginPage } from '@/routes/LoginPage';
+import { MyIssuesPage } from '@/routes/MyIssuesPage';
+import { OnboardingPage } from '@/routes/OnboardingPage';
+import { ProjectDetailPage } from '@/routes/ProjectDetailPage';
+import { ProjectsPage } from '@/routes/ProjectsPage';
+import { ApiKeysSettings } from '@/routes/settings/ApiKeysSettings';
+import { LabelsSettings } from '@/routes/settings/LabelsSettings';
+import { MembersSettings } from '@/routes/settings/MembersSettings';
+import { SettingsLayout } from '@/routes/settings/SettingsLayout';
+import { StatusesSettings } from '@/routes/settings/StatusesSettings';
+import { TeamsSettings } from '@/routes/settings/TeamsSettings';
+import { WorkspaceGeneralSettings } from '@/routes/settings/WorkspaceGeneralSettings';
+import { SignupPage } from '@/routes/SignupPage';
+import { WorkspaceIndexRoute } from '@/routes/WorkspaceIndexRoute';
 import {
   createRootRoute,
   createRoute,
@@ -5,27 +26,6 @@ import {
   Outlet,
   redirect,
 } from '@tanstack/react-router';
-import { AuthGate } from '@/components/layout/AuthGate';
-import { AppShell } from '@/components/layout/AppShell';
-import { LoginPage } from '@/routes/LoginPage';
-import { SignupPage } from '@/routes/SignupPage';
-import { OnboardingPage } from '@/routes/OnboardingPage';
-import { WorkspaceIndexRoute } from '@/routes/WorkspaceIndexRoute';
-import { InboxPage } from '@/routes/InboxPage';
-import { MyIssuesPage } from '@/routes/MyIssuesPage';
-import { BoardPage } from '@/routes/BoardPage';
-import { ListPage } from '@/routes/ListPage';
-import { CyclesPage } from '@/routes/CyclesPage';
-import { ProjectsPage } from '@/routes/ProjectsPage';
-import { ProjectDetailPage } from '@/routes/ProjectDetailPage';
-import { IssuePage } from '@/routes/IssuePage';
-import { SettingsLayout } from '@/routes/settings/SettingsLayout';
-import { MembersSettings } from '@/routes/settings/MembersSettings';
-import { LabelsSettings } from '@/routes/settings/LabelsSettings';
-import { ApiKeysSettings } from '@/routes/settings/ApiKeysSettings';
-import { TeamsSettings } from '@/routes/settings/TeamsSettings';
-import { StatusesSettings } from '@/routes/settings/StatusesSettings';
-import { WorkspaceGeneralSettings } from '@/routes/settings/WorkspaceGeneralSettings';
 
 // ---------------------------------------------------------------------------
 // Root

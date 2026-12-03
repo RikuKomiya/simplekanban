@@ -1,7 +1,7 @@
-import { useParams } from '@tanstack/react-router';
+import { Button } from '@/components/ui/Button';
 import { useWorkspace } from '@/hooks/useWorkspace';
 import { useThemeStore } from '@/stores/theme';
-import { Button } from '@/components/ui/Button';
+import { useParams } from '@tanstack/react-router';
 
 export function WorkspaceGeneralSettings() {
   const { ws } = useParams({ strict: false }) as { ws: string };
@@ -12,9 +12,7 @@ export function WorkspaceGeneralSettings() {
     <div className="flex flex-col gap-6">
       <div>
         <h2 className="mb-1 text-md font-semibold">General</h2>
-        <p className="text-xs text-[var(--text-secondary)]">
-          Workspace preferences.
-        </p>
+        <p className="text-xs text-[var(--text-secondary)]">Workspace preferences.</p>
       </div>
 
       <div className="flex flex-col gap-4 rounded-md border border-[var(--border)] p-4">
@@ -27,9 +25,7 @@ export function WorkspaceGeneralSettings() {
       <div className="flex items-center justify-between rounded-md border border-[var(--border)] p-4">
         <div>
           <p className="text-sm font-medium">Theme</p>
-          <p className="text-xs text-[var(--text-secondary)]">
-            Currently {theme}.
-          </p>
+          <p className="text-xs text-[var(--text-secondary)]">Currently {theme}.</p>
         </div>
         <Button variant="secondary" size="sm" onClick={toggle}>
           Switch to {theme === 'dark' ? 'light' : 'dark'}
@@ -39,15 +35,7 @@ export function WorkspaceGeneralSettings() {
   );
 }
 
-function Row({
-  label,
-  value,
-  mono,
-}: {
-  label: string;
-  value: string;
-  mono?: boolean;
-}) {
+function Row({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="flex items-center justify-between text-sm">
       <span className="text-[var(--text-secondary)]">{label}</span>

@@ -1,10 +1,5 @@
-import { Command } from 'commander';
-import {
-  CliError,
-  maybeStdin,
-  requireContext,
-  type GlobalOptions,
-} from '../context.js';
+import type { Command } from 'commander';
+import { CliError, maybeStdin, requireContext, type GlobalOptions } from '../context.js';
 import { printJson } from '../output.js';
 
 const METHODS = new Set(['GET', 'POST', 'PATCH', 'PUT', 'DELETE']);
@@ -31,10 +26,7 @@ interface ApiOptions {
   data?: string;
 }
 
-export function registerApiCommand(
-  program: Command,
-  getGlobal: () => GlobalOptions,
-): void {
+export function registerApiCommand(program: Command, getGlobal: () => GlobalOptions): void {
   program
     .command('api')
     .description('Raw API escape hatch (for agents / debugging)')

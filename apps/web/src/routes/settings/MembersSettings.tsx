@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { useParams } from '@tanstack/react-router';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import { useInviteMember } from '@/hooks/useWorkspaceMutations';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { useWorkspace } from '@/hooks/useWorkspace';
+import { useInviteMember } from '@/hooks/useWorkspaceMutations';
+import { useParams } from '@tanstack/react-router';
+import { useState } from 'react';
 
 export function MembersSettings() {
   const { ws } = useParams({ strict: false }) as { ws: string };
@@ -35,11 +35,7 @@ export function MembersSettings() {
           onKeyDown={(e) => e.key === 'Enter' && submit()}
           placeholder="member@example.com"
         />
-        <Button
-          variant="primary"
-          disabled={!email.trim() || invite.isPending}
-          onClick={submit}
-        >
+        <Button variant="primary" disabled={!email.trim() || invite.isPending} onClick={submit}>
           Invite
         </Button>
       </div>
@@ -58,12 +54,8 @@ export function MembersSettings() {
               size={26}
             />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">
-                {m.user.name || m.user.email}
-              </p>
-              <p className="truncate text-2xs text-[var(--text-tertiary)]">
-                {m.user.email}
-              </p>
+              <p className="truncate text-sm font-medium">{m.user.name || m.user.email}</p>
+              <p className="truncate text-2xs text-[var(--text-tertiary)]">{m.user.email}</p>
             </div>
             <span className="rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-2xs capitalize text-[var(--text-secondary)]">
               {m.role}

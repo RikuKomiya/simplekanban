@@ -1,6 +1,6 @@
+import type { ApiErrorBody } from '@simplekanban/shared';
 import type { Context } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
-import type { ApiErrorBody } from '@simplekanban/shared';
 
 /**
  * Domain error carrying an API error `code` + HTTP `status`. Thrown anywhere in
@@ -27,8 +27,7 @@ export const forbidden = (message = 'You do not have access to this resource') =
   new HttpError(403, 'forbidden', message);
 export const notFound = (message = 'Resource not found') =>
   new HttpError(404, 'not_found', message);
-export const conflict = (message: string, code = 'conflict') =>
-  new HttpError(409, code, message);
+export const conflict = (message: string, code = 'conflict') => new HttpError(409, code, message);
 
 /** Build the error envelope body. */
 export function errorBody(code: string, message: string): ApiErrorBody {

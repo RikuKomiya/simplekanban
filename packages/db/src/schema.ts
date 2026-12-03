@@ -50,9 +50,7 @@ export const user = sqliteTable(
     id: text('id').primaryKey(),
     name: text('name').notNull(),
     email: text('email').notNull(),
-    emailVerified: integer('email_verified', { mode: 'boolean' })
-      .notNull()
-      .default(false),
+    emailVerified: integer('email_verified', { mode: 'boolean' }).notNull().default(false),
     image: text('image'),
     createdAt: timestampMs('created_at')
       .notNull()
@@ -162,10 +160,7 @@ export const workspaceMember = sqliteTable(
     createdAt: createdAt(),
   },
   (table) => [
-    uniqueIndex('workspace_member_workspace_user_unique').on(
-      table.workspaceId,
-      table.userId,
-    ),
+    uniqueIndex('workspace_member_workspace_user_unique').on(table.workspaceId, table.userId),
     index('workspace_member_user_id_idx').on(table.userId),
   ],
 );
@@ -218,14 +213,7 @@ export const project = sqliteTable(
     icon: text('icon'),
     color: text('color'),
     status: text('status', {
-      enum: [
-        'backlog',
-        'planned',
-        'started',
-        'paused',
-        'completed',
-        'canceled',
-      ],
+      enum: ['backlog', 'planned', 'started', 'paused', 'completed', 'canceled'],
     })
       .notNull()
       .default('backlog'),
@@ -440,11 +428,7 @@ export const favorite = sqliteTable(
     createdAt: createdAt(),
   },
   (table) => [
-    uniqueIndex('favorite_user_entity_unique').on(
-      table.userId,
-      table.entityType,
-      table.entityId,
-    ),
+    uniqueIndex('favorite_user_entity_unique').on(table.userId, table.entityType, table.entityId),
     index('favorite_user_id_idx').on(table.userId),
   ],
 );

@@ -1,7 +1,7 @@
-import { Link, Outlet, useParams } from '@tanstack/react-router';
-import { Settings } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { cn } from '@/lib/cn';
+import { Link, Outlet, useParams } from '@tanstack/react-router';
+import { Settings } from 'lucide-react';
 
 const NAV = [
   { to: '/$ws/settings', label: 'General', exact: true },

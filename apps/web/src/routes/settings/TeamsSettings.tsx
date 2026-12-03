@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Link, useParams } from '@tanstack/react-router';
-import { toast } from 'sonner';
-import { ApiError } from '@simplekanban/shared';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import { useCreateTeam } from '@/hooks/useWorkspaceMutations';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { useWorkspace } from '@/hooks/useWorkspace';
+import { useCreateTeam } from '@/hooks/useWorkspaceMutations';
+import { ApiError } from '@simplekanban/shared';
+import { Link, useParams } from '@tanstack/react-router';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 export function TeamsSettings() {
   const { ws } = useParams({ strict: false }) as { ws: string };
@@ -25,9 +25,7 @@ export function TeamsSettings() {
       setKey('');
       setKeyTouched(false);
     } catch (err) {
-      toast.error(
-        err instanceof ApiError ? err.message : 'Failed to create team',
-      );
+      toast.error(err instanceof ApiError ? err.message : 'Failed to create team');
     }
   };
 
@@ -36,8 +34,7 @@ export function TeamsSettings() {
       <div>
         <h2 className="mb-1 text-md font-semibold">Teams</h2>
         <p className="text-xs text-[var(--text-secondary)]">
-          Each team has its own board, workflow states, cycles, and issue
-          numbering (e.g. ENG-42).
+          Each team has its own board, workflow states, cycles, and issue numbering (e.g. ENG-42).
         </p>
       </div>
 

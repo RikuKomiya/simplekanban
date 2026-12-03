@@ -1,15 +1,8 @@
-import { Command } from 'commander';
-import {
-  resolveWorkspace,
-  requireContext,
-  type GlobalOptions,
-} from '../context.js';
+import type { Command } from 'commander';
+import { resolveWorkspace, requireContext, type GlobalOptions } from '../context.js';
 import { dim, printJson, printTable } from '../output.js';
 
-export function registerProjectCommands(
-  program: Command,
-  getGlobal: () => GlobalOptions,
-): void {
+export function registerProjectCommands(program: Command, getGlobal: () => GlobalOptions): void {
   const project = program.command('project').description('Manage projects');
 
   project

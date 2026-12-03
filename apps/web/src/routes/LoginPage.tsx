@@ -1,12 +1,12 @@
-import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from '@tanstack/react-router';
-import { toast } from 'sonner';
-import { signIn } from '@/lib/auth';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { AuthLayout } from '@/components/layout/AuthLayout';
-import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import { useAuthMethods } from '@/hooks/useAuthMethods';
+import { signIn } from '@/lib/auth';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { useState, type FormEvent } from 'react';
+import { toast } from 'sonner';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -59,9 +59,7 @@ export function LoginPage() {
               />
             </label>
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs text-[var(--text-secondary)]">
-                Password
-              </span>
+              <span className="text-xs text-[var(--text-secondary)]">Password</span>
               <Input
                 type="password"
                 autoComplete="current-password"
@@ -71,12 +69,7 @@ export function LoginPage() {
                 placeholder="••••••••"
               />
             </label>
-            <Button
-              type="submit"
-              variant="primary"
-              className="mt-1 w-full"
-              disabled={loading}
-            >
+            <Button type="submit" variant="primary" className="mt-1 w-full" disabled={loading}>
               {loading ? 'Signing in…' : 'Sign in'}
             </Button>
           </form>

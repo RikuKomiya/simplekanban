@@ -21,10 +21,7 @@ export async function parseBody<T extends z.ZodTypeAny>(
 }
 
 /** Validate a plain object (e.g. query params) against a zod schema, or 400. */
-export function parseInput<T extends z.ZodTypeAny>(
-  schema: T,
-  value: unknown,
-): z.infer<T> {
+export function parseInput<T extends z.ZodTypeAny>(schema: T, value: unknown): z.infer<T> {
   const result = schema.safeParse(value);
   if (!result.success) {
     throw badRequest(formatZodError(result.error), 'validation_error');

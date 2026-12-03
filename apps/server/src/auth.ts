@@ -1,13 +1,7 @@
+import { account, session, user, verification, type Database } from '@simplekanban/db';
 import { betterAuth } from 'better-auth';
-import { APIError } from 'better-auth/api';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import {
-  account,
-  session,
-  user,
-  verification,
-  type Database,
-} from '@simplekanban/db';
+import { APIError } from 'better-auth/api';
 
 /** Google OAuth credentials. Presence of this object enables Google sign-in. */
 export interface GoogleOAuthConfig {
@@ -63,9 +57,7 @@ export function authMethodsOf(config: AuthConfig): AuthMethods {
  * outside those domains, so a Google account from another domain can't sign up.
  */
 export function createAuth(db: Database, config: AuthConfig) {
-  const allowedDomains = (config.allowedEmailDomains ?? []).map((d) =>
-    d.trim().toLowerCase(),
-  );
+  const allowedDomains = (config.allowedEmailDomains ?? []).map((d) => d.trim().toLowerCase());
   const hostedDomain = config.google?.hostedDomain?.trim().toLowerCase();
 
   return betterAuth({

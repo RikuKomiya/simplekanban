@@ -1,15 +1,15 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { useNavigate } from '@tanstack/react-router';
-import { toast } from 'sonner';
-import { useQueryClient } from '@tanstack/react-query';
-import { ApiError } from '@simplekanban/shared';
-import { api } from '@/lib/api';
-import { qk } from '@/lib/queryKeys';
-import { useMe } from '@/hooks/useWorkspace';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Spinner } from '@/components/ui/Spinner';
+import { useMe } from '@/hooks/useWorkspace';
+import { api } from '@/lib/api';
+import { qk } from '@/lib/queryKeys';
+import { ApiError } from '@simplekanban/shared';
+import { useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useEffect, useState, type FormEvent } from 'react';
+import { toast } from 'sonner';
 
 function slugify(s: string): string {
   return s
@@ -91,24 +91,17 @@ export function OnboardingPage() {
       await qc.invalidateQueries({ queryKey: qk.me() });
       navigate({ to: '/$ws', params: { ws: created.id }, replace: true });
     } catch (err) {
-      toast.error(
-        err instanceof ApiError ? err.message : 'Failed to create workspace',
-      );
+      toast.error(err instanceof ApiError ? err.message : 'Failed to create workspace');
       setSubmitting(false);
     }
   };
 
   return (
-    <AuthLayout
-      title="Create your workspace"
-      subtitle="Set up your first workspace and team."
-    >
+    <AuthLayout title="Create your workspace" subtitle="Set up your first workspace and team.">
       <form onSubmit={onSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs text-[var(--text-secondary)]">
-              Workspace name
-            </span>
+            <span className="text-xs text-[var(--text-secondary)]">Workspace name</span>
             <Input
               required
               value={wsName}
@@ -120,9 +113,7 @@ export function OnboardingPage() {
             />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs text-[var(--text-secondary)]">
-              Workspace URL slug
-            </span>
+            <span className="text-xs text-[var(--text-secondary)]">Workspace URL slug</span>
             <Input
               required
               value={wsSlug}
@@ -139,9 +130,7 @@ export function OnboardingPage() {
 
         <div className="flex flex-col gap-3">
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs text-[var(--text-secondary)]">
-              First team name
-            </span>
+            <span className="text-xs text-[var(--text-secondary)]">First team name</span>
             <Input
               required
               value={teamName}
@@ -168,21 +157,14 @@ export function OnboardingPage() {
               value={teamKey}
               onChange={(e) => {
                 setKeyTouched(true);
-                setTeamKey(
-                  e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase(),
-                );
+                setTeamKey(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase());
               }}
               placeholder="ENG"
             />
           </label>
         </div>
 
-        <Button
-          type="submit"
-          variant="primary"
-          className="mt-1 w-full"
-          disabled={submitting}
-        >
+        <Button type="submit" variant="primary" className="mt-1 w-full" disabled={submitting}>
           {submitting ? 'Creating…' : 'Create workspace'}
         </Button>
       </form>

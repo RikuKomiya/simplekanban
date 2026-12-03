@@ -1,19 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
-import { useParams } from '@tanstack/react-router';
-import type { IssueDetail } from '@simplekanban/shared';
-import { formatIdentifier } from '@simplekanban/shared';
-import { Copy, Eye, Link2, Pencil, Star } from 'lucide-react';
-import { toast } from 'sonner';
 import { Textarea } from '@/components/ui/Input';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { useUpdateIssue } from '@/hooks/useIssue';
 import { useWorkspace } from '@/hooks/useWorkspace';
-import { useFavoritesStore } from '@/stores/favorites';
 import { cn } from '@/lib/cn';
-import { Markdown } from './Markdown';
-import { IssueProperties } from './IssueProperties';
-import { IssueComments } from './IssueComments';
+import { useFavoritesStore } from '@/stores/favorites';
+import type { IssueDetail } from '@simplekanban/shared';
+import { formatIdentifier } from '@simplekanban/shared';
+import { useParams } from '@tanstack/react-router';
+import { Copy, Eye, Link2, Pencil, Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
 import { IssueActivityTimeline } from './IssueActivity';
+import { IssueComments } from './IssueComments';
+import { IssueProperties } from './IssueProperties';
+import { Markdown } from './Markdown';
 import { SubIssues } from './SubIssues';
 
 export function IssueDetailView({
@@ -76,9 +76,7 @@ export function IssueDetailView({
     <div className="flex flex-col gap-5">
       {/* Header row */}
       <div className="flex items-center gap-2">
-        <span className="font-mono text-xs text-[var(--text-tertiary)]">
-          {identifier}
-        </span>
+        <span className="font-mono text-xs text-[var(--text-tertiary)]">{identifier}</span>
         <div className="ml-auto flex items-center gap-0.5">
           <Tooltip content="Copy identifier">
             <button
@@ -103,9 +101,7 @@ export function IssueDetailView({
                   entityType: 'issue',
                   entityId: issue.id,
                   label: `${identifier} ${issue.title}`,
-                  href: ws
-                    ? `/${ws}/issue/${identifier}`
-                    : `/issue/${identifier}`,
+                  href: ws ? `/${ws}/issue/${identifier}` : `/issue/${identifier}`,
                 })
               }
               className={cn(
@@ -115,10 +111,7 @@ export function IssueDetailView({
                   : 'text-[var(--text-secondary)] hover:text-[var(--text)]',
               )}
             >
-              <Star
-                size={14}
-                className={favored ? 'fill-[var(--warning)]' : ''}
-              />
+              <Star size={14} className={favored ? 'fill-[var(--warning)]' : ''} />
             </button>
           </Tooltip>
         </div>

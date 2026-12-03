@@ -1,12 +1,12 @@
-import { useNavigate, useParams } from '@tanstack/react-router';
-import { ExternalLink, X } from 'lucide-react';
-import { formatIdentifier } from '@simplekanban/shared';
-import { useUiStore } from '@/stores/ui';
-import { useIssueDetail } from '@/hooks/useIssue';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import { IssueDetailView } from './IssueDetailView';
 import { Spinner } from '@/components/ui/Spinner';
 import { Tooltip } from '@/components/ui/Tooltip';
+import { useIssueDetail } from '@/hooks/useIssue';
+import { useWorkspace } from '@/hooks/useWorkspace';
+import { useUiStore } from '@/stores/ui';
+import { formatIdentifier } from '@simplekanban/shared';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { ExternalLink, X } from 'lucide-react';
+import { IssueDetailView } from './IssueDetailView';
 
 /**
  * Right-hand slide-over panel showing the full issue detail, opened from the
@@ -22,11 +22,8 @@ export function IssuePeekPanel() {
 
   if (!peekId) return null;
 
-  const team = issue
-    ? workspace?.teams.find((t) => t.id === issue.teamId)
-    : undefined;
-  const identifier =
-    issue && team ? formatIdentifier(team.key, issue.number) : '';
+  const team = issue ? workspace?.teams.find((t) => t.id === issue.teamId) : undefined;
+  const identifier = issue && team ? formatIdentifier(team.key, issue.number) : '';
 
   return (
     <>
@@ -49,9 +46,7 @@ export function IssuePeekPanel() {
               <X size={15} />
             </button>
           </Tooltip>
-          <span className="font-mono text-2xs text-[var(--text-tertiary)]">
-            {identifier}
-          </span>
+          <span className="font-mono text-2xs text-[var(--text-tertiary)]">{identifier}</span>
           {issue && team && ws ? (
             <Tooltip content="Open full page">
               <button

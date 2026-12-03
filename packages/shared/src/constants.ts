@@ -39,13 +39,7 @@ export const PRIORITY_KEYS: Record<PriorityValue, string> = {
 export const PRIORITY_ORDER: readonly PriorityValue[] = [1, 2, 3, 4, 0];
 
 /** Workflow state categories. */
-export const STATE_TYPES = [
-  'backlog',
-  'unstarted',
-  'started',
-  'completed',
-  'canceled',
-] as const;
+export const STATE_TYPES = ['backlog', 'unstarted', 'started', 'completed', 'canceled'] as const;
 
 export type StateType = (typeof STATE_TYPES)[number];
 
@@ -85,22 +79,12 @@ export const ACTIVITY_TYPES = [
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 
 /** notification.type values. */
-export const NOTIFICATION_TYPES = [
-  'assigned',
-  'comment',
-  'state_changed',
-  'mention',
-] as const;
+export const NOTIFICATION_TYPES = ['assigned', 'comment', 'state_changed', 'mention'] as const;
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
 /** favorite.entityType values. */
-export const FAVORITE_ENTITY_TYPES = [
-  'issue',
-  'project',
-  'cycle',
-  'view',
-] as const;
+export const FAVORITE_ENTITY_TYPES = ['issue', 'project', 'cycle', 'view'] as const;
 
 export type FavoriteEntityType = (typeof FAVORITE_ENTITY_TYPES)[number];
 

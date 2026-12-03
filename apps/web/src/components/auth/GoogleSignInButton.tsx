@@ -1,17 +1,14 @@
+import { Button } from '@/components/ui/Button';
+import { signIn } from '@/lib/auth';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { signIn } from '@/lib/auth';
-import { Button } from '@/components/ui/Button';
 
 interface GoogleSignInButtonProps {
   disabled?: boolean;
   errorPath?: '/login' | '/signup';
 }
 
-export function GoogleSignInButton({
-  disabled,
-  errorPath = '/login',
-}: GoogleSignInButtonProps) {
+export function GoogleSignInButton({ disabled, errorPath = '/login' }: GoogleSignInButtonProps) {
   const [loading, setLoading] = useState(false);
 
   const onClick = async () => {

@@ -16,12 +16,7 @@ interface TooltipProps {
   shortcut?: string;
 }
 
-export function Tooltip({
-  content,
-  children,
-  side = 'top',
-  shortcut,
-}: TooltipProps) {
+export function Tooltip({ content, children, side = 'top', shortcut }: TooltipProps) {
   if (!content) return <>{children}</>;
   return (
     <RadixTooltip.Root>

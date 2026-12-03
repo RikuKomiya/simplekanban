@@ -1,4 +1,3 @@
-import { and, eq, ne } from 'drizzle-orm';
 import {
   comment,
   genId,
@@ -10,6 +9,7 @@ import {
   type NewNotification,
 } from '@simplekanban/db';
 import type { NotificationType } from '@simplekanban/shared';
+import { and, eq, ne } from 'drizzle-orm';
 
 /** Record one issueActivity row. */
 export async function recordActivity(
@@ -77,9 +77,7 @@ export async function getIssueParticipants(
   const commenters = await db
     .selectDistinct({ authorId: comment.authorId })
     .from(comment)
-    .where(
-      and(eq(comment.issueId, issue.id), ne(comment.authorId, exclude)),
-    );
+    .where(and(eq(comment.issueId, issue.id), ne(comment.authorId, exclude)));
   for (const row of commenters) {
     ids.add(row.authorId);
   }

@@ -51,10 +51,7 @@ export function ShortcutsDialog() {
               </div>
               <div className="flex flex-col gap-1.5">
                 {group.items.map(([keys, label]) => (
-                  <div
-                    key={label}
-                    className="flex items-center justify-between text-sm"
-                  >
+                  <div key={label} className="flex items-center justify-between text-sm">
                     <span className="text-[var(--text-secondary)]">{label}</span>
                     <span className="flex items-center gap-1">
                       {keys.map((k, i) => (

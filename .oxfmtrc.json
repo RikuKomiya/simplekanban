@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "tabWidth": 2,
+  "printWidth": 100,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "semi": true,
+  "arrowParens": "always",
+  "sortImports": {
+    "newlinesBetween": false,
+    "partitionByNewline": true,
+    "groups": [["builtin"], ["external", "internal"], ["parent", "sibling", "index", "unknown"]]
+  },
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.turbo/**",
+    "**/.wrangler/**",
+    "**/.e2e/**",
+    "apps/server/worker-configuration.d.ts",
+    "packages/db/migrations/meta/**",
+    "bun.lock",
+    "**/*.md",
+    "**/*.yml",
+    "**/*.yaml",
+    "**/*.css",
+    "**/*.html"
+  ]
+}

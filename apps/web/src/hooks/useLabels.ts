@@ -1,11 +1,8 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type {
-  CreateLabelInput,
-  UpdateLabelInput,
-} from '@simplekanban/shared';
-import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { qk } from '@/lib/queryKeys';
+import type { CreateLabelInput, UpdateLabelInput } from '@simplekanban/shared';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
 export function useCreateLabel(ws: string) {
   const qc = useQueryClient();

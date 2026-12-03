@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { CLIENT_ID } from '@/lib/clientId';
 import {
   RealtimeEventSchema,
   type IssueWithRelations,
   type Notification,
 } from '@simplekanban/shared';
-import { CLIENT_ID } from '@/lib/clientId';
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useRef } from 'react';
 
 /**
  * Connects to `/api/v1/ws?workspace=<id>` and reconciles realtime events into
@@ -121,14 +121,11 @@ export function useRealtime(workspaceId: string | undefined) {
 
       if (type === 'notification.created') {
         const notif = payload as Notification;
-        qc.setQueriesData<Notification[]>(
-          { queryKey: ['notifications'] },
-          (prev) => {
-            if (!Array.isArray(prev)) return prev;
-            if (prev.some((n) => n.id === notif.id)) return prev;
-            return [notif, ...prev];
-          },
-        );
+        qc.setQueriesData<Notification[]>({ queryKey: ['notifications'] }, (prev) => {
+          if (!Array.isArray(prev)) return prev;
+          if (prev.some((n) => n.id === notif.id)) return prev;
+          return [notif, ...prev];
+        });
         qc.invalidateQueries({ queryKey: ['notifications'] });
         return;
       }

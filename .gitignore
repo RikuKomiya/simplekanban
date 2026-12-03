@@ -10,3 +10,6 @@ local.db
 local.db-*
 *.log
 .DS_Store
+
+.e2e/
+.claude/settings.local.json

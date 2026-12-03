@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { qk } from '@/lib/queryKeys';
+import { useQuery } from '@tanstack/react-query';
 
 /** GET /me — current user + their workspaces. */
 export function useMe() {
@@ -23,8 +23,6 @@ export function useWorkspace(ws: string | undefined) {
 /** Resolve a team by its key (e.g. "ENG") within a workspace. */
 export function useTeamByKey(ws: string | undefined, teamKey: string | undefined) {
   const { data: workspace } = useWorkspace(ws);
-  const team = workspace?.teams.find(
-    (t) => t.key.toLowerCase() === teamKey?.toLowerCase(),
-  );
+  const team = workspace?.teams.find((t) => t.key.toLowerCase() === teamKey?.toLowerCase());
   return team;
 }

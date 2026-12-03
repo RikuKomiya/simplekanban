@@ -1,19 +1,19 @@
-import { useMemo } from 'react';
-import { Link, useParams } from '@tanstack/react-router';
-import type { IssueWithRelations } from '@simplekanban/shared';
-import { LayoutGrid, List as ListIcon, Plus } from 'lucide-react';
-import { useTeamByKey, useWorkspace } from '@/hooks/useWorkspace';
-import { useStates, useIssues } from '@/hooks/useTeamData';
-import { useIssueFilters } from '@/hooks/useIssueFilters';
-import { useUiStore } from '@/stores/ui';
-import { useListNavigation } from '@/hooks/useListNavigation';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { FilterBar } from '@/components/FilterBar';
-import { IssueRow } from '@/components/list/IssueRow';
 import { StateIcon } from '@/components/icons/StateIcon';
-import { SkeletonRows } from '@/components/ui/Skeleton';
-import { EmptyState } from '@/components/ui/EmptyState';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { IssueRow } from '@/components/list/IssueRow';
 import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { SkeletonRows } from '@/components/ui/Skeleton';
+import { useIssueFilters } from '@/hooks/useIssueFilters';
+import { useListNavigation } from '@/hooks/useListNavigation';
+import { useStates, useIssues } from '@/hooks/useTeamData';
+import { useTeamByKey, useWorkspace } from '@/hooks/useWorkspace';
+import { useUiStore } from '@/stores/ui';
+import type { IssueWithRelations } from '@simplekanban/shared';
+import { Link, useParams } from '@tanstack/react-router';
+import { LayoutGrid, List as ListIcon, Plus } from 'lucide-react';
+import { useMemo } from 'react';
 
 export function ListPage() {
   const { ws, teamKey } = useParams({ strict: false }) as {
@@ -72,11 +72,7 @@ export function ListPage() {
           </>
         }
         actions={
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => openNewIssue({ teamId: team.id })}
-          >
+          <Button variant="primary" size="sm" onClick={() => openNewIssue({ teamId: team.id })}>
             <Plus size={14} /> New issue
           </Button>
         }
@@ -110,9 +106,7 @@ export function ListPage() {
                 <div className="sticky top-0 z-10 flex items-center gap-2 bg-[var(--surface)]/95 px-4 py-1.5 backdrop-blur border-y border-[var(--border)]">
                   <StateIcon type={state.type} color={state.color} size={14} />
                   <span className="text-xs font-medium">{state.name}</span>
-                  <span className="text-2xs text-[var(--text-tertiary)]">
-                    {list.length}
-                  </span>
+                  <span className="text-2xs text-[var(--text-tertiary)]">{list.length}</span>
                 </div>
                 <div className="divide-y divide-[var(--border)]/60">
                   {list.map((issue) => (

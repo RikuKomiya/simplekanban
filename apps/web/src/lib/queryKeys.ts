@@ -25,8 +25,7 @@ export const qk = {
   projects: (ws: string) => ['projects', ws] as const,
   project: (id: string) => ['project', id] as const,
 
-  notifications: (unread?: boolean) =>
-    ['notifications', unread ?? false] as const,
+  notifications: (unread?: boolean) => ['notifications', unread ?? false] as const,
 
   apiKeys: (ws: string) => ['apiKeys', ws] as const,
 

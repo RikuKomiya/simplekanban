@@ -19,9 +19,7 @@ export function AuthLayout({
           <div>
             <h1 className="text-lg font-semibold">{title}</h1>
             {subtitle ? (
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                {subtitle}
-              </p>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">{subtitle}</p>
             ) : null}
           </div>
         </div>

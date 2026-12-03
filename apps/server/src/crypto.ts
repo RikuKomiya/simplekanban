@@ -1,5 +1,5 @@
-import { nanoid } from 'nanoid';
 import { API_KEY_PREFIX } from '@simplekanban/shared';
+import { nanoid } from 'nanoid';
 
 /** Compute the hex-encoded SHA-256 hash of a string (Web Crypto, isomorphic). */
 export async function sha256Hex(input: string): Promise<string> {

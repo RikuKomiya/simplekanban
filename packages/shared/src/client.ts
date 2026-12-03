@@ -28,7 +28,6 @@ import type {
   Comment,
   CommentWithAuthor,
   Cycle,
-  Issue,
   IssueDetail,
   IssueActivityWithActor,
   IssueBlockerRef,
@@ -66,10 +65,7 @@ export class ApiError extends Error {
 // Client configuration
 // ---------------------------------------------------------------------------
 
-export type FetchLike = (
-  input: string,
-  init?: RequestInit,
-) => Promise<Response>;
+export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
 export interface CreateApiClientOptions {
   /** Base URL, e.g. `https://app.example.com` or `http://localhost:8787`. */
@@ -104,9 +100,7 @@ function buildQuery(query?: QueryParams): string {
   return str ? `?${str}` : '';
 }
 
-function isErrorBody(
-  value: unknown,
-): value is { error: { code: string; message: string } } {
+function isErrorBody(value: unknown): value is { error: { code: string; message: string } } {
   if (typeof value !== 'object' || value === null) return false;
   const err = (value as { error?: unknown }).error;
   if (typeof err !== 'object' || err === null) return false;
@@ -115,9 +109,7 @@ function isErrorBody(
 }
 
 function isDataEnvelope(value: unknown): value is { data: unknown } {
-  return (
-    typeof value === 'object' && value !== null && 'data' in value
-  );
+  return typeof value === 'object' && value !== null && 'data' in value;
 }
 
 /**
@@ -128,11 +120,7 @@ export function createApiClient(options: CreateApiClientOptions) {
   const fetchImpl: FetchLike = options.fetch ?? (globalThis.fetch as FetchLike);
   const base = options.baseUrl.replace(/\/+$/, '');
 
-  async function request<T>(
-    method: string,
-    path: string,
-    opts: RequestOptions = {},
-  ): Promise<T> {
+  async function request<T>(method: string, path: string, opts: RequestOptions = {}): Promise<T> {
     const url = `${base}${API_PREFIX}${path}${buildQuery(opts.query)}`;
 
     const headers: Record<string, string> = {};
@@ -191,10 +179,8 @@ export function createApiClient(options: CreateApiClientOptions) {
 
   const get = <T>(path: string, query?: QueryParams, signal?: AbortSignal) =>
     request<T>('GET', path, { query, signal });
-  const post = <T>(path: string, body?: unknown) =>
-    request<T>('POST', path, { body });
-  const patch = <T>(path: string, body?: unknown) =>
-    request<T>('PATCH', path, { body });
+  const post = <T>(path: string, body?: unknown) => request<T>('POST', path, { body });
+  const patch = <T>(path: string, body?: unknown) => request<T>('PATCH', path, { body });
   const del = <T>(path: string) => request<T>('DELETE', path);
 
   return {
@@ -206,8 +192,7 @@ export function createApiClient(options: CreateApiClientOptions) {
 
     workspaces: {
       /** POST /workspaces */
-      create: (input: CreateWorkspaceInput) =>
-        post<Workspace>('/workspaces', input),
+      create: (input: CreateWorkspaceInput) => post<Workspace>('/workspaces', input),
       /** GET /workspaces/:ws */
       get: (ws: string) => get<WorkspaceDetail>(`/workspaces/${ws}`),
       /** POST /workspaces/:ws/members */
@@ -239,13 +224,11 @@ export function createApiClient(options: CreateApiClientOptions) {
       /** GET /teams/:teamId */
       get: (teamId: string) => get<Team>(`/teams/${teamId}`),
       /** PATCH /teams/:teamId */
-      update: (teamId: string, input: UpdateTeamInput) =>
-        patch<Team>(`/teams/${teamId}`, input),
+      update: (teamId: string, input: UpdateTeamInput) => patch<Team>(`/teams/${teamId}`, input),
       /** DELETE /teams/:teamId */
       delete: (teamId: string) => del<void>(`/teams/${teamId}`),
       /** GET /teams/:teamId/states */
-      states: (teamId: string) =>
-        get<WorkflowState[]>(`/teams/${teamId}/states`),
+      states: (teamId: string) => get<WorkflowState[]>(`/teams/${teamId}/states`),
       /** POST /teams/:teamId/states */
       createState: (teamId: string, input: CreateStateInput) =>
         post<WorkflowState>(`/teams/${teamId}/states`, input),
@@ -258,19 +241,14 @@ export function createApiClient(options: CreateApiClientOptions) {
 
     states: {
       /** PATCH /states/:id */
-      update: (id: string, input: UpdateStateInput) =>
-        patch<WorkflowState>(`/states/${id}`, input),
+      update: (id: string, input: UpdateStateInput) => patch<WorkflowState>(`/states/${id}`, input),
       /** DELETE /states/:id */
       delete: (id: string) => del<void>(`/states/${id}`),
     },
 
     issues: {
       /** GET /teams/:teamId/issues */
-      list: (
-        teamId: string,
-        filters?: IssueListFilters,
-        signal?: AbortSignal,
-      ) =>
+      list: (teamId: string, filters?: IssueListFilters, signal?: AbortSignal) =>
         get<IssueWithRelations[]>(
           `/teams/${teamId}/issues`,
           filters as QueryParams | undefined,
@@ -280,13 +258,11 @@ export function createApiClient(options: CreateApiClientOptions) {
       create: (teamId: string, input: CreateIssueInput) =>
         post<IssueDetail>(`/teams/${teamId}/issues`, input),
       /** POST /issues/batch */
-      batch: (input: IssueBatchInput) =>
-        post<IssueWithRelations[]>('/issues/batch', input),
+      batch: (input: IssueBatchInput) => post<IssueWithRelations[]>('/issues/batch', input),
       /** GET /issues/:id */
       get: (id: string) => get<IssueDetail>(`/issues/${id}`),
       /** GET /issues/by-key/:identifier */
-      getByKey: (identifier: string) =>
-        get<IssueDetail>(`/issues/by-key/${identifier}`),
+      getByKey: (identifier: string) => get<IssueDetail>(`/issues/by-key/${identifier}`),
       /** PATCH /issues/:id */
       update: (id: string, patchInput: UpdateIssueInput) =>
         patch<IssueDetail>(`/issues/${id}`, patchInput),
@@ -296,14 +272,11 @@ export function createApiClient(options: CreateApiClientOptions) {
       addComment: (id: string, input: CreateCommentInput) =>
         post<Comment>(`/issues/${id}/comments`, input),
       /** GET /issues/:id/comments */
-      comments: (id: string) =>
-        get<CommentWithAuthor[]>(`/issues/${id}/comments`),
+      comments: (id: string) => get<CommentWithAuthor[]>(`/issues/${id}/comments`),
       /** GET /issues/:id/activity */
-      activity: (id: string) =>
-        get<IssueActivityWithActor[]>(`/issues/${id}/activity`),
+      activity: (id: string) => get<IssueActivityWithActor[]>(`/issues/${id}/activity`),
       /** GET /issues/:id/blockers */
-      blockers: (id: string) =>
-        get<IssueBlockerRef[]>(`/issues/${id}/blockers`),
+      blockers: (id: string) => get<IssueBlockerRef[]>(`/issues/${id}/blockers`),
       /** POST /issues/:id/blockers */
       addBlocker: (id: string, input: AddIssueBlockerInput) =>
         post<IssueDetail>(`/issues/${id}/blockers`, input),
@@ -317,22 +290,19 @@ export function createApiClient(options: CreateApiClientOptions) {
       addLabel: (id: string, input: AddIssueLabelInput) =>
         post<void>(`/issues/${id}/labels`, input),
       /** DELETE /issues/:id/labels/:labelId */
-      removeLabel: (id: string, labelId: string) =>
-        del<void>(`/issues/${id}/labels/${labelId}`),
+      removeLabel: (id: string, labelId: string) => del<void>(`/issues/${id}/labels/${labelId}`),
     },
 
     comments: {
       /** PATCH /comments/:id */
-      update: (id: string, input: UpdateCommentInput) =>
-        patch<Comment>(`/comments/${id}`, input),
+      update: (id: string, input: UpdateCommentInput) => patch<Comment>(`/comments/${id}`, input),
       /** DELETE /comments/:id */
       delete: (id: string) => del<void>(`/comments/${id}`),
     },
 
     labels: {
       /** PATCH /labels/:id */
-      update: (id: string, input: UpdateLabelInput) =>
-        patch<Label>(`/labels/${id}`, input),
+      update: (id: string, input: UpdateLabelInput) => patch<Label>(`/labels/${id}`, input),
       /** DELETE /labels/:id */
       delete: (id: string) => del<void>(`/labels/${id}`),
     },
@@ -341,8 +311,7 @@ export function createApiClient(options: CreateApiClientOptions) {
       /** GET /projects/:id */
       get: (id: string) => get<Project>(`/projects/${id}`),
       /** PATCH /projects/:id */
-      update: (id: string, input: UpdateProjectInput) =>
-        patch<Project>(`/projects/${id}`, input),
+      update: (id: string, input: UpdateProjectInput) => patch<Project>(`/projects/${id}`, input),
       /** DELETE /projects/:id */
       delete: (id: string) => del<void>(`/projects/${id}`),
     },
@@ -351,8 +320,7 @@ export function createApiClient(options: CreateApiClientOptions) {
       /** GET /cycles/:id */
       get: (id: string) => get<Cycle>(`/cycles/${id}`),
       /** PATCH /cycles/:id */
-      update: (id: string, input: UpdateCycleInput) =>
-        patch<Cycle>(`/cycles/${id}`, input),
+      update: (id: string, input: UpdateCycleInput) => patch<Cycle>(`/cycles/${id}`, input),
       /** DELETE /cycles/:id */
       delete: (id: string) => del<void>(`/cycles/${id}`),
     },
@@ -360,10 +328,7 @@ export function createApiClient(options: CreateApiClientOptions) {
     notifications: {
       /** GET /notifications?unread=1 */
       list: (unread?: boolean) =>
-        get<Notification[]>(
-          '/notifications',
-          unread ? { unread: 1 } : undefined,
-        ),
+        get<Notification[]>('/notifications', unread ? { unread: 1 } : undefined),
       /** POST /notifications/:id/read */
       markRead: (id: string) => post<void>(`/notifications/${id}/read`),
       /** POST /notifications/read-all */
@@ -376,8 +341,7 @@ export function createApiClient(options: CreateApiClientOptions) {
     },
 
     /** GET /workspaces/:ws/search?q= */
-    search: (ws: string, q: string) =>
-      get<IssueWithRelations[]>(`/workspaces/${ws}/search`, { q }),
+    search: (ws: string, q: string) => get<IssueWithRelations[]>(`/workspaces/${ws}/search`, { q }),
 
     /** GET /openapi.json */
     openapi: () => get<unknown>('/openapi.json'),

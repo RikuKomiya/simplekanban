@@ -1,15 +1,15 @@
-import { useEffect, type ReactNode } from 'react';
-import { useNavigate, useParams } from '@tanstack/react-router';
-import { Sidebar } from './Sidebar';
-import { NewIssueModal } from '@/components/NewIssueModal';
 import { CommandPalette } from '@/components/command/CommandPalette';
-import { ShortcutsDialog } from '@/components/ShortcutsDialog';
 import { IssuePeekPanel } from '@/components/issue/IssuePeekPanel';
-import { useUiStore } from '@/stores/ui';
-import { useWorkspace } from '@/hooks/useWorkspace';
-import { useRealtime } from '@/hooks/useRealtime';
+import { NewIssueModal } from '@/components/NewIssueModal';
+import { ShortcutsDialog } from '@/components/ShortcutsDialog';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboard';
+import { useRealtime } from '@/hooks/useRealtime';
+import { useWorkspace } from '@/hooks/useWorkspace';
 import { useNavContext } from '@/lib/navContext';
+import { useUiStore } from '@/stores/ui';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { useEffect, type ReactNode } from 'react';
+import { Sidebar } from './Sidebar';
 
 /**
  * The authenticated app frame: persistent sidebar + the page Outlet, plus all
@@ -50,13 +50,15 @@ export function AppShell({ children }: { children: ReactNode }) {
     {
       g: {
         b: () =>
-          ws && firstTeamKey &&
+          ws &&
+          firstTeamKey &&
           navigate({
             to: '/$ws/team/$teamKey/board',
             params: { ws, teamKey: firstTeamKey },
           }),
         l: () =>
-          ws && firstTeamKey &&
+          ws &&
+          firstTeamKey &&
           navigate({
             to: '/$ws/team/$teamKey/issues',
             params: { ws, teamKey: firstTeamKey },
@@ -71,9 +73,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-dvh overflow-hidden bg-[var(--bg)] text-[var(--text)]">
       <Sidebar />
-      <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        {children}
-      </main>
+      <main className="flex min-w-0 flex-1 flex-col overflow-hidden">{children}</main>
 
       {/* Global overlays */}
       <CommandPalette />

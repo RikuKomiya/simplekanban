@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
-import { useNavigate, useSearch } from '@tanstack/react-router';
 import type { IssueListFilters } from '@simplekanban/shared';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useMemo } from 'react';
 
 export interface BoardSearch {
   state?: string;
@@ -13,11 +13,8 @@ export interface BoardSearch {
 }
 
 /** Parse/validate URL search into a typed filter object (used by routes). */
-export function validateBoardSearch(
-  search: Record<string, unknown>,
-): BoardSearch {
-  const str = (k: string) =>
-    typeof search[k] === 'string' ? (search[k] as string) : undefined;
+export function validateBoardSearch(search: Record<string, unknown>): BoardSearch {
+  const str = (k: string) => (typeof search[k] === 'string' ? (search[k] as string) : undefined);
   const priority =
     search.priority != null && !Number.isNaN(Number(search.priority))
       ? Number(search.priority)
@@ -73,9 +70,7 @@ export function useIssueFilters() {
     navigate({ to: '.', search: {}, replace: true });
   };
 
-  const activeCount = Object.values(search).filter(
-    (v) => v !== undefined && v !== '',
-  ).length;
+  const activeCount = Object.values(search).filter((v) => v !== undefined && v !== '').length;
 
   return { search, filters, setFilter, clearAll, activeCount };
 }

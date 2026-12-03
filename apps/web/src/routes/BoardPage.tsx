@@ -1,5 +1,17 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useParams } from '@tanstack/react-router';
+import { BoardColumn } from '@/components/board/BoardColumn';
+import { IssueCardOverlay } from '@/components/board/IssueCard';
+import { FilterBar } from '@/components/FilterBar';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { SkeletonBoard } from '@/components/ui/Skeleton';
+import { useUpdateIssue } from '@/hooks/useIssue';
+import { useIssueFilters } from '@/hooks/useIssueFilters';
+import { useListNavigation } from '@/hooks/useListNavigation';
+import { useStates, useIssues } from '@/hooks/useTeamData';
+import { useTeamByKey, useWorkspace } from '@/hooks/useWorkspace';
+import { qk } from '@/lib/queryKeys';
+import { useUiStore } from '@/stores/ui';
 import {
   DndContext,
   DragOverlay,
@@ -21,27 +33,12 @@ import {
   type UniqueIdentifier,
 } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
+import { sortOrderBetween, type IssueWithRelations } from '@simplekanban/shared';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-  sortOrderBetween,
-  type IssueWithRelations,
-} from '@simplekanban/shared';
-import { LayoutGrid, List as ListIcon, Plus } from 'lucide-react';
+import { useParams } from '@tanstack/react-router';
 import { Link } from '@tanstack/react-router';
-import { useTeamByKey, useWorkspace } from '@/hooks/useWorkspace';
-import { useStates, useIssues } from '@/hooks/useTeamData';
-import { useUpdateIssue } from '@/hooks/useIssue';
-import { useIssueFilters } from '@/hooks/useIssueFilters';
-import { useUiStore } from '@/stores/ui';
-import { qk } from '@/lib/queryKeys';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { FilterBar } from '@/components/FilterBar';
-import { BoardColumn } from '@/components/board/BoardColumn';
-import { IssueCardOverlay } from '@/components/board/IssueCard';
-import { SkeletonBoard } from '@/components/ui/Skeleton';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { Button } from '@/components/ui/Button';
-import { useListNavigation } from '@/hooks/useListNavigation';
+import { LayoutGrid, List as ListIcon, Plus } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 const COLUMN_PREFIX = 'column:';
 
@@ -75,9 +72,7 @@ export function BoardPage() {
   const lastOverId = useRef<UniqueIdentifier | null>(null);
   const recentlyMovedToNewContainer = useRef(false);
 
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
-  );
+  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
 
   // Group issues by state, ordered by sortOrder.
   const grouped = useMemo(() => {
@@ -99,9 +94,7 @@ export function BoardPage() {
     override.forEach((ids, stateId) => {
       map.set(
         stateId,
-        ids
-          .map((id) => lookup.get(id))
-          .filter((i): i is IssueWithRelations => i !== undefined),
+        ids.map((id) => lookup.get(id)).filter((i): i is IssueWithRelations => i !== undefined),
       );
     });
     return map;
@@ -149,24 +142,19 @@ export function BoardPage() {
       if (!activeId) return closestCorners(args);
 
       const pointerCollisions = pointerWithin(args);
-      const collisions =
-        pointerCollisions.length > 0 ? pointerCollisions : rectIntersection(args);
+      const collisions = pointerCollisions.length > 0 ? pointerCollisions : rectIntersection(args);
       let overId = getFirstCollision(collisions, 'id');
 
       if (overId != null) {
         const overIdStr = String(overId);
         if (overIdStr.startsWith(COLUMN_PREFIX)) {
           const stateId = overIdStr.slice(COLUMN_PREFIX.length);
-          const items = (displayed.get(stateId) ?? []).filter(
-            (i) => i.id !== activeId,
-          );
+          const items = (displayed.get(stateId) ?? []).filter((i) => i.id !== activeId);
           if (items.length > 0) {
             const closest = closestCenter({
               ...args,
               droppableContainers: args.droppableContainers.filter(
-                (c) =>
-                  String(c.id) !== overIdStr &&
-                  items.some((i) => i.id === String(c.id)),
+                (c) => String(c.id) !== overIdStr && items.some((i) => i.id === String(c.id)),
               ),
             });
             overId = closest[0]?.id ?? overId;
@@ -192,9 +180,7 @@ export function BoardPage() {
 
   const onDragStart = (e: DragStartEvent) => {
     setActiveId(String(e.active.id));
-    setOverride(
-      new Map([...grouped].map(([stateId, list]) => [stateId, list.map((i) => i.id)])),
-    );
+    setOverride(new Map([...grouped].map(([stateId, list]) => [stateId, list.map((i) => i.id)])));
   };
 
   // Live preview: move the dragged card between columns while hovering.
@@ -220,8 +206,7 @@ export function BoardPage() {
       const isBelowOverItem =
         active.rect.current.translated &&
         active.rect.current.translated.top > over.rect.top + over.rect.height;
-      const newIndex =
-        overIndex >= 0 ? overIndex + (isBelowOverItem ? 1 : 0) : toIds.length;
+      const newIndex = overIndex >= 0 ? overIndex + (isBelowOverItem ? 1 : 0) : toIds.length;
 
       fromIds.splice(fromIds.indexOf(activeIdStr), 1);
       toIds.splice(newIndex, 0, activeIdStr);
@@ -250,9 +235,7 @@ export function BoardPage() {
     // Final in-column position (same-container sorts resolve here).
     const ids = override.get(container) ?? [];
     const activeIndex = ids.indexOf(activeIdStr);
-    const overIndex = overIdStr.startsWith(COLUMN_PREFIX)
-      ? ids.length - 1
-      : ids.indexOf(overIdStr);
+    const overIndex = overIdStr.startsWith(COLUMN_PREFIX) ? ids.length - 1 : ids.indexOf(overIdStr);
     const finalIds =
       activeIndex >= 0 && overIndex >= 0 && activeIndex !== overIndex
         ? arrayMove(ids, activeIndex, overIndex)
@@ -268,8 +251,7 @@ export function BoardPage() {
     const lookup = new Map((issues ?? []).map((i) => [i.id, i]));
     const pos = finalIds.indexOf(activeIdStr);
     const before = pos > 0 ? lookup.get(finalIds[pos - 1]!) : undefined;
-    const after =
-      pos < finalIds.length - 1 ? lookup.get(finalIds[pos + 1]!) : undefined;
+    const after = pos < finalIds.length - 1 ? lookup.get(finalIds[pos + 1]!) : undefined;
     const newSortOrder = sortOrderBetween(before?.sortOrder, after?.sortOrder);
 
     // Optimistic cache update across all matching issue-list caches, applied
@@ -282,9 +264,7 @@ export function BoardPage() {
       qc.setQueryData<IssueWithRelations[]>(
         key,
         list.map((i) =>
-          i.id === activeIdStr
-            ? { ...i, stateId: container, sortOrder: newSortOrder }
-            : i,
+          i.id === activeIdStr ? { ...i, stateId: container, sortOrder: newSortOrder } : i,
         ),
       );
     });
@@ -330,11 +310,7 @@ export function BoardPage() {
           </>
         }
         actions={
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => openNewIssue({ teamId: team.id })}
-          >
+          <Button variant="primary" size="sm" onClick={() => openNewIssue({ teamId: team.id })}>
             <Plus size={14} /> New issue
           </Button>
         }
@@ -366,18 +342,14 @@ export function BoardPage() {
                 issues={displayed.get(state.id) ?? []}
                 teamKey={team.key}
                 onOpenIssue={openPeek}
-                onAddIssue={(stateId) =>
-                  openNewIssue({ teamId: team.id, stateId })
-                }
+                onAddIssue={(stateId) => openNewIssue({ teamId: team.id, stateId })}
                 focusedIssueId={focusedId}
                 isDraggingAny={activeId !== null}
               />
             ))}
           </div>
           <DragOverlay dropAnimation={dropAnimation}>
-            {activeIssue ? (
-              <IssueCardOverlay issue={activeIssue} teamKey={team.key} />
-            ) : null}
+            {activeIssue ? <IssueCardOverlay issue={activeIssue} teamKey={team.key} /> : null}
           </DragOverlay>
         </DndContext>
       )}

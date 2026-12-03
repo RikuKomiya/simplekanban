@@ -14,11 +14,23 @@
     "dev": "turbo run dev",
     "install:kan": "bash scripts/install-kan-shim.sh",
     "kan": "bash scripts/kan.sh",
-    "lint": "turbo run lint",
+    "check": "oxfmt --check && bun scripts/lint-ratchet.ts",
+    "lint": "bun scripts/lint-ratchet.ts",
+    "format": "oxfmt",
     "typecheck": "turbo run typecheck",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "test:tooling": "bun test scripts && node --test lint/*.test.mjs",
+    "test:e2e": "e2e run",
+    "prepare": "git rev-parse --git-dir > /dev/null 2>&1 && lefthook install || true"
   },
   "devDependencies": {
+    "@e2e-dev/web": "0.17.2",
+    "e2e": "0.26.1",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "lefthook": "2.2.4",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "turbo": "^2.5.0",
     "typescript": "^5.8.3"
   }

@@ -1,11 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type {
-  CreateProjectInput,
-  UpdateProjectInput,
-} from '@simplekanban/shared';
-import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { qk } from '@/lib/queryKeys';
+import type { CreateProjectInput, UpdateProjectInput } from '@simplekanban/shared';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
 export function useProjects(ws: string | undefined) {
   return useQuery({
@@ -26,8 +23,7 @@ export function useProject(id: string | undefined) {
 export function useCreateProject(ws: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: CreateProjectInput) =>
-      api.workspaces.createProject(ws, input),
+    mutationFn: (input: CreateProjectInput) => api.workspaces.createProject(ws, input),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.projects(ws) });
       toast.success('Project created');

@@ -1,12 +1,12 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { api } from '@/lib/api';
+import { qk } from '@/lib/queryKeys';
 import type {
   CreateTeamInput,
   CreateWorkspaceInput,
   InviteMemberInput,
 } from '@simplekanban/shared';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { api } from '@/lib/api';
-import { qk } from '@/lib/queryKeys';
 
 export function useCreateWorkspace() {
   const qc = useQueryClient();
@@ -31,8 +31,7 @@ export function useCreateTeam(ws: string) {
 export function useInviteMember(ws: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: InviteMemberInput) =>
-      api.workspaces.inviteMember(ws, input),
+    mutationFn: (input: InviteMemberInput) => api.workspaces.inviteMember(ws, input),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.workspace(ws) });
       toast.success('Member invited');

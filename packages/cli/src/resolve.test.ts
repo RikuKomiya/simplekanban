@@ -1,10 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type {
-  Label,
-  Team,
-  UserSummary,
-  WorkflowState,
-} from '@simplekanban/shared';
+import type { Label, Team, UserSummary, WorkflowState } from '@simplekanban/shared';
 import {
   ResolveError,
   priorityLabel,
@@ -53,15 +48,11 @@ describe('resolveByName', () => {
   const items = [state('Todo'), state('In Progress'), state('In Review')];
 
   test('exact case-insensitive match wins', () => {
-    expect(resolveByName(items, 'todo', (s) => s.name, 'state').name).toBe(
-      'Todo',
-    );
+    expect(resolveByName(items, 'todo', (s) => s.name, 'state').name).toBe('Todo');
   });
 
   test('unique prefix match', () => {
-    expect(resolveByName(items, 'tod', (s) => s.name, 'state').name).toBe(
-      'Todo',
-    );
+    expect(resolveByName(items, 'tod', (s) => s.name, 'state').name).toBe('Todo');
   });
 
   test('ambiguous prefix throws with candidates', () => {
@@ -70,30 +61,21 @@ describe('resolveByName', () => {
       throw new Error('expected throw');
     } catch (e) {
       expect(e).toBeInstanceOf(ResolveError);
-      expect((e as ResolveError).candidates).toEqual([
-        'In Progress',
-        'In Review',
-      ]);
+      expect((e as ResolveError).candidates).toEqual(['In Progress', 'In Review']);
     }
   });
 
   test('exact match beats ambiguous prefix', () => {
     const withExact = [state('In'), state('In Progress')];
-    expect(resolveByName(withExact, 'in', (s) => s.name, 'state').name).toBe(
-      'In',
-    );
+    expect(resolveByName(withExact, 'in', (s) => s.name, 'state').name).toBe('In');
   });
 
   test('no match throws with all candidates', () => {
-    expect(() => resolveByName(items, 'xyz', (s) => s.name, 'state')).toThrow(
-      ResolveError,
-    );
+    expect(() => resolveByName(items, 'xyz', (s) => s.name, 'state')).toThrow(ResolveError);
   });
 
   test('empty needle throws', () => {
-    expect(() => resolveByName(items, '  ', (s) => s.name, 'state')).toThrow(
-      ResolveError,
-    );
+    expect(() => resolveByName(items, '  ', (s) => s.name, 'state')).toThrow(ResolveError);
   });
 });
 

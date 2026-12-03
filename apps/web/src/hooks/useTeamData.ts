@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import type { IssueListFilters } from '@simplekanban/shared';
 import { api } from '@/lib/api';
 import { qk } from '@/lib/queryKeys';
+import type { IssueListFilters } from '@simplekanban/shared';
+import { useQuery } from '@tanstack/react-query';
 
 /** GET /teams/:teamId/states — ordered by position. */
 export function useStates(teamId: string | undefined) {
@@ -26,10 +26,7 @@ export function useCycles(teamId: string | undefined) {
 }
 
 /** GET /teams/:teamId/issues?filters. */
-export function useIssues(
-  teamId: string | undefined,
-  filters?: IssueListFilters,
-) {
+export function useIssues(teamId: string | undefined, filters?: IssueListFilters) {
   return useQuery({
     queryKey: qk.issues(teamId ?? '', filters),
     queryFn: ({ signal }) => api.issues.list(teamId!, filters, signal),

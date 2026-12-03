@@ -1,11 +1,11 @@
-import type { MiddlewareHandler } from 'hono';
-import { eq } from 'drizzle-orm';
 import { apiKey, user as userTable } from '@simplekanban/db';
 import { API_KEY_PREFIX } from '@simplekanban/shared';
 import type { ApiKeyScope } from '@simplekanban/shared';
+import { eq } from 'drizzle-orm';
+import type { MiddlewareHandler } from 'hono';
 import { sha256Hex } from './crypto.ts';
-import { parseApiKeyScopes } from './serialize.ts';
 import { unauthorized } from './errors.ts';
+import { parseApiKeyScopes } from './serialize.ts';
 import type { AppEnv, AppServices } from './types.ts';
 
 export interface ResolvedAuth {
@@ -35,11 +35,7 @@ export async function resolveAuth(
     const token = authz.slice('Bearer '.length).trim();
     if (token.startsWith(API_KEY_PREFIX)) {
       const hashedKey = await sha256Hex(token);
-      const rows = await db
-        .select()
-        .from(apiKey)
-        .where(eq(apiKey.hashedKey, hashedKey))
-        .limit(1);
+      const rows = await db.select().from(apiKey).where(eq(apiKey.hashedKey, hashedKey)).limit(1);
       const key = rows[0];
       if (!key) {
         throw unauthorized('Invalid API key');
@@ -54,10 +50,7 @@ export async function resolveAuth(
         throw unauthorized('Invalid API key');
       }
       // Best-effort last-used bump; failure must not block the request.
-      await db
-        .update(apiKey)
-        .set({ lastUsedAt: new Date() })
-        .where(eq(apiKey.id, key.id));
+      await db.update(apiKey).set({ lastUsedAt: new Date() }).where(eq(apiKey.id, key.id));
 
       return {
         user: u,

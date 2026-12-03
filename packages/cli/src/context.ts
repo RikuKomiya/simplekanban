@@ -88,17 +88,11 @@ export function configContext(global: GlobalOptions): ResolvedConfig {
  * config default, else the sole workspace from `me()` if there is exactly one.
  * Accepts a workspace id, slug, or name.
  */
-export async function resolveWorkspace(
-  ctx: Context,
-  me?: Me,
-): Promise<Workspace> {
+export async function resolveWorkspace(ctx: Context, me?: Me): Promise<Workspace> {
   const account = me ?? (await ctx.client.me());
   const workspaces = account.workspaces;
   if (workspaces.length === 0) {
-    throw new CliError(
-      'no_workspace',
-      'Your account has no workspaces.',
-    );
+    throw new CliError('no_workspace', 'Your account has no workspaces.');
   }
 
   const wanted = ctx.config.defaultWorkspace;
@@ -127,10 +121,7 @@ export async function resolveWorkspace(
 }
 
 /** Load the full workspace detail (teams, members, labels) for the active ws. */
-export async function loadWorkspaceDetail(
-  ctx: Context,
-  me?: Me,
-): Promise<WorkspaceDetail> {
+export async function loadWorkspaceDetail(ctx: Context, me?: Me): Promise<WorkspaceDetail> {
   const ws = await resolveWorkspace(ctx, me);
   return ctx.client.workspaces.get(ws.id);
 }
@@ -139,10 +130,7 @@ export async function loadWorkspaceDetail(
  * Resolve the active team. Order: explicit `--team` / config default resolved
  * against the workspace's teams, else the sole team if there is exactly one.
  */
-export function resolveActiveTeam(
-  ctx: Context,
-  teams: readonly Team[],
-): Team {
+export function resolveActiveTeam(ctx: Context, teams: readonly Team[]): Team {
   const wanted = ctx.config.defaultTeam;
   if (!wanted) {
     if (teams.length === 1) return teams[0]!;
@@ -175,9 +163,7 @@ export async function readStdin(): Promise<string> {
  * If `value` is exactly `-`, read the replacement from stdin; otherwise return
  * `value` unchanged. `undefined` passes through.
  */
-export async function maybeStdin(
-  value: string | undefined,
-): Promise<string | undefined> {
+export async function maybeStdin(value: string | undefined): Promise<string | undefined> {
   if (value === undefined) return undefined;
   if (value === '-') return readStdin();
   return value;
@@ -208,11 +194,7 @@ export function toErrorParts(e: unknown): {
         message: `Connection refused (${cause.message ?? e.message}).`,
       };
     }
-    if (
-      e.name === 'TypeError' &&
-      e.message === 'fetch failed' &&
-      cause?.message
-    ) {
+    if (e.name === 'TypeError' && e.message === 'fetch failed' && cause?.message) {
       return {
         code: 'network_error',
         message: `Network error: ${cause.message}`,

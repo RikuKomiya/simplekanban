@@ -1,22 +1,22 @@
-import { useMemo } from 'react';
-import { useParams } from '@tanstack/react-router';
-import { useQueries } from '@tanstack/react-query';
-import type { IssueWithRelations, ProjectStatus } from '@simplekanban/shared';
-import { PROJECT_STATUSES } from '@simplekanban/shared';
-import { Star } from 'lucide-react';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { IssueRow } from '@/components/list/IssueRow';
+import { ColorDot } from '@/components/ui/Chip';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { SelectMenu } from '@/components/ui/SelectMenu';
+import { Spinner } from '@/components/ui/Spinner';
 import { useProject, useUpdateProject } from '@/hooks/useProjects';
 import { useWorkspace } from '@/hooks/useWorkspace';
 import { api } from '@/lib/api';
-import { useUiStore } from '@/stores/ui';
-import { useFavoritesStore } from '@/stores/favorites';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { IssueRow } from '@/components/list/IssueRow';
-import { ProgressBar } from '@/components/ui/ProgressBar';
-import { ColorDot } from '@/components/ui/Chip';
-import { SelectMenu } from '@/components/ui/SelectMenu';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { Spinner } from '@/components/ui/Spinner';
 import { cn } from '@/lib/cn';
+import { useFavoritesStore } from '@/stores/favorites';
+import { useUiStore } from '@/stores/ui';
+import type { IssueWithRelations, ProjectStatus } from '@simplekanban/shared';
+import { PROJECT_STATUSES } from '@simplekanban/shared';
+import { useQueries } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
+import { Star } from 'lucide-react';
+import { useMemo } from 'react';
 
 export function ProjectDetailPage() {
   const { ws, projectId } = useParams({ strict: false }) as {
@@ -135,12 +135,7 @@ export function ProjectDetailPage() {
       ) : (
         <div className="flex-1 overflow-y-auto divide-y divide-[var(--border)]/60">
           {rows.map(({ issue, teamKey }) => (
-            <IssueRow
-              key={issue.id}
-              issue={issue}
-              teamKey={teamKey}
-              onOpen={openPeek}
-            />
+            <IssueRow key={issue.id} issue={issue} teamKey={teamKey} onOpen={openPeek} />
           ))}
         </div>
       )}

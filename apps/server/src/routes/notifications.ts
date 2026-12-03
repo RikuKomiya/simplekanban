@@ -1,8 +1,8 @@
-import { Hono } from 'hono';
-import { and, desc, eq, isNull } from 'drizzle-orm';
 import { notification } from '@simplekanban/db';
-import { serializeNotification } from '../serialize.ts';
+import { and, desc, eq, isNull } from 'drizzle-orm';
+import { Hono } from 'hono';
 import { notFound } from '../errors.ts';
+import { serializeNotification } from '../serialize.ts';
 import type { AppEnv } from '../types.ts';
 
 export const notificationsRouter = new Hono<AppEnv>();
@@ -29,20 +29,13 @@ notificationsRouter.get('/notifications', async (c) => {
 notificationsRouter.post('/notifications/:id/read', async (c) => {
   const { db } = c.var.services;
   const id = c.req.param('id');
-  const rows = await db
-    .select()
-    .from(notification)
-    .where(eq(notification.id, id))
-    .limit(1);
+  const rows = await db.select().from(notification).where(eq(notification.id, id)).limit(1);
   const existing = rows[0];
   if (!existing || existing.userId !== c.var.user.id) {
     throw notFound('Notification not found');
   }
   if (existing.readAt === null) {
-    await db
-      .update(notification)
-      .set({ readAt: new Date() })
-      .where(eq(notification.id, id));
+    await db.update(notification).set({ readAt: new Date() }).where(eq(notification.id, id));
   }
   return c.body(null, 204);
 });
@@ -53,11 +46,6 @@ notificationsRouter.post('/notifications/read-all', async (c) => {
   await db
     .update(notification)
     .set({ readAt: new Date() })
-    .where(
-      and(
-        eq(notification.userId, c.var.user.id),
-        isNull(notification.readAt),
-      ),
-    );
+    .where(and(eq(notification.userId, c.var.user.id), isNull(notification.readAt)));
   return c.body(null, 204);
 });

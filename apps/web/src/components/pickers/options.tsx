@@ -1,15 +1,10 @@
-import type {
-  Label,
-  PriorityValue,
-  UserSummary,
-  WorkflowState,
-} from '@simplekanban/shared';
-import { PRIORITY_LABELS, PRIORITY_ORDER } from '@simplekanban/shared';
-import type { SelectOption } from '@/components/ui/SelectMenu';
-import { StateIcon } from '@/components/icons/StateIcon';
 import { PriorityIcon } from '@/components/icons/PriorityIcon';
+import { StateIcon } from '@/components/icons/StateIcon';
 import { Avatar } from '@/components/ui/Avatar';
 import { ColorDot } from '@/components/ui/Chip';
+import type { SelectOption } from '@/components/ui/SelectMenu';
+import type { Label, PriorityValue, UserSummary, WorkflowState } from '@simplekanban/shared';
+import { PRIORITY_LABELS, PRIORITY_ORDER } from '@simplekanban/shared';
 
 export function stateOptions(states: WorkflowState[]): SelectOption[] {
   return states.map((s) => ({
@@ -28,23 +23,20 @@ export function priorityOptions(): SelectOption[] {
   }));
 }
 
-export function assigneeOptions(
-  users: UserSummary[],
-  includeUnassigned = true,
-): SelectOption[] {
+export function assigneeOptions(users: UserSummary[], includeUnassigned = true): SelectOption[] {
   const opts: SelectOption[] = users.map((u) => ({
     value: u.id,
     label: u.name || u.email,
     keywords: u.email,
-    icon: (
-      <Avatar id={u.id} name={u.name || u.email} email={u.email} image={u.image} size={16} />
-    ),
+    icon: <Avatar id={u.id} name={u.name || u.email} email={u.email} image={u.image} size={16} />,
   }));
   if (includeUnassigned) {
     opts.unshift({
       value: '__none__',
       label: 'No assignee',
-      icon: <span className="block h-3.5 w-3.5 rounded-full border border-dashed border-[var(--text-tertiary)]" />,
+      icon: (
+        <span className="block h-3.5 w-3.5 rounded-full border border-dashed border-[var(--text-tertiary)]" />
+      ),
     });
   }
   return opts;
