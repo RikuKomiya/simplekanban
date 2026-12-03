@@ -12,7 +12,7 @@ const PORT = Number(process.env.PORT ?? 8787);
 
 // Resolve repo-root paths. dev.ts lives at apps/server/src/dev.ts → up 3 levels.
 const repoRoot = resolve(import.meta.dir, '../../..');
-const dbPath = resolve(repoRoot, 'local.db');
+const dbPath = resolve(repoRoot, process.env.LOCAL_DB_PATH ?? 'local.db');
 const dbUrl = `file:${dbPath}`;
 const migrationsDir = resolve(repoRoot, 'packages/db/migrations');
 
@@ -25,7 +25,8 @@ const AUTH_ALLOWED_EMAIL_DOMAINS =
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
 const GOOGLE_HOSTED_DOMAIN = process.env.GOOGLE_HOSTED_DOMAIN;
-const trustedOrigins = ['http://localhost:5173', 'http://localhost:8787', BETTER_AUTH_URL];
+const WEB_ORIGIN = process.env.WEB_ORIGIN ?? 'http://localhost:5173';
+const trustedOrigins = [WEB_ORIGIN, 'http://localhost:8787', BETTER_AUTH_URL];
 const allowedEmailDomains = AUTH_ALLOWED_EMAIL_DOMAINS.split(',')
   .map((domain) => domain.trim().toLowerCase())
   .filter(Boolean);
@@ -78,7 +79,7 @@ interface SocketData {
 
 const app = createApp({
   services: () => services,
-  corsOrigins: ['http://localhost:5173', 'http://localhost:8787'],
+  corsOrigins: [WEB_ORIGIN, 'http://localhost:8787'],
   // The actual upgrade is performed by Bun.serve (see fetch below); this hook
   // is only reached if a /ws request slips through without an Upgrade header.
   onWsUpgrade: (c) =>

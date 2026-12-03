@@ -1,401 +1,398 @@
 {
-  "apps/server/src/access.ts": {
-    "simplekanban(no-comments)": 12
-  },
-  "apps/server/src/app.ts": {
-    "simplekanban(no-comments)": 12
-  },
-  "apps/server/src/auth.ts": {
-    "simplekanban(no-comments)": 10
-  },
-  "apps/server/src/crypto.ts": {
-    "simplekanban(no-comments)": 5
-  },
-  "apps/server/src/dev.ts": {
-    "simplekanban(no-comments)": 14
-  },
-  "apps/server/src/errors.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/server/src/index.ts": {
-    "simplekanban(no-comments)": 13
-  },
-  "apps/server/src/loaders.ts": {
-    "simplekanban(no-comments)": 11
-  },
-  "apps/server/src/middleware.ts": {
-    "simplekanban(no-comments)": 6
-  },
-  "apps/server/src/migrate.ts": {
-    "simplekanban(no-comments)": 2
-  },
-  "apps/server/src/openapi.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/server/src/realtime.ts": {
-    "simplekanban(no-comments)": 6
-  },
-  "apps/server/src/routes/apikeys.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/server/src/routes/comments.ts": {
-    "simplekanban(no-comments)": 2
-  },
-  "apps/server/src/routes/cycles.ts": {
-    "simplekanban(no-comments)": 5
-  },
-  "apps/server/src/routes/issues.ts": {
-    "simplekanban(no-comments)": 62
-  },
-  "apps/server/src/routes/labels.ts": {
-    "eslint(no-unused-vars)": 1,
-    "simplekanban(no-comments)": 4
-  },
-  "apps/server/src/routes/notifications.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/server/src/routes/projects.ts": {
-    "simplekanban(no-comments)": 6
-  },
-  "apps/server/src/routes/teams.ts": {
-    "simplekanban(no-comments)": 10
-  },
-  "apps/server/src/routes/workspaces.ts": {
-    "simplekanban(no-comments)": 5
-  },
-  "apps/server/src/serialize.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/server/src/sideeffects.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/server/src/types.ts": {
-    "simplekanban(no-comments)": 6
-  },
-  "apps/server/src/validate.ts": {
-    "simplekanban(no-comments)": 2
-  },
-  "apps/web/src/components/FilterBar.tsx": {
-    "simplekanban(no-comments)": 2
-  },
-  "apps/web/src/components/NewIssueModal.tsx": {
-    "react(set-state-in-effect)": 1,
-    "react-hooks(exhaustive-deps)": 1,
-    "simplekanban(no-comments)": 7,
-    "simplekanban(no-lint-disable)": 1,
-    "simplekanban(no-use-effect)": 1,
-    "typescript(no-floating-promises)": 1,
-    "typescript(no-misused-promises)": 2
-  },
-  "apps/web/src/components/auth/GoogleSignInButton.tsx": {
-    "typescript(no-misused-promises)": 1
-  },
-  "apps/web/src/components/board/BoardColumn.tsx": {
-    "simplekanban(no-comments)": 2
-  },
-  "apps/web/src/components/board/IssueCard.tsx": {
-    "simplekanban(no-comments)": 5
-  },
-  "apps/web/src/components/command/CommandPalette.tsx": {
-    "react(set-state-in-effect)": 1,
-    "simplekanban(no-comments)": 3,
-    "simplekanban(no-use-effect)": 1,
-    "typescript(no-floating-promises)": 1,
-    "typescript(no-misused-promises)": 5
-  },
-  "apps/web/src/components/icons/PriorityIcon.tsx": {
-    "simplekanban(no-comments)": 5
-  },
-  "apps/web/src/components/icons/StateIcon.tsx": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/web/src/components/issue/IssueComments.tsx": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/components/issue/IssueDetailView.tsx": {
-    "react(set-state-in-effect)": 2,
-    "simplekanban(no-comments)": 5,
-    "simplekanban(no-use-effect)": 2,
-    "typescript(no-floating-promises)": 2
-  },
-  "apps/web/src/components/issue/IssuePeekPanel.tsx": {
-    "simplekanban(no-comments)": 1,
-    "typescript(no-floating-promises)": 1
-  },
-  "apps/web/src/components/issue/IssueProperties.tsx": {
-    "simplekanban(no-comments)": 8
-  },
-  "apps/web/src/components/issue/Markdown.tsx": {
-    "simplekanban(no-comments)": 10
-  },
-  "apps/web/src/components/issue/SubIssues.tsx": {
-    "typescript(no-floating-promises)": 2,
-    "typescript(no-misused-promises)": 1
-  },
-  "apps/web/src/components/layout/AppShell.tsx": {
-    "simplekanban(no-comments)": 4,
-    "simplekanban(no-use-effect)": 1,
-    "typescript(no-misused-promises)": 5
-  },
-  "apps/web/src/components/layout/AuthGate.tsx": {
-    "simplekanban(no-comments)": 1,
-    "simplekanban(no-use-effect)": 1,
-    "typescript(no-floating-promises)": 1
-  },
-  "apps/web/src/components/layout/Sidebar.tsx": {
-    "simplekanban(no-comments)": 2,
-    "typescript(no-floating-promises)": 2,
-    "typescript(no-misused-promises)": 4
-  },
-  "apps/web/src/components/ui/Chip.tsx": {
-    "simplekanban(no-comments)": 2
-  },
-  "apps/web/src/components/ui/ProgressBar.tsx": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/components/ui/SelectMenu.tsx": {
-    "simplekanban(no-comments)": 4
-  },
-  "apps/web/src/components/ui/Skeleton.tsx": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/hooks/useApiKeys.ts": {
-    "typescript(no-floating-promises)": 2
-  },
-  "apps/web/src/hooks/useComments.ts": {
-    "typescript(no-floating-promises)": 3
-  },
-  "apps/web/src/hooks/useCreateIssue.ts": {
-    "simplekanban(no-comments)": 2,
-    "typescript(no-floating-promises)": 1
-  },
-  "apps/web/src/hooks/useCyclesMutations.ts": {
-    "typescript(no-floating-promises)": 1
-  },
-  "apps/web/src/hooks/useDebounced.ts": {
-    "simplekanban(no-comments)": 1,
-    "simplekanban(no-use-effect)": 1
-  },
-  "apps/web/src/hooks/useIssue.ts": {
-    "simplekanban(no-comments)": 6,
-    "typescript(no-floating-promises)": 3
-  },
-  "apps/web/src/hooks/useIssueFilters.ts": {
-    "simplekanban(no-comments)": 2,
-    "typescript(no-floating-promises)": 2
-  },
-  "apps/web/src/hooks/useIssueLabels.ts": {
-    "simplekanban(no-comments)": 1,
-    "typescript(no-floating-promises)": 2
-  },
-  "apps/web/src/hooks/useKeyboard.ts": {
-    "react(refs)": 2,
-    "simplekanban(no-comments)": 9
-  },
-  "apps/web/src/hooks/useLabels.ts": {
-    "typescript(no-floating-promises)": 3
-  },
-  "apps/web/src/hooks/useListNavigation.ts": {
-    "react(refs)": 1,
-    "react(set-state-in-effect)": 1,
-    "simplekanban(no-comments)": 2,
-    "simplekanban(no-use-effect)": 2
-  },
-  "apps/web/src/hooks/useProjects.ts": {
-    "typescript(no-floating-promises)": 3
-  },
-  "apps/web/src/hooks/useRealtime.ts": {
-    "simplekanban(no-comments)": 4,
-    "typescript(no-floating-promises)": 11
-  },
-  "apps/web/src/hooks/useTeamData.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/web/src/hooks/useWorkflowStates.ts": {
-    "typescript(no-floating-promises)": 5
-  },
-  "apps/web/src/hooks/useWorkspace.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/web/src/hooks/useWorkspaceMutations.ts": {
-    "typescript(no-floating-promises)": 3
-  },
-  "apps/web/src/lib/api.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/lib/auth.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/lib/avatar.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/lib/clientId.ts": {
-    "simplekanban(no-comments)": 2
-  },
-  "apps/web/src/lib/cn.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/lib/format.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/lib/navContext.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/lib/queryClient.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/lib/queryKeys.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "apps/web/src/router.tsx": {
-    "simplekanban(no-comments)": 15
-  },
-  "apps/web/src/routes/BoardPage.tsx": {
-    "simplekanban(no-comments)": 14,
-    "simplekanban(no-use-effect)": 1,
-    "typescript(no-floating-promises)": 1
-  },
-  "apps/web/src/routes/CyclesPage.tsx": {
-    "simplekanban(no-comments)": 1,
-    "typescript(no-misused-promises)": 1
-  },
-  "apps/web/src/routes/InboxPage.tsx": {
-    "simplekanban(no-comments)": 1,
-    "typescript(no-floating-promises)": 1
-  },
-  "apps/web/src/routes/LoginPage.tsx": {
-    "typescript(no-floating-promises)": 1,
-    "typescript(no-misused-promises)": 1
-  },
-  "apps/web/src/routes/MyIssuesPage.tsx": {
-    "react(use-memo)": 1,
-    "simplekanban(no-comments)": 2,
-    "simplekanban(no-lint-disable)": 1
-  },
-  "apps/web/src/routes/OnboardingPage.tsx": {
-    "simplekanban(no-comments)": 5,
-    "simplekanban(no-use-effect)": 1,
-    "typescript(no-floating-promises)": 2,
-    "typescript(no-misused-promises)": 1
-  },
-  "apps/web/src/routes/ProjectDetailPage.tsx": {
-    "react(use-memo)": 1,
-    "simplekanban(no-comments)": 3,
-    "simplekanban(no-lint-disable)": 1
-  },
-  "apps/web/src/routes/ProjectsPage.tsx": {
-    "typescript(no-floating-promises)": 1,
-    "typescript(no-misused-promises)": 3
-  },
-  "apps/web/src/routes/SignupPage.tsx": {
-    "typescript(no-floating-promises)": 1,
-    "typescript(no-misused-promises)": 1
-  },
-  "apps/web/src/routes/WorkspaceIndexRoute.tsx": {
-    "simplekanban(no-comments)": 1,
-    "simplekanban(no-use-effect)": 1,
-    "typescript(no-floating-promises)": 1,
-    "typescript(no-misused-promises)": 1
-  },
-  "apps/web/src/routes/settings/ApiKeysSettings.tsx": {
-    "typescript(no-floating-promises)": 1,
-    "typescript(no-misused-promises)": 2
-  },
-  "apps/web/src/routes/settings/LabelsSettings.tsx": {
-    "typescript(no-misused-promises)": 2
-  },
-  "apps/web/src/routes/settings/MembersSettings.tsx": {
-    "typescript(no-misused-promises)": 2
-  },
-  "apps/web/src/routes/settings/StatusesSettings.tsx": {
-    "react(set-state-in-effect)": 1,
-    "simplekanban(no-comments)": 2,
-    "simplekanban(no-use-effect)": 1,
-    "typescript(no-misused-promises)": 4
-  },
-  "apps/web/src/routes/settings/TeamsSettings.tsx": {
-    "typescript(no-misused-promises)": 3
-  },
-  "apps/web/src/stores/favorites.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/web/src/stores/theme.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "apps/web/src/stores/ui.ts": {
-    "simplekanban(no-comments)": 7
-  },
-  "lint/plugin.test.mjs": {
-    "simplekanban(no-lint-disable)": 1
-  },
-  "packages/cli/src/commands/api.ts": {
-    "simplekanban(no-comments)": 2
-  },
-  "packages/cli/src/commands/auth.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "packages/cli/src/commands/issue.ts": {
-    "simplekanban(no-comments)": 22
-  },
-  "packages/cli/src/config.test.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "packages/cli/src/config.ts": {
-    "simplekanban(no-comments)": 11
-  },
-  "packages/cli/src/context.ts": {
-    "simplekanban(no-comments)": 13
-  },
-  "packages/cli/src/index.ts": {
-    "simplekanban(no-comments)": 18
-  },
-  "packages/cli/src/output.ts": {
-    "simplekanban(no-comments)": 12,
-    "simplekanban(no-lint-disable)": 1
-  },
-  "packages/cli/src/resolve.test.ts": {
-    "simplekanban(no-comments)": 2
-  },
-  "packages/cli/src/resolve.ts": {
-    "simplekanban(no-comments)": 14
-  },
-  "packages/db/src/client.ts": {
-    "simplekanban(no-comments)": 4
-  },
-  "packages/db/src/relations.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "packages/db/src/schema.ts": {
-    "simplekanban(no-comments)": 17
-  },
-  "packages/db/src/seed.ts": {
-    "simplekanban(no-comments)": 2
-  },
-  "packages/shared/src/client.ts": {
-    "simplekanban(no-comments)": 66
-  },
-  "packages/shared/src/constants.ts": {
-    "simplekanban(no-comments)": 12
-  },
-  "packages/shared/src/identifier.ts": {
-    "simplekanban(no-comments)": 3
-  },
-  "packages/shared/src/inputs.ts": {
-    "simplekanban(no-comments)": 40
-  },
-  "packages/shared/src/ordering.test.ts": {
-    "simplekanban(no-comments)": 1
-  },
-  "packages/shared/src/ordering.ts": {
-    "simplekanban(no-comments)": 10
-  },
-  "packages/shared/src/realtime.ts": {
-    "simplekanban(no-comments)": 2
-  },
-  "packages/shared/src/schemas.ts": {
-    "simplekanban(no-comments)": 41
-  },
-  "scripts/lint-ratchet.test.ts": {
-    "simplekanban(no-lint-disable)": 4
-  }
+	"apps/server/src/access.ts": {
+		"simplekanban(no-comments)": 12
+	},
+	"apps/server/src/app.ts": {
+		"simplekanban(no-comments)": 12
+	},
+	"apps/server/src/auth.ts": {
+		"simplekanban(no-comments)": 10
+	},
+	"apps/server/src/crypto.ts": {
+		"simplekanban(no-comments)": 5
+	},
+	"apps/server/src/dev.ts": {
+		"simplekanban(no-comments)": 14
+	},
+	"apps/server/src/errors.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/server/src/index.ts": {
+		"simplekanban(no-comments)": 13
+	},
+	"apps/server/src/loaders.ts": {
+		"simplekanban(no-comments)": 11
+	},
+	"apps/server/src/middleware.ts": {
+		"simplekanban(no-comments)": 6
+	},
+	"apps/server/src/migrate.ts": {
+		"simplekanban(no-comments)": 2
+	},
+	"apps/server/src/openapi.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/server/src/realtime.ts": {
+		"simplekanban(no-comments)": 6
+	},
+	"apps/server/src/routes/apikeys.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/server/src/routes/comments.ts": {
+		"simplekanban(no-comments)": 2
+	},
+	"apps/server/src/routes/cycles.ts": {
+		"simplekanban(no-comments)": 5
+	},
+	"apps/server/src/routes/issues.ts": {
+		"simplekanban(no-comments)": 62
+	},
+	"apps/server/src/routes/labels.ts": {
+		"eslint(no-unused-vars)": 1,
+		"simplekanban(no-comments)": 4
+	},
+	"apps/server/src/routes/notifications.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/server/src/routes/projects.ts": {
+		"simplekanban(no-comments)": 6
+	},
+	"apps/server/src/routes/teams.ts": {
+		"simplekanban(no-comments)": 10
+	},
+	"apps/server/src/routes/workspaces.ts": {
+		"simplekanban(no-comments)": 5
+	},
+	"apps/server/src/serialize.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/server/src/sideeffects.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/server/src/types.ts": {
+		"simplekanban(no-comments)": 6
+	},
+	"apps/server/src/validate.ts": {
+		"simplekanban(no-comments)": 2
+	},
+	"apps/web/src/components/FilterBar.tsx": {
+		"simplekanban(no-comments)": 2
+	},
+	"apps/web/src/components/NewIssueModal.tsx": {
+		"react(set-state-in-effect)": 1,
+		"react-hooks(exhaustive-deps)": 1,
+		"simplekanban(no-comments)": 7,
+		"simplekanban(no-lint-disable)": 1,
+		"simplekanban(no-use-effect)": 1,
+		"typescript(no-floating-promises)": 1,
+		"typescript(no-misused-promises)": 2
+	},
+	"apps/web/src/components/auth/GoogleSignInButton.tsx": {
+		"typescript(no-misused-promises)": 1
+	},
+	"apps/web/src/components/board/BoardColumn.tsx": {
+		"simplekanban(no-comments)": 2
+	},
+	"apps/web/src/components/board/IssueCard.tsx": {
+		"simplekanban(no-comments)": 5
+	},
+	"apps/web/src/components/command/CommandPalette.tsx": {
+		"react(set-state-in-effect)": 1,
+		"simplekanban(no-comments)": 3,
+		"simplekanban(no-use-effect)": 1,
+		"typescript(no-floating-promises)": 1,
+		"typescript(no-misused-promises)": 5
+	},
+	"apps/web/src/components/icons/PriorityIcon.tsx": {
+		"simplekanban(no-comments)": 5
+	},
+	"apps/web/src/components/icons/StateIcon.tsx": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/web/src/components/issue/IssueComments.tsx": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/components/issue/IssueDetailView.tsx": {
+		"react(set-state-in-effect)": 2,
+		"simplekanban(no-comments)": 5,
+		"simplekanban(no-use-effect)": 2,
+		"typescript(no-floating-promises)": 2
+	},
+	"apps/web/src/components/issue/IssuePeekPanel.tsx": {
+		"simplekanban(no-comments)": 1,
+		"typescript(no-floating-promises)": 1
+	},
+	"apps/web/src/components/issue/IssueProperties.tsx": {
+		"simplekanban(no-comments)": 8
+	},
+	"apps/web/src/components/issue/Markdown.tsx": {
+		"simplekanban(no-comments)": 10
+	},
+	"apps/web/src/components/issue/SubIssues.tsx": {
+		"typescript(no-floating-promises)": 2,
+		"typescript(no-misused-promises)": 1
+	},
+	"apps/web/src/components/layout/AppShell.tsx": {
+		"simplekanban(no-comments)": 4,
+		"simplekanban(no-use-effect)": 1,
+		"typescript(no-misused-promises)": 5
+	},
+	"apps/web/src/components/layout/AuthGate.tsx": {
+		"simplekanban(no-comments)": 1,
+		"simplekanban(no-use-effect)": 1,
+		"typescript(no-floating-promises)": 1
+	},
+	"apps/web/src/components/layout/Sidebar.tsx": {
+		"simplekanban(no-comments)": 2,
+		"typescript(no-floating-promises)": 2,
+		"typescript(no-misused-promises)": 4
+	},
+	"apps/web/src/components/ui/Chip.tsx": {
+		"simplekanban(no-comments)": 2
+	},
+	"apps/web/src/components/ui/ProgressBar.tsx": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/components/ui/SelectMenu.tsx": {
+		"simplekanban(no-comments)": 4
+	},
+	"apps/web/src/components/ui/Skeleton.tsx": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/hooks/useApiKeys.ts": {
+		"typescript(no-floating-promises)": 2
+	},
+	"apps/web/src/hooks/useCreateIssue.ts": {
+		"simplekanban(no-comments)": 2,
+		"typescript(no-floating-promises)": 1
+	},
+	"apps/web/src/hooks/useCyclesMutations.ts": {
+		"typescript(no-floating-promises)": 1
+	},
+	"apps/web/src/hooks/useDebounced.ts": {
+		"simplekanban(no-comments)": 1,
+		"simplekanban(no-use-effect)": 1
+	},
+	"apps/web/src/hooks/useIssue.ts": {
+		"simplekanban(no-comments)": 6,
+		"typescript(no-floating-promises)": 3
+	},
+	"apps/web/src/hooks/useIssueFilters.ts": {
+		"simplekanban(no-comments)": 2,
+		"typescript(no-floating-promises)": 2
+	},
+	"apps/web/src/hooks/useIssueLabels.ts": {
+		"simplekanban(no-comments)": 1,
+		"typescript(no-floating-promises)": 2
+	},
+	"apps/web/src/hooks/useKeyboard.ts": {
+		"react(refs)": 2,
+		"simplekanban(no-comments)": 9
+	},
+	"apps/web/src/hooks/useLabels.ts": {
+		"typescript(no-floating-promises)": 3
+	},
+	"apps/web/src/hooks/useListNavigation.ts": {
+		"react(refs)": 1,
+		"react(set-state-in-effect)": 1,
+		"simplekanban(no-comments)": 2,
+		"simplekanban(no-use-effect)": 2
+	},
+	"apps/web/src/hooks/useProjects.ts": {
+		"typescript(no-floating-promises)": 3
+	},
+	"apps/web/src/hooks/useRealtime.ts": {
+		"simplekanban(no-comments)": 4,
+		"typescript(no-floating-promises)": 11
+	},
+	"apps/web/src/hooks/useTeamData.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/web/src/hooks/useWorkflowStates.ts": {
+		"typescript(no-floating-promises)": 5
+	},
+	"apps/web/src/hooks/useWorkspace.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/web/src/hooks/useWorkspaceMutations.ts": {
+		"typescript(no-floating-promises)": 3
+	},
+	"apps/web/src/lib/api.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/lib/auth.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/lib/avatar.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/lib/clientId.ts": {
+		"simplekanban(no-comments)": 2
+	},
+	"apps/web/src/lib/cn.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/lib/format.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/lib/navContext.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/lib/queryClient.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/lib/queryKeys.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"apps/web/src/router.tsx": {
+		"simplekanban(no-comments)": 15
+	},
+	"apps/web/src/routes/BoardPage.tsx": {
+		"simplekanban(no-comments)": 14,
+		"simplekanban(no-use-effect)": 1,
+		"typescript(no-floating-promises)": 1
+	},
+	"apps/web/src/routes/CyclesPage.tsx": {
+		"simplekanban(no-comments)": 1,
+		"typescript(no-misused-promises)": 1
+	},
+	"apps/web/src/routes/InboxPage.tsx": {
+		"simplekanban(no-comments)": 1,
+		"typescript(no-floating-promises)": 1
+	},
+	"apps/web/src/routes/LoginPage.tsx": {
+		"typescript(no-floating-promises)": 1,
+		"typescript(no-misused-promises)": 1
+	},
+	"apps/web/src/routes/MyIssuesPage.tsx": {
+		"react(use-memo)": 1,
+		"simplekanban(no-comments)": 2,
+		"simplekanban(no-lint-disable)": 1
+	},
+	"apps/web/src/routes/OnboardingPage.tsx": {
+		"simplekanban(no-comments)": 5,
+		"simplekanban(no-use-effect)": 1,
+		"typescript(no-floating-promises)": 2,
+		"typescript(no-misused-promises)": 1
+	},
+	"apps/web/src/routes/ProjectDetailPage.tsx": {
+		"react(use-memo)": 1,
+		"simplekanban(no-comments)": 3,
+		"simplekanban(no-lint-disable)": 1
+	},
+	"apps/web/src/routes/ProjectsPage.tsx": {
+		"typescript(no-floating-promises)": 1,
+		"typescript(no-misused-promises)": 3
+	},
+	"apps/web/src/routes/SignupPage.tsx": {
+		"typescript(no-floating-promises)": 1,
+		"typescript(no-misused-promises)": 1
+	},
+	"apps/web/src/routes/WorkspaceIndexRoute.tsx": {
+		"simplekanban(no-comments)": 1,
+		"simplekanban(no-use-effect)": 1,
+		"typescript(no-floating-promises)": 1,
+		"typescript(no-misused-promises)": 1
+	},
+	"apps/web/src/routes/settings/ApiKeysSettings.tsx": {
+		"typescript(no-floating-promises)": 1,
+		"typescript(no-misused-promises)": 2
+	},
+	"apps/web/src/routes/settings/LabelsSettings.tsx": {
+		"typescript(no-misused-promises)": 2
+	},
+	"apps/web/src/routes/settings/MembersSettings.tsx": {
+		"typescript(no-misused-promises)": 2
+	},
+	"apps/web/src/routes/settings/StatusesSettings.tsx": {
+		"react(set-state-in-effect)": 1,
+		"simplekanban(no-comments)": 2,
+		"simplekanban(no-use-effect)": 1,
+		"typescript(no-misused-promises)": 4
+	},
+	"apps/web/src/routes/settings/TeamsSettings.tsx": {
+		"typescript(no-misused-promises)": 3
+	},
+	"apps/web/src/stores/favorites.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/web/src/stores/theme.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"apps/web/src/stores/ui.ts": {
+		"simplekanban(no-comments)": 7
+	},
+	"lint/plugin.test.mjs": {
+		"simplekanban(no-lint-disable)": 1
+	},
+	"packages/cli/src/commands/api.ts": {
+		"simplekanban(no-comments)": 2
+	},
+	"packages/cli/src/commands/auth.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"packages/cli/src/commands/issue.ts": {
+		"simplekanban(no-comments)": 22
+	},
+	"packages/cli/src/config.test.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"packages/cli/src/config.ts": {
+		"simplekanban(no-comments)": 11
+	},
+	"packages/cli/src/context.ts": {
+		"simplekanban(no-comments)": 13
+	},
+	"packages/cli/src/index.ts": {
+		"simplekanban(no-comments)": 18
+	},
+	"packages/cli/src/output.ts": {
+		"simplekanban(no-comments)": 12,
+		"simplekanban(no-lint-disable)": 1
+	},
+	"packages/cli/src/resolve.test.ts": {
+		"simplekanban(no-comments)": 2
+	},
+	"packages/cli/src/resolve.ts": {
+		"simplekanban(no-comments)": 14
+	},
+	"packages/db/src/client.ts": {
+		"simplekanban(no-comments)": 4
+	},
+	"packages/db/src/relations.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"packages/db/src/schema.ts": {
+		"simplekanban(no-comments)": 17
+	},
+	"packages/db/src/seed.ts": {
+		"simplekanban(no-comments)": 2
+	},
+	"packages/shared/src/client.ts": {
+		"simplekanban(no-comments)": 66
+	},
+	"packages/shared/src/constants.ts": {
+		"simplekanban(no-comments)": 12
+	},
+	"packages/shared/src/identifier.ts": {
+		"simplekanban(no-comments)": 3
+	},
+	"packages/shared/src/inputs.ts": {
+		"simplekanban(no-comments)": 40
+	},
+	"packages/shared/src/ordering.test.ts": {
+		"simplekanban(no-comments)": 1
+	},
+	"packages/shared/src/ordering.ts": {
+		"simplekanban(no-comments)": 10
+	},
+	"packages/shared/src/realtime.ts": {
+		"simplekanban(no-comments)": 2
+	},
+	"packages/shared/src/schemas.ts": {
+		"simplekanban(no-comments)": 41
+	},
+	"scripts/lint-ratchet.test.ts": {
+		"simplekanban(no-lint-disable)": 4
+	}
 }

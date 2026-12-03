@@ -7,9 +7,11 @@ export function useAddComment(issueId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: string) => api.issues.addComment(issueId, { body }),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: qk.issue(issueId) });
-    },
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: qk.issue(issueId) }),
+        qc.invalidateQueries({ queryKey: qk.issueByKeyAll() }),
+      ]),
     onError: () => toast.error('Failed to post comment'),
   });
 }
@@ -18,9 +20,11 @@ export function useUpdateComment(issueId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ id, body }: { id: string; body: string }) => api.comments.update(id, { body }),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: qk.issue(issueId) });
-    },
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: qk.issue(issueId) }),
+        qc.invalidateQueries({ queryKey: qk.issueByKeyAll() }),
+      ]),
     onError: () => toast.error('Failed to update comment'),
   });
 }
@@ -29,9 +33,11 @@ export function useDeleteComment(issueId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => api.comments.delete(id),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: qk.issue(issueId) });
-    },
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: qk.issue(issueId) }),
+        qc.invalidateQueries({ queryKey: qk.issueByKeyAll() }),
+      ]),
     onError: () => toast.error('Failed to delete comment'),
   });
 }

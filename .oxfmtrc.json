@@ -20,6 +20,7 @@
     "**/.e2e/**",
     "apps/server/worker-configuration.d.ts",
     "packages/db/migrations/meta/**",
+    "lint/baseline.json",
     "bun.lock",
     "**/*.md",
     "**/*.yml",
