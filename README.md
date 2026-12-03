@@ -89,9 +89,30 @@ cd apps/web    && bun run dev   # :5173
 
 ```sh
 bun run build       # 全パッケージ(web の dist は server の assets になる)
-bun run typecheck
-bun run test
+bun run typecheck   # 全パッケージ + e2e
+bun run test        # unit test(shared, cli)
+bun run check       # oxfmt --check + oxlint(ラチェット)
+bun run format      # oxfmt で整形
+bun run test:e2e    # e2e(ブラウザ)。初回は `bunx @e2e-dev/web install chromium`
 ```
+
+### Lint / Format
+
+- フォーマッタは **oxfmt**、リンタは **oxlint**(型情報を使うルール込み)。設定は `.oxfmtrc.json` / `.oxlintrc.json`。
+- 独自ルール(`lint/plugin.cjs`):
+  - `simplekanban/no-comments` — コメント禁止(`@ts-expect-error` などツールが読むものは除く)
+  - `simplekanban/no-use-effect` — `apps/web` で `useEffect` / `useLayoutEffect` を禁止。外部の仕組みに繋ぐ専用フック(`useRealtime` / `useKeyboard`)だけ許可し、そこでも任意の関数を実行するだけの汎用フックは `no-generic-effect-hook` で禁止
+  - lint を無効化するコメント(`eslint-disable` / `oxlint-disable`)も禁止
+- 既存の違反は `lint/baseline.json` に記録されている(ラチェット)。**新しい違反は失敗**、直すと baseline が自動で下がるのでそのままコミットする。baseline を増やすことはできない。
+- `bun install` で lefthook の pre-commit(lint / format / typecheck / baseline guard)が入る。
+
+### E2E
+
+`e2e/*.e2e.ts` は [e2e](https://www.npmjs.com/package/e2e) + `@e2e-dev/web`(Playwright)で書く。`bun run test:e2e` が `scripts/e2e-serve.sh` で server(:8790)と web(:5190)を使い捨ての DB(`.e2e/db/`)で起動してから実行する。結果やトレースは `.e2e/` に出る。locator だけで書いているので AI モデルのキーは不要。
+
+### CI
+
+`.github/workflows/ci.yml` で PR と main への push ごとに lint / format、typecheck、unit test、build(+ wrangler の dry run)、e2e を並列に実行する。依存更新は Dependabot(`.github/dependabot.yml`)。
 
 ## CLI (`kan`)
 
