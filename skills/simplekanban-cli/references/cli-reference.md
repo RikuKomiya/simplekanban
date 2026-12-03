@@ -80,11 +80,9 @@ Assignee accepts a name, email, `me`, or `none` on update.
 ```sh
 kan api GET /me
 kan api GET /openapi.json
-kan api GET /issues/<issue-id>/activity
-kan api GET /issues/<issue-id>/comments
+kan api GET /issues/<issue-id>
 kan api POST /issues/<issue-id>/comments --data '{"body":"hi"}'
 kan api PATCH /issues/<issue-id> --data - < patch.json
-kan api DELETE /issues/<issue-id>/blockers/<blocked-by-id>
 ```
 
 Use raw API for endpoints that do not yet have first-class CLI commands, or to

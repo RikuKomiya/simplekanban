@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import {
   FAVORITE_ENTITY_TYPES,
-  API_KEY_SCOPES,
   NOTIFICATION_TYPES,
   PROJECT_STATUSES,
   STATE_TYPES,
@@ -13,7 +12,7 @@ import {
  * `Date` columns are emitted as ISO-8601 strings.
  */
 
-const isoDateString = z.string().datetime({ offset: true });
+const isoDateString = z.iso.datetime({ offset: true });
 const idString = z.string().min(1);
 const priorityValue = z.number().int().min(0).max(4);
 
@@ -24,7 +23,7 @@ const priorityValue = z.number().int().min(0).max(4);
 export const UserSchema = z.object({
   id: idString,
   name: z.string(),
-  email: z.string().email(),
+  email: z.email(),
   emailVerified: z.boolean(),
   image: z.string().nullable(),
   createdAt: isoDateString,
@@ -36,7 +35,7 @@ export type User = z.infer<typeof UserSchema>;
 export const UserSummarySchema = z.object({
   id: idString,
   name: z.string(),
-  email: z.string().email(),
+  email: z.email(),
   image: z.string().nullable(),
 });
 export type UserSummary = z.infer<typeof UserSummarySchema>;
@@ -168,24 +167,6 @@ export const IssueSchema = z.object({
 });
 export type Issue = z.infer<typeof IssueSchema>;
 
-export const IssueBlockerRefSchema = z.object({
-  id: idString,
-  identifier: z.string(),
-  teamKey: z.string(),
-  number: z.number().int(),
-  title: z.string(),
-  state: WorkflowStateSchema,
-  stateName: z.string(),
-});
-export type IssueBlockerRef = z.infer<typeof IssueBlockerRefSchema>;
-
-export const IssueUsageSchema = z.object({
-  issueId: idString,
-  tokens: z.number().int().min(0),
-  updatedAt: isoDateString,
-});
-export type IssueUsage = z.infer<typeof IssueUsageSchema>;
-
 // ---------------------------------------------------------------------------
 // Comment / activity
 // ---------------------------------------------------------------------------
@@ -255,7 +236,6 @@ export const ApiKeySchema = z.object({
   workspaceId: idString,
   name: z.string(),
   prefix: z.string(),
-  scopes: z.array(z.enum(API_KEY_SCOPES)),
   lastUsedAt: isoDateString.nullable(),
   createdAt: isoDateString,
 });
@@ -275,7 +255,6 @@ export type ApiKeyWithSecret = z.infer<typeof ApiKeyWithSecretSchema>;
 export const IssueWithRelationsSchema = IssueSchema.extend({
   labels: z.array(LabelSchema),
   assignee: UserSummarySchema.nullable(),
-  blockedBy: z.array(IssueBlockerRefSchema),
 });
 export type IssueWithRelations = z.infer<typeof IssueWithRelationsSchema>;
 
@@ -283,7 +262,6 @@ export type IssueWithRelations = z.infer<typeof IssueWithRelationsSchema>;
 export const IssueDetailSchema = IssueSchema.extend({
   labels: z.array(LabelSchema),
   assignee: UserSummarySchema.nullable(),
-  blockedBy: z.array(IssueBlockerRefSchema),
   creator: UserSummarySchema,
   state: WorkflowStateSchema,
   comments: z.array(CommentWithAuthorSchema),
@@ -319,6 +297,6 @@ export const ApiErrorBodySchema = z.object({
 });
 export type ApiErrorBody = z.infer<typeof ApiErrorBodySchema>;
 
-export function dataEnvelope<T extends z.ZodTypeAny>(inner: T) {
+export function dataEnvelope<T extends z.ZodType>(inner: T) {
   return z.object({ data: inner });
 }

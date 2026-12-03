@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import {
   FAVORITE_ENTITY_TYPES,
-  API_KEY_SCOPES,
   NOTIFICATION_TYPES,
   PROJECT_STATUSES,
   STATE_TYPES,
@@ -16,7 +15,7 @@ import {
 const idString = z.string().min(1);
 const priorityValue = z.number().int().min(0).max(4);
 // Accept ISO strings for date inputs over the wire.
-const isoDateInput = z.string().datetime({ offset: true });
+const isoDateInput = z.iso.datetime({ offset: true });
 
 // ---------------------------------------------------------------------------
 // Workspace
@@ -33,7 +32,7 @@ export const CreateWorkspaceInput = z.object({
 export type CreateWorkspaceInput = z.infer<typeof CreateWorkspaceInput>;
 
 export const InviteMemberInput = z.object({
-  email: z.string().email(),
+  email: z.email(),
   role: z.enum(WORKSPACE_ROLES).optional(),
 });
 export type InviteMemberInput = z.infer<typeof InviteMemberInput>;
@@ -138,26 +137,9 @@ export const IssueListFilters = z
     project: idString,
     q: z.string(),
     updatedSince: isoDateInput,
-    limit: z.number().int().min(1).max(200),
-    cursor: z.string().min(1),
   })
   .partial();
 export type IssueListFilters = z.infer<typeof IssueListFilters>;
-
-export const IssueBatchInput = z.object({
-  ids: z.array(idString).max(200),
-});
-export type IssueBatchInput = z.infer<typeof IssueBatchInput>;
-
-export const AddIssueBlockerInput = z.object({
-  blockerIssueId: idString,
-});
-export type AddIssueBlockerInput = z.infer<typeof AddIssueBlockerInput>;
-
-export const AddIssueUsageInput = z.object({
-  tokens: z.number().int().positive(),
-});
-export type AddIssueUsageInput = z.infer<typeof AddIssueUsageInput>;
 
 // ---------------------------------------------------------------------------
 // Comment
@@ -265,7 +247,6 @@ export type NotificationListFilters = z.infer<typeof NotificationListFilters>;
 
 export const CreateApiKeyInput = z.object({
   name: z.string().min(1),
-  scopes: z.array(z.enum(API_KEY_SCOPES)).optional(),
 });
 export type CreateApiKeyInput = z.infer<typeof CreateApiKeyInput>;
 

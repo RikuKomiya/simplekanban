@@ -3,7 +3,7 @@ import type { z } from 'zod';
 import { badRequest } from './errors.ts';
 
 /** Parse + validate a JSON request body against a zod schema, or 400. */
-export async function parseBody<T extends z.ZodTypeAny>(
+export async function parseBody<T extends z.ZodType>(
   c: Context,
   schema: T,
 ): Promise<z.infer<T>> {
@@ -21,7 +21,7 @@ export async function parseBody<T extends z.ZodTypeAny>(
 }
 
 /** Validate a plain object (e.g. query params) against a zod schema, or 400. */
-export function parseInput<T extends z.ZodTypeAny>(
+export function parseInput<T extends z.ZodType>(
   schema: T,
   value: unknown,
 ): z.infer<T> {

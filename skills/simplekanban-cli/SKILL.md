@@ -105,8 +105,7 @@ kan api PATCH /issues/<issue-id> --data - < patch.json
 - Quote state names and labels that contain spaces, such as `"In Progress"` or
   `"Human Review"`.
 - Prefer first-class CLI commands over `kan api`; use raw API only for missing
-  commands, debugging, or endpoints such as blockers, usage, activity, workpads,
-  and agent events.
+  commands or debugging.
 - Treat `kan issue move` as a state transition with no dry run. Confirm the
   target issue with a read first when the request is ambiguous.
 - Surface CLI error codes and candidate lists directly when resolution fails
