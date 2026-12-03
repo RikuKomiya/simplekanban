@@ -143,15 +143,7 @@ kan auth status --json
 
 認証情報は `~/.config/kan/config.json` に保存される。同じ OS user なら別 Codex session / terminal / project でも再利用される。`KAN_API_URL` / `KAN_API_KEY` を環境変数で渡した場合だけ、その shell の値が優先される。
 
-Coding agent / issue tracker 連携向けには、`GET /api/v1/openapi.json` で機械可読仕様を取得できる。Alophony などの外部 orchestrator は以下の API を使える:
-
-- `GET /api/v1/teams/:teamId/issues?state=&limit=&cursor=` — ページ付き issue polling
-- `POST /api/v1/issues/batch` — 複数 issue の状態再取得
-- `GET/POST/DELETE /api/v1/issues/:id/blockers` — blocker relation
-- `GET /api/v1/issues/:id/comments` / `GET /api/v1/issues/:id/activity` — agent inspection
-- `POST /api/v1/issues/:id/usage` — 累積 token usage
-
-API key は作成時に `scopes` を指定できる。省略時は既存互換の `*` (full access)。Alophony 用の最小構成は `issues:read`, `issues:write`, `comments:write`, `states:read`, `members:read`, `relations:read`, `usage:write`。
+Coding agent 連携向けには、`GET /api/v1/openapi.json` で機械可読仕様を取得できる。
 
 ## Deploy (Cloudflare + Turso)
 

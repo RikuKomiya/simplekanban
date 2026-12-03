@@ -62,9 +62,8 @@ better-auth 標準テーブル: `user`, `session`, `account`, `verification`(bet
 ## API (apps/server, REST, base `/api/v1`)
 
 認証: web は better-auth session cookie (`/api/auth/*` は better-auth handler)。CLI/agent は `Authorization: Bearer sk_<key>`。両対応 middleware が `c.var.user` をセット。
-API key は workspace-scoped かつ permission scope 付き。未指定/既存keyは `*` (full access) として扱う。coding agent 向けの代表scopeは `issues:read`, `issues:write`, `comments:read`, `comments:write`, `states:read`, `members:read`, `relations:read`, `relations:write`, `usage:write`。
 
-レスポンス形: 成功 `{ data: T }`、リスト `{ data: T[] }`、ページ付きリスト `{ data: T[], pageInfo: { hasNextPage, nextCursor } }`、エラー `{ error: { code: string, message: string } }`。HTTP status 準拠 (400/401/403/404/409/500)。
+レスポンス形: 成功 `{ data: T }`、リスト `{ data: T[] }`、エラー `{ error: { code: string, message: string } }`。HTTP status 準拠 (400/401/403/404/409/500)。
 
 エンドポイント(全て workspace スコープの認可チェック必須):
 
@@ -76,17 +75,13 @@ POST   /api/v1/workspaces/:ws/members      招待(email 指定, 既存 user の�
 GET    /api/v1/workspaces/:ws/teams        / POST 同
 GET    /api/v1/teams/:teamId               / PATCH / DELETE
 GET    /api/v1/teams/:teamId/states        / POST、PATCH/DELETE /api/v1/states/:id
-GET    /api/v1/teams/:teamId/issues        ?state=&assignee=&priority=&label=&cycle=&project=&q=&updatedSince=&limit=&cursor=
+GET    /api/v1/teams/:teamId/issues        ?state=&assignee=&priority=&label=&cycle=&project=&q=&updatedSince=
 POST   /api/v1/teams/:teamId/issues        {title, description?, stateId?, priority?, assigneeId?, labelIds?, ...}
-POST   /api/v1/issues/batch                {ids: [...]} → visible issues in requested order
 GET    /api/v1/issues/:id                  詳細(labels, comments, activities, subIssues 込み)
 GET    /api/v1/issues/by-key/:identifier   "ENG-42" 形式で取得
 PATCH  /api/v1/issues/:id                  部分更新(sortOrder, stateId 含む — board の DnD はこれ)
 DELETE /api/v1/issues/:id
-GET/POST /api/v1/issues/:id/comments       / PATCH/DELETE /api/v1/comments/:id
-GET    /api/v1/issues/:id/activity         issue activity timeline
-GET/POST /api/v1/issues/:id/blockers       {blockerIssueId} / DELETE .../blockers/:blockerIssueId
-POST   /api/v1/issues/:id/usage            {tokens} → cumulative token usage
+POST   /api/v1/issues/:id/comments         / PATCH/DELETE /api/v1/comments/:id
 GET    /api/v1/workspaces/:ws/labels       / POST、PATCH/DELETE /api/v1/labels/:id
 POST   /api/v1/issues/:id/labels           {labelId} / DELETE .../labels/:labelId
 GET    /api/v1/workspaces/:ws/projects     / POST、GET/PATCH/DELETE /api/v1/projects/:id
